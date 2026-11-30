@@ -358,12 +358,25 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
     )
 
     # 10. Update Feature List
-    html = re.sub(
+    html, n_feat = re.subn(
         r'<ul class="feature-list-check">[\s\S]*?</ul>',
         lambda m: f'<ul class="feature-list-check">\n{bullets_html}\n          </ul>',
         html,
         count=1
     )
+    if n_feat == 0:
+        # Post-#231 master template: the AdSense wave replaced the feature
+        # checklist with prose, so there is no <ul> to replace. Re-insert the
+        # checklist right after the "Why We Recommend" heading (the old
+        # layout: heading -> checklist -> prose).
+        html, n_ins = re.subn(
+            r'(<h2>Why We Recommend This[^<]*</h2>)',
+            lambda m: m.group(1) + f'\n          <ul class="feature-list-check">\n{bullets_html}\n          </ul>',
+            html,
+            count=1
+        )
+        if n_ins == 0:
+            print("[PDPBuilder] WARNING: no feature-list anchor in master template; bullets not inserted")
 
     # 11. Update Hero and Zoom Image in Gallery
     html = re.sub(

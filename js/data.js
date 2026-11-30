@@ -2828,6 +2828,28 @@ const PRODUCTS = [
       "Made for date nights, holiday parties, cocktails, weddings and Christmas evenings"
     ],
     amazonLink: "https://www.amazon.com/dp/B0CN65VHKZ/?tag=likeefashionh-20"
+  },
+  {
+    id: "cololura-sequin-halter-tassel-mermaid-maxi-dress-black-gold",
+    asin: "B0FG8GQY5Y",
+    title: "Cololura Sequin Halter Tassel Mermaid Maxi Dress — Black & Gold",
+    category: "women",
+    subCategory: "Dresses",
+    badge: "Holiday Party Pick",
+    price: 64.59,
+    originalPrice: 78.99,
+    rating: 4.5,
+    reviewsCount: 829,
+    image: "assets/products/cololura-sequin-halter-tassel-mermaid-maxi-dress-black-gold.jpg",
+    tags: ["Amazon Fashion", "Sequin Dress", "Mermaid Maxi Dress", "Holiday Dresses", "Evening Gown"],
+    shortDesc: "A black-and-gold sequin halter tassel mermaid maxi dress with draped chain shoulders — the $64.59 evening gown rated 4.5 by 829 Amazon buyers.",
+    features: [
+      "Halter neckline with open shoulder cutouts and draped gold chain-and-tassel detailing — the statement shoulders that carry the whole look",
+      "Black sequin fabric with gold sequin embellishment, 95% polyester and 5% spandex — shimmering, stretchy and breathable through a long evening",
+      "Curve-hugging bodycon construction with a long mermaid hem — a dramatic sparkling silhouette",
+      "Made for prom, masquerade parties, black-tie events, cocktail evenings, balls and banquets"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0FG8GQY5Y/?tag=likeefashionh-20"
   }
 ];
 
