@@ -2879,6 +2879,91 @@ input, select {
   }
 }
 
+/* Style Club signup — MailerLite form (replaces the dead Brevo form) */
+#mlb2-48551469 {
+  max-width: 500px;
+  margin: 22px auto 0;
+  text-align: left;
+  background: transparent;
+}
+
+#mlb2-48551469 .ml-form-fieldRow {
+  margin: 0 0 14px;
+}
+
+#mlb2-48551469 input.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 1px solid #E5B7CE;
+  border-radius: var(--radius-full, 999px);
+  background: #fff;
+  color: #27272a;
+  font-size: 0.95rem;
+}
+
+#mlb2-48551469 input.form-control::placeholder {
+  color: #8b8b93;
+}
+
+#mlb2-48551469 input.form-control:focus {
+  outline: none;
+  border-color: #8E1150;
+  box-shadow: 0 0 0 3px rgba(142, 17, 80, 0.15);
+}
+
+#mlb2-48551469 .ml-form-recaptcha {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 14px;
+}
+
+#mlb2-48551469 .ml-form-embedSubmit {
+  text-align: center;
+}
+
+#mlb2-48551469 .ml-form-embedSubmit button.primary {
+  background: #8E1150;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 14px 34px;
+  border-radius: var(--radius-full, 999px);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#mlb2-48551469 .ml-form-embedSubmit button.primary:hover {
+  background: #630A38;
+}
+
+#mlb2-48551469 .ml-form-successBody {
+  text-align: center;
+  background: #FADCE9;
+  border: 1px solid #E5B7CE;
+  border-radius: 18px;
+  padding: 20px 18px;
+}
+
+#mlb2-48551469 .ml-form-successBody h4 {
+  margin: 0 0 6px;
+  color: #630A38;
+}
+
+#mlb2-48551469 .ml-form-successBody p {
+  margin: 0;
+  color: #57493D;
+}
+
+@media (max-width: 400px) {
+  #mlb2-48551469 .g-recaptcha {
+    transform: scale(0.92);
+    transform-origin: center top;
+  }
+}
+
 /* ==========================================================================
    Footer & Legal Disclaimer (Strict Amazon Associates Compliance)
    ========================================================================== */
