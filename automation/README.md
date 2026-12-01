@@ -7,7 +7,7 @@ An autonomous, 1-click cross-platform publishing engine for LOOKIQ.
 ## 1. How It Works (The Complete Flow)
 
 Whenever you send an Amazon product link (e.g. `https://amzn.to/...` or `https://www.amazon.com/dp/...`) via Telegram or CLI:
-1. **Metadata & Affiliate Attribution:** Resolves the short link, extracts ASIN, ensures `tag=likeefashionh-20`.
+1. **Metadata & Affiliate Attribution:** Resolves the short link, extracts ASIN, ensures `tag=lookiqpdp-20`.
 2. **Product Page Creation:** Generates an SEO-optimized, mobile-ready PDP at `products/{slug}.html` with Google Schema JSON-LD and sticky buy bar.
 3. **2:3 Pinterest Pin Generation:** Downloads the image and converts it into a high-definition 2:3 vertical aspect ratio (`1000 x 1500 px`) pin in `assets/pins/{slug}-pin.jpg`.
 4. **Pinterest RSS Injection:** Injects the item into `feed.xml` with media enclosure tags for zero-click auto-publishing on Pinterest.
@@ -28,7 +28,7 @@ Whenever you send an Amazon product link (e.g. `https://amzn.to/...` or `https:/
 4. Paste your token into `automation/config.json`:
    ```json
    {
-     "affiliate_tag": "likeefashionh-20",
+     "affiliate_tag": "lookiqpdp-20",
      "telegram_bot_token": "YOUR_TOKEN_HERE"
    }
    ```

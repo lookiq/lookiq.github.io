@@ -22,7 +22,7 @@ def load_config() -> dict:
         with open(config_path, "r", encoding="utf-8") as f:
             return json.load(f)
     return {
-        "affiliate_tag": "likeefashionh-20",
+        "affiliate_tag": "lookiqpdp-20",
         "base_url": "https://lookiqfashion.com",
         "webhook_url": ""
     }
@@ -53,7 +53,7 @@ def inject_into_data_js(product: dict, data_js_path: Path):
     else:
         img_path = f"assets/pins/{slug}-pin.jpg"
 
-    affiliate_url = product.get("short_affiliate_url") or product.get("affiliate_url") or f"https://www.amazon.com/dp/{asin}/?tag=likeefashionh-20"
+    affiliate_url = product.get("affiliate_url") or product.get("short_affiliate_url") or f"https://www.amazon.com/dp/{asin}/?tag=lookiqpdp-20"
 
     new_entry = f"""  {{
     id: "{slug}",
@@ -93,7 +93,7 @@ def process_product(amazon_url: str, custom_image_path: str = None, auto_push: b
     6. Git commits & pushes to trigger live deployment.
     """
     config = load_config()
-    affiliate_tag = config.get("affiliate_tag", "likeefashionh-20")
+    affiliate_tag = config.get("affiliate_tag", "lookiqpdp-20")
     base_url = config.get("base_url", "https://lookiqfashion.com")
     webhook_url = config.get("webhook_url", "")
 

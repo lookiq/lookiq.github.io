@@ -185,7 +185,7 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
     rating = product.get("rating", 4.6)
     reviews = product.get("review_count", 1850)
     asin = product.get("asin", "B0XXXXXXXX")
-    affiliate_url = product.get("short_affiliate_url") or product.get("affiliate_url") or f"https://www.amazon.com/dp/{asin}/?tag=likeefashionh-20"
+    affiliate_url = product.get("affiliate_url") or product.get("short_affiliate_url") or f"https://www.amazon.com/dp/{asin}/?tag=lookiqpdp-20"
     
     # Prefer local AI editorial asset if generated or available
     pin_file = project_root / "assets" / "pins" / f"{slug}-pin.jpg"
@@ -581,7 +581,7 @@ if __name__ == "__main__":
         "rating": 4.8,
         "review_count": 2500,
         "asin": "B0TEST1234",
-        "affiliate_url": "https://www.amazon.com/dp/B0TEST1234?tag=likeefashionh-20",
+        "affiliate_url": "https://www.amazon.com/dp/B0TEST1234?tag=lookiqpdp-20",
         "bullets": ["100% Cashmere blend", "True to size", "Fast Prime delivery"]
     }
     p = generate_pdp_html(sample)
