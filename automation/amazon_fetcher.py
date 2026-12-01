@@ -34,7 +34,7 @@ def slugify(text: str) -> str:
     text = re.sub(r'[\s-]+', '-', text).strip('-')
     return text[:50]
 
-def fetch_product_details(input_url: str, affiliate_tag: str = "likeefashionh-20") -> dict:
+def fetch_product_details(input_url: str, affiliate_tag: str = "lookiqpdp-20") -> dict:
     """Fetches and parses Amazon product information, with robust fallback."""
     full_url = resolve_amazon_url(input_url)
     asin = extract_asin(full_url)
@@ -42,7 +42,12 @@ def fetch_product_details(input_url: str, affiliate_tag: str = "likeefashionh-20
         asin = extract_asin(input_url)
     
     clean_affiliate_url = f"https://www.amazon.com/dp/{asin}?tag={affiliate_tag}" if asin else input_url
-    if any(x in input_url for x in ["amzn.to", "link.amazon", "a.co", "amzlinks"]):
+    # Prefer the built tagged dp URL. Keep an incoming shortlink (amzn.to etc.)
+    # only when no ASIN is available to build a dp URL from — shortlinks carry an
+    # unverifiable tracking ID (root cause of the PR #234/#235 fixes).
+    if asin:
+        short_affiliate_url = clean_affiliate_url
+    elif any(x in input_url for x in ["amzn.to", "link.amazon", "a.co", "amzlinks"]):
         short_affiliate_url = input_url
     else:
         short_affiliate_url = clean_affiliate_url

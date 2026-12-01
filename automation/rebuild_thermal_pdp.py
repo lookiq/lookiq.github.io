@@ -44,7 +44,7 @@ def rebuild_thermal_pdp():
     html = html.replace('"ratingValue": 4.3,', '"ratingValue": 4.6,')
     html = html.replace('"reviewCount": 18500,', '"reviewCount": 14213,')
     html = html.replace('"price": "24.99"', '"price": "19.99"')
-    html = html.replace("https://amzn.to/3UG9Got", "https://www.amazon.com/dp/B088H5DWV3/?tag=likeefashionh-20")
+    html = html.replace("https://amzn.to/3UG9Got", "https://www.amazon.com/dp/B088H5DWV3/?tag=lookiqpdp-20")
 
     # Breadcrumb
     html = html.replace('<span class="current" title="Elescat Women\'s Casual Sleeveless Summer Sundress with Pockets">Elescat Women\'s Casual Sleeveless Summer Sundress with Pockets</span>',
@@ -75,7 +75,7 @@ def rebuild_thermal_pdp():
     html = html.replace('<span class="product-page-discount">Save 24%</span>', '<span class="product-page-discount">Save 33%</span>')
 
     # Amazon Link
-    html = html.replace('href="https://amzn.to/3UG9Got"', 'href="https://www.amazon.com/dp/B088H5DWV3/?tag=likeefashionh-20"')
+    html = html.replace('href="https://amzn.to/3UG9Got"', 'href="https://www.amazon.com/dp/B088H5DWV3/?tag=lookiqpdp-20"')
 
     # Mobile sticky bar
     html = html.replace('<span class="sticky-bar-title">Elescat Summer Sundress</span>',
