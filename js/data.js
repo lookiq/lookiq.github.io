@@ -6,21 +6,37 @@
 const LOOKIQ_CONFIG = {
   brandName: "LOOKIQ",
   tagline: "Smart Fashion Finds | Curated for You",
-  // Your official Amazon Associates Tracking ID
-  amazonAffiliateTag: "likeefashionh-20",
+  // Amazon Associates Tracking IDs — split by site section (2026-12-01)
+  amazonAffiliateTags: {
+    guides: "lookiqguides-20",
+    pdp: "lookiqpdp-20",
+    main: "lookiqmain-20"
+  },
   currency: "$",
   marketRegion: "US",
   amazonBaseUrl: "https://www.amazon.com/dp/"
 };
 
 /**
+ * Pick the Amazon Associates Tracking ID for the page the visitor is on:
+ * guide pages -> lookiqguides-20, product pages + shop + top-sellers -> lookiqpdp-20,
+ * every other page -> lookiqmain-20.
+ */
+function getAffiliateTag() {
+  const path = window.location.pathname;
+  if (path.includes("/guides/")) return LOOKIQ_CONFIG.amazonAffiliateTags.guides;
+  if (path.includes("/products/") || /\/(shop|top-sellers)(\.html)?$/.test(path)) return LOOKIQ_CONFIG.amazonAffiliateTags.pdp;
+  return LOOKIQ_CONFIG.amazonAffiliateTags.main;
+}
+
+/**
  * Helper to build an Amazon Affiliate Link
  */
 function getAffiliateLink(asin, fallbackUrl) {
   if (asin) {
-    return `https://www.amazon.com/dp/${asin}/?tag=${LOOKIQ_CONFIG.amazonAffiliateTag}&linkCode=ogi&th=1&psc=1`;
+    return `https://www.amazon.com/dp/${asin}/?tag=${getAffiliateTag()}&linkCode=ogi&th=1&psc=1`;
   }
-  return fallbackUrl || `https://www.amazon.com/?tag=${LOOKIQ_CONFIG.amazonAffiliateTag}`;
+  return fallbackUrl || `https://www.amazon.com/?tag=${getAffiliateTag()}`;
 }
 
 /**
@@ -46,7 +62,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D1FX3TKV?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D1FX3TKV"
   },
   {
     id: "zeagoo-black-satin-midi-skirt-high-waist",
@@ -67,7 +83,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BRCHFG9J?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BRCHFG9J"
   },
   {
     id: "baublebar-blythe-birthstone-pendant-necklace",
@@ -88,7 +104,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DLPZ31K4?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DLPZ31K4"
   },
   {
     id: "wolfant-womens-leather-belt-tan-gold-buckle",
@@ -109,7 +125,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D73L29YJ?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D73L29YJ"
   },
   {
     id: "belle-poque-black-midi-skirt-bow-belt",
@@ -130,7 +146,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07CPN8955?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07CPN8955"
   },
   {
     id: "andantino-mulberry-silk-scarf-geometric",
@@ -151,7 +167,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07V3KXMGP?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07V3KXMGP"
   },
   {
     id: "project-cloud-womens-platform-sneakers-light-blue",
@@ -172,7 +188,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D5RM3J3X?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D5RM3J3X"
   },
   {
     id: "xuoaz-western-cowboy-hat-black",
@@ -193,7 +209,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0HKVN689L?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0HKVN689L"
   },
   {
     id: "dr-martens-embury-chelsea-boot-black",
@@ -214,7 +230,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B082VYK5F2?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B082VYK5F2"
   },
   {
     id: "adidas-womens-grand-court-lo-sneakers",
@@ -235,7 +251,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DK7RK7L1?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DK7RK7L1"
   },
   {
     id: "adidas-womens-vl-court-3-sneakers",
@@ -256,7 +272,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CKMQ5625?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CKMQ5625"
   },
   {
     id: "striped-trim-long-sleeve-tunic-top",
@@ -277,7 +293,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H4KJM339?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H4KJM339"
   },
   {
     id: "joypeak-black-lace-corset-top",
@@ -298,7 +314,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FC31WQF8?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FC31WQF8"
   },
   {
     id: "wander-agio-warm-blanket-scarf",
@@ -318,7 +334,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07W9JN7RL?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07W9JN7RL"
   },
   {
     id: "luvamia-corduroy-skirt",
@@ -339,7 +355,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F9NCV4M1?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F9NCV4M1"
   },
   {
     id: "idealsanxun-plaid-wool-long-skirt",
@@ -360,7 +376,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07HRKH7ZW?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07HRKH7ZW"
   },
   {
     id: "kendra-scott-ari-heart-pendant-necklace",
@@ -381,7 +397,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B08FGZHW3C?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B08FGZHW3C"
   },
   {
     id: "levis-womens-318-shaping-wide-leg-jeans",
@@ -402,7 +418,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DJWPGRYD?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DJWPGRYD"
   },
   {
     id: "sojos-retro-aviator-sunglasses",
@@ -423,7 +439,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CHS15JXY?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CHS15JXY"
   },
   {
     id: "womengifts-layered-gold-necklaces",
@@ -444,7 +460,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FFTH89XT?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FFTH89XT"
   },
   {
     id: "panshi-3-pairs-gold-hoop-earrings-set",
@@ -465,7 +481,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D172FC5V?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D172FC5V"
   },
   {
     id: "athlefit-womens-slip-on-chelsea-ankle-boots",
@@ -486,7 +502,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0B2XY9WGQ?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0B2XY9WGQ"
   },
   {
     id: "trendy-queen-oversized-henley-collar-sweatshirt",
@@ -507,7 +523,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GZ48K8D3?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GZ48K8D3"
   },
   {
     id: "trendy-queen-womens-oversized-sweatshirt",
@@ -528,7 +544,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GZ3W9XFS?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GZ3W9XFS"
   },
   {
     id: "gacimy-chunky-hoop-earrings-for-women-14",
@@ -549,7 +565,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B097SD325T?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B097SD325T"
   },
   {
     id: "zeagoo-womens-long-sleeve-tops-black-sco",
@@ -570,7 +586,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GZVWLXX9?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GZVWLXX9"
   },
   {
     id: "cushionaire-hippy-womens-platform-ankle",
@@ -591,7 +607,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BMJR8VF6?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BMJR8VF6"
   },
   {
     id: "silver-fashions-lambskin-leather-jacket",
@@ -612,7 +628,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CQFVGGFV?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CQFVGGFV"
   },
   {
     id: "chouyatou-womens-winter-double-breasted",
@@ -633,7 +649,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DFXNPWL3?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DFXNPWL3"
   },
   {
     id: "pavoi-19mm-gold-hoop-earrings",
@@ -654,7 +670,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BKNPPSDL?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BKNPPSDL"
   },
   {
     id: "pinspark-full-zip-lounge-set",
@@ -675,7 +691,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H39B9HZG?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H39B9HZG"
   },
   {
     id: "prettygarden-womens-winter-cropped-faux",
@@ -697,7 +713,7 @@ const PRODUCTS = [
       "Two side pockets for essentials or warming hands",
       "Sizes S (US 4-6) through XXL (US 20)"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FCLM19GT?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FCLM19GT"
   },
   {
     id: "dokotoo-winter-coats-for-women-jackets-f",
@@ -719,7 +735,7 @@ const PRODUCTS = [
       "Oversized fit with drop shoulders for easy layering",
       "Wear open as a jacket or closed as a shirt"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D62RMJ3T?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D62RMJ3T"
   },
   {
     id: "lillusory-oversized-cardigan-sweaters-fo",
@@ -741,7 +757,7 @@ const PRODUCTS = [
       "Two roomy patch pockets",
       "Hand wash or dry clean to keep the knit texture rich"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CCNT3N2F?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CCNT3N2F"
   },
   {
     id: "letsjoli-jelly-bras-for-women-no-underwi",
@@ -763,7 +779,7 @@ const PRODUCTS = [
       "Back-smoothing fit with 5 hook rows plus a free extender",
       "Buttery 4-way stretch fabric, breathable all day"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F6V98C31?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F6V98C31"
   },
   {
     id: "bali-womens-comfort-revolution-wireless",
@@ -785,7 +801,7 @@ const PRODUCTS = [
       "Full-coverage scoop neckline with wide straps",
       "Wide smoothing underband for a flexible, comfy fit"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07NQ15M7B?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07NQ15M7B"
   },
   {
     id: "oeak-wireless-jelly-bra-women-plus-size",
@@ -806,7 +822,7 @@ const PRODUCTS = [
       "Wide comfort straps spread weight so shoulders never take the strain",
       "Designed for fuller busts, with smoothing sides and back coverage"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GKFMQS9K?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GKFMQS9K"
   },
   {
     id: "cocomarts-scalloped-wireless-bra-women",
@@ -827,7 +843,7 @@ const PRODUCTS = [
       "Fully seamless cups disappear under fitted tops and dresses",
       "Adjustable straps for a personalised lift and fit"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FNMFCJ29?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FNMFCJ29"
   },
   {
     id: "trendy-queen-2-piece-lounge-set-women-fall",
@@ -848,7 +864,7 @@ const PRODUCTS = [
       "Drawstring waistband adjusts to you, from travel days to slow Sundays",
       "Real side pockets on the pants — phone, keys, boarding pass"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F9SW7V12?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F9SW7V12"
   },
   {
     id: "trendy-queen-long-sleeve-t-shirts-women",
@@ -869,7 +885,7 @@ const PRODUCTS = [
       "Soft stretch knit keeps its shape wash after wash",
       "Long sleeves with clean cuffs that sit right under coats and blazers"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BW8ZFMDJ?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BW8ZFMDJ"
   },
   {
     id: "amazon-essentials-slim-fit-tank-tops-women",
@@ -890,7 +906,7 @@ const PRODUCTS = [
       "Scoop neckline and wide straps that cover bra straps cleanly",
       "Slim fit that tucks into high-rise denim without bulk"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0775Q1K93?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0775Q1K93"
   },
   {
     id: "cozywow-opaque-tights-women-80-den",
@@ -911,7 +927,7 @@ const PRODUCTS = [
       "Full footed design layers cleanly into loafers, boots and heels",
       "Smooth matte finish that reads polished, never shiny"
     ],
-    amazonLink: "https://www.amazon.com/dp/B01LXJZAOR?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B01LXJZAOR"
   },
   {
     id: "tagoo-faux-leather-leggings-for-women",
@@ -933,7 +949,7 @@ const PRODUCTS = [
       "Butt-lifting design with a gusset crotch that moves with you",
       "Wet-look shine pairs with sweaters, blazers and festive outfits"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07BKNQRC3?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07BKNQRC3"
   },
   {
     id: "pisiqi-thermal-underwear-for-women-long-johns",
@@ -955,7 +971,7 @@ const PRODUCTS = [
       "Four-way stretch warmth without thick or heavy layers",
       "Lightweight, non-bulky fit layers easily under clothes or pajamas"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07HP5ZKR2?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07HP5ZKR2"
   },
   {
     id: "the-sak-lucia-leather-crossbody-purse-z",
@@ -976,7 +992,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B09Q91BJ7X?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B09Q91BJ7X"
   },
   {
     id: "btfbm-wide-leg-dress-pants-women-busines",
@@ -997,7 +1013,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DN67RR2Z?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DN67RR2Z"
   },
   {
     id: "anrabess-women-long-sleeve-shirts-ribbed",
@@ -1018,7 +1034,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CYZM5RSM?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CYZM5RSM"
   },
   {
     id: "fahsyee-faux-leather-jackets-for-women",
@@ -1039,7 +1055,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B08GY37ZH8?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B08GY37ZH8"
   },
   {
     id: "sinophant-high-waisted-leggings-with-poc",
@@ -1060,7 +1076,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CKZ4ZWYG?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CKZ4ZWYG"
   },
   {
     id: "everswe-womens-80-den-soft-opaque-tight",
@@ -1081,7 +1097,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07ZTD3JZH?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07ZTD3JZH"
   },
   {
     id: "pickbeau-gold-large-hoop-earrings-for-wo",
@@ -1102,7 +1118,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BVM1VF9P?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BVM1VF9P"
   },
   {
     id: "prettygarden-womens-short-cardigan-swea",
@@ -1123,7 +1139,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0B8D3P9YW?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0B8D3P9YW"
   },
   {
     id: "coach-brooklyn-shoulder-bag-28-maple-h",
@@ -1144,7 +1160,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CTWGZ6TT?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CTWGZ6TT"
   },
   {
     id: "prettygarden-batwing-long-sleeve-lightwe",
@@ -1165,7 +1181,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GY4L7WLX?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GY4L7WLX"
   },
   {
     id: "trendy-queen-womens-oversized-cable-kni",
@@ -1186,7 +1202,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D9RPX853?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D9RPX853"
   },
   {
     id: "orolay-chiione-women-trench-coat-long-do",
@@ -1207,7 +1223,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GX5125V2?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GX5125V2"
   },
   {
     id: "suuksess-women-workout-romper-one-piece",
@@ -1228,7 +1244,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F66J12H4?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F66J12H4"
   },
   {
     id: "besteel-3pairs-14k-gold-plated-small-chu",
@@ -1249,7 +1265,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D47LDXF7?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D47LDXF7"
   },
   {
     id: "trendy-queen-womens-hoodies-oversized-sw",
@@ -1270,7 +1286,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0C65WCS8R?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0C65WCS8R"
   },
   {
     id: "athlefit-womens-chelsea-boots-lug-sole",
@@ -1291,7 +1307,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0B2X92HDC?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0B2X92HDC"
   },
   {
     id: "automet-womens-oversized-faux-leather-j",
@@ -1312,7 +1328,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0C9GRK8R4?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0C9GRK8R4"
   },
   {
     id: "prettygarden-womens-long-sleeve-quarter",
@@ -1333,7 +1349,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DL543BTK?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DL543BTK"
   },
   {
     id: "corski-womens-flannel-shacket-jacket-pl",
@@ -1354,7 +1370,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F9281M9D?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F9281M9D"
   },
   {
     id: "anrabess-sweater-dress-for-women-oversiz",
@@ -1375,7 +1391,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B09C5GW935?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B09C5GW935"
   },
   {
     id: "nuohemule-3-in-1-100-merino-wool-winter",
@@ -1396,7 +1412,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DCVTTQMX?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DCVTTQMX"
   },
   {
     id: "moyuxi-8mm-tapered-design-thick-large-go",
@@ -1417,7 +1433,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F4MC4L65?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F4MC4L65"
   },
   {
     id: "lookiq-curated-s-zone-leather-mini-cross",
@@ -1438,7 +1454,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B09VSDPLJZ?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B09VSDPLJZ"
   },
   {
     id: "cashmere-wool-blend-wrap-for-women-pash",
@@ -1459,7 +1475,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DDR7Q513?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DDR7Q513"
   },
   {
     id: "lillusory-cardigan-for-women-lightweight",
@@ -1480,7 +1496,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FBGR7Z6K?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FBGR7Z6K"
   },
   {
     id: "zesica-oversized-sweaters-for-women-2026",
@@ -1501,7 +1517,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H4LSB2YC?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H4LSB2YC"
   },
   {
     id: "ongerek-14k-gold-earrings-for-women-ripp",
@@ -1522,7 +1538,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0F8W6S4DQ?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0F8W6S4DQ"
   },
   {
     id: "sovesi-14k-gold-plated-hoop-earrings-for",
@@ -1543,7 +1559,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0GTYYM2VK?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0GTYYM2VK"
   },
   {
     id: "silvora-10mm-14k-gold-plated-huggie-earr",
@@ -1564,7 +1580,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H1C1FT2R?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H1C1FT2R"
   },
   {
     id: "trendy-queen-womens-off-shoulder-sweatsh",
@@ -1585,7 +1601,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H4Z8K7NN?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H4Z8K7NN"
   },
   {
     id: "trendy-queen-womens-mock-neck-sweatshirt",
@@ -1606,7 +1622,7 @@ const PRODUCTS = [
       "Verified true-to-size fit based on customer reviews",
       "Amazon Prime eligible with fast delivery and easy returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0C5RC6M9Y?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0C5RC6M9Y"
   },
   {
     id: "trendy-queen-cropped-cardigan-sweaters-f",
@@ -1628,7 +1644,7 @@ const PRODUCTS = [
       "Versatile button-down front with subtle tortoiseshell accents",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DCW38YR7/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DCW38YR7"
   },
   {
     id: "thermal-underwear-for-women-long-johns-s",
@@ -1650,7 +1666,7 @@ const PRODUCTS = [
       "Moisture-wicking dry technology prevents clamminess",
       "Seamless fit under trousers, jeans, and winter knitwear"
     ],
-    amazonLink: "https://www.amazon.com/dp/B088H5DWV3/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B088H5DWV3"
   },
   {
     id: "casual-summer-sundress",
@@ -1716,7 +1732,7 @@ const PRODUCTS = [
       "Reinforced metal hinges with ergonomic curved temples",
       "Includes microfiber cleaning pouch, cloth & protective box"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H3V41YPX/?tag=likeefashionh-20&linkCode=ogi&th=1"
+    amazonLink: "https://www.amazon.com/dp/B0H3V41YPX&linkCode=ogi&th=1"
   },
   {
     id: "cutout-one-piece-swimsuit",
@@ -2112,7 +2128,7 @@ const PRODUCTS = [
       "3/4 sleeves cover the upper arms for a leaner line",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0HCNPL5Q8/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0HCNPL5Q8"
   },
   {
     id: "ifendei-beige-skinny-belt-gold-buckle",
@@ -2134,7 +2150,7 @@ const PRODUCTS = [
       "Four sizes to fit waist sizes from 24 to 37 inches",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B08XNCQHZ1/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B08XNCQHZ1"
   },
   {
     id: "serenita-burgundy-paisley-pashmina-shawl",
@@ -2156,7 +2172,7 @@ const PRODUCTS = [
       "Reversible styling doubles the ways to coordinate it with a fall and winter wardrobe",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0C1L3KWLV/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0C1L3KWLV"
   },
   {
     id: "saodimallsu-womens-button-cardigan-sweat",
@@ -2178,7 +2194,7 @@ const PRODUCTS = [
       "Relaxed fall silhouette that layers effortlessly",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H3KMF929/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H3KMF929"
   },
   {
     id: "nine-west-womens-mesh-bracelet-watch-gold",
@@ -2200,7 +2216,7 @@ const PRODUCTS = [
       "Mineral glass dial window with reliable quartz movement",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0979QJWQJ/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0979QJWQJ"
   },
   {
     id: "golden-hour-womens-two-tone-bracelet-watch-white-dial",
@@ -2222,7 +2238,7 @@ const PRODUCTS = [
       "Foldover clasp with push button for a secure fit",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0G1HFF6X5/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0G1HFF6X5"
   },
   {
     id: "ugg-womens-leather-turn-cuff-gloves-black",
@@ -2244,7 +2260,7 @@ const PRODUCTS = [
       "Sleek pull-on design with a buckle strap detail",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B079RLZ3GF/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B079RLZ3GF"
   },
   {
     id: "kate-kasin-burnt-orange-suede-mini-skirt",
@@ -2266,7 +2282,7 @@ const PRODUCTS = [
       "High waist with elastic back, hidden zipper and button closure for a secure fit",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FCMDWM2F/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FCMDWM2F"
   },
   {
     id: "pavoi-paperclip-layered-necklace-white-gold",
@@ -2288,7 +2304,7 @@ const PRODUCTS = [
       "Lightweight everyday layering necklace for knits, blouses and dresses",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B09LDD9Q1X/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B09LDD9Q1X"
   },
   {
     id: "grace-karin-sequin-cocktail-party-dress",
@@ -2310,7 +2326,7 @@ const PRODUCTS = [
       "Elastic waist and a wrap-style hem on an above-knee bodycon cut that moves easily all night",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FC6PM3XP/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FC6PM3XP"
   },
   {
     id: "berylove-sequin-midi-bodycon-holiday-dress",
@@ -2332,7 +2348,7 @@ const PRODUCTS = [
       "Front ruching and a side slit on a midi length that keeps the look formal-occasion appropriate",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FWRR5R52/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FWRR5R52"
   },
   {
     id: "prettygarden-knit-sweater-maxi-dress",
@@ -2353,7 +2369,7 @@ const PRODUCTS = [
       "Self-tie belt defines the waist; the maxi bodycon length pairs with boots or heels",
       "Amazon Prime eligible with fast shipping and free 30-day returns"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0C7KGJK71/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0C7KGJK71"
   },
   {
     id: "grace-karin-cap-sleeve-sequin-midi-dress-rose-gold",
@@ -2374,7 +2390,7 @@ const PRODUCTS = [
       "Elastic waistline and a hips-wrapped silhouette that flatters without restricting",
       "Made for cocktail parties, weddings, birthdays, Christmas and New Year's Eve \u2014 one dress for the whole season"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D31PV5FC/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D31PV5FC"
   },
   {
     id: "grace-karin-cap-sleeve-bodycon-midi-dress-royal-blue",
@@ -2396,7 +2412,7 @@ const PRODUCTS = [
       "95% polyester, 5% elastane with a soft lining \u2014 comfortable all day",
       "Sizes S to 2XL, with the seller's size chart on the listing for accurate fit"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FM23WPT5/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FM23WPT5"
   },
   {
     id: "ekouaer-satin-button-down-nightshirt-dark-pink",
@@ -2418,7 +2434,7 @@ const PRODUCTS = [
       "High-low hem that covers comfortably \u2014 a nightshirt, not lingerie",
       "A listed gift pick for girlfriend, wife, mother, sister or friends \u2014 Christmas, birthdays and beyond"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BBQV871Z/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BBQV871Z"
   },
   {
     id: "grace-karin-velvet-cowl-neck-dress-wine-red",
@@ -2439,7 +2455,7 @@ const PRODUCTS = [
       "Soft, stretchy velvet with a rich sheen and beautiful drape \u2014 the depth of wine red reads expensive in party light",
       "Made for weddings, cocktail parties, date nights, graduations, birthdays, holiday parties and formal dinners \u2014 one dress for the whole season"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D7HXG3B9/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D7HXG3B9"
   },
   {
     id: "sissyaki-velvet-maxi-dress-caramel",
@@ -2460,7 +2476,7 @@ const PRODUCTS = [
       "Soft ribbed velvet in warm caramel \u2014 comfortable, stretchy and warm for winter weddings and holiday parties",
       "Easy pull-on closure with no stiff zippers \u2014 made for corporate holiday parties, Thanksgiving dinners and New Year\u2019s Eve"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CBKGZSY2/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CBKGZSY2"
   },
   {
     id: "dream-pairs-slingback-kitten-heels-gold",
@@ -2482,7 +2498,7 @@ const PRODUCTS = [
       "2.95-inch kitten heel lengthens the leg without compromising comfort",
       "Adjustable ankle strap with a buckle \u2014 a customized, secure fit that stays put while you dance"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D93F7R6S/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D93F7R6S"
   },
   {
     id: "grace-karin-two-piece-sequin-dress-blue",
@@ -2503,7 +2519,7 @@ const PRODUCTS = [
       "3/4-sleeve open-front chiffon shrug with sequin sleeve cuff",
       "Made for wedding parties, birthdays, dating, homecoming and evening parties \u2014 one set for the whole season"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DNF9GM3Y/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DNF9GM3Y"
   },
   {
     id: "ekouaer-satin-pajama-set-striped-blue",
@@ -2524,7 +2540,7 @@ const PRODUCTS = [
       "Boxer shorts with drawstring elastic waist and ruffle hem",
       "A listed gift pick for Christmas Day, New Year, birthdays and beyond"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CJJ6MPKS/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CJJ6MPKS"
   },
   {
     id: "grace-karin-mock-neck-dress-peacock-blue",
@@ -2546,7 +2562,7 @@ const PRODUCTS = [
       "Contrast fabric: anti-wrinkle, lined, moderately thick and breathable",
       "Made for business cocktail parties and a day at the office"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DDHBLM8X/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DDHBLM8X"
   },
   {
     id: "tindtop-formal-evening-clutch-black",
@@ -2567,7 +2583,7 @@ const PRODUCTS = [
       "3-in-1 style: evening bag, crossbody or shoulder bag with a detachable silver chain",
       "Perfect for weddings, birthdays, homecoming, prom, parties and cocktails"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0C3LC21LY/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0C3LC21LY"
   },
   {
     id: "missnine-bow-flap-evening-bag-gold",
@@ -2589,7 +2605,7 @@ const PRODUCTS = [
       "Detachable chain — carry it as a clutch, shoulder bag or crossbody",
       "Made for weddings, parties, proms, cocktail parties and formal events"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DBZJ5HRJ/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DBZJ5HRJ"
   },
   {
     id: "m-mooham-gold-initial-bracelet-letter-a",
@@ -2611,7 +2627,7 @@ const PRODUCTS = [
       "Premium 316L stainless steel — hypoallergenic, lead free, nickel free, never fades or tarnishes",
       "Arrives in a gift box with a message card — ready for giving"
     ],
-    amazonLink: "https://www.amazon.com/dp/B08CHHM5DJ/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B08CHHM5DJ"
   },
   {
     id: "bbonlinedress-halter-cocktail-hi-lo-dress-red",
@@ -2633,7 +2649,7 @@ const PRODUCTS = [
       "Made for cocktail parties, proms, weddings, dates, homecoming and holiday evenings",
       "Ruffled hem adds a playful, feminine finish to a classic cocktail shape"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D5B38Q3K/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D5B38Q3K"
   },
   {
     id: "dream-pairs-strappy-stiletto-lace-up-heeled-sandals-hot-pink",
@@ -2654,7 +2670,7 @@ const PRODUCTS = [
       "Padded 4mm latex insole cushions the foot and supports the arch",
       "Made for proms, parties, dates and every holiday night out"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0D3DFZ4PY/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0D3DFZ4PY"
   },
   {
     id: "perzeal-bow-tie-neck-peplum-bodycon-midi-dress-burgundy",
@@ -2676,7 +2692,7 @@ const PRODUCTS = [
       "Back zipper closure; stretchy spandex and polyester that moves with you",
       "Made for evening, party, prom, weddings, business and formal occasions"
     ],
-    amazonLink: "https://www.amazon.com/dp/B095X7NVGB/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B095X7NVGB"
   },
   {
     id: "berylove-formal-flutter-sleeve-wedding-guest-long-dress-army-green",
@@ -2697,7 +2713,7 @@ const PRODUCTS = [
       "Flared skirt, flattering and sophisticated, made for weddings and cocktails",
       "Army green — the deep, festive shade that photographs beautifully"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0H14521TY/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0H14521TY"
   },
   {
     id: "ever-pretty-sequin-mermaid-formal-dress-silver",
@@ -2718,7 +2734,7 @@ const PRODUCTS = [
       "Silver sequins on a smooth lining — glamour without the scratch",
       "Made for glamorous evenings, proms, military balls and cruise formal nights"
     ],
-    amazonLink: "https://www.amazon.com/dp/B07T42DFQT/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B07T42DFQT"
   },
   {
     id: "btfbm-high-neck-ruched-bodycon-mini-dress-peacock-blue",
@@ -2740,7 +2756,7 @@ const PRODUCTS = [
       "Lightweight, breathable fabric — comfortable from the office party to the last dance",
       "Made for cocktail nights, date nights, club evenings and wedding-guest moments"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DTDVYV5F/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DTDVYV5F"
   },
   {
     id: "prettygarden-floral-puff-sleeve-mini-dress-black-white-flower",
@@ -2762,7 +2778,7 @@ const PRODUCTS = [
       "Flared ruffle hem that moves — the mini that dances back",
       "Black base with a small white floral print — reads dressy at a party, easy at brunch"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BPM98FWC/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BPM98FWC"
   },
   {
     id: "prettygarden-strapless-tube-bodycon-ruched-maxi-dress-dark-blue",
@@ -2784,7 +2800,7 @@ const PRODUCTS = [
       "Soft, stretchy fabric — comfortable from the office party to the last dance",
       "Made for cocktail nights, date nights, weddings and evening parties"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0DQT3CXXP/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0DQT3CXXP"
   },
   {
     id: "dkny-balloon-sleeve-twist-front-chiffon-midi-dress-midnight-navy",
@@ -2806,7 +2822,7 @@ const PRODUCTS = [
       "Asymmetric hi-lo hem with a sheer chiffon overlay — the midi that floats when you walk",
       "Day-to-night by design — from the office to date night with a shoe change"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0BRRPQMX3/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0BRRPQMX3"
   },
   {
     id: "memoriesea-one-shoulder-high-split-maxi-dress-shallow-apricot",
@@ -2827,7 +2843,7 @@ const PRODUCTS = [
       "Lightweight, soft, shiny satin-look fabric — smooth and comfortable from dinner to the last dance",
       "Made for date nights, holiday parties, cocktails, weddings and Christmas evenings"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0CN65VHKZ/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0CN65VHKZ"
   },
   {
     id: "cololura-sequin-halter-tassel-mermaid-maxi-dress-black-gold",
@@ -2849,9 +2865,22 @@ const PRODUCTS = [
       "Curve-hugging bodycon construction with a long mermaid hem — a dramatic sparkling silhouette",
       "Made for prom, masquerade parties, black-tie events, cocktail evenings, balls and banquets"
     ],
-    amazonLink: "https://www.amazon.com/dp/B0FG8GQY5Y/?tag=likeefashionh-20"
+    amazonLink: "https://www.amazon.com/dp/B0FG8GQY5Y"
   }
 ];
+
+/**
+ * Rebuild every stored product link with the current page section's tracking ID,
+ * so direct amazonLink renders (cards, quick view, bundles) carry the right tag too.
+ * Stored amazonLink values are kept tag-free in this file on purpose.
+ */
+PRODUCTS.forEach(function (product) {
+  if (product.asin) {
+    product.amazonLink = getAffiliateLink(product.asin, product.amazonLink);
+  } else if (product.amazonLink && !/[?&]tag=/.test(product.amazonLink)) {
+    product.amazonLink += (product.amazonLink.includes("?") ? "&" : "?") + "tag=" + getAffiliateTag();
+  }
+});
 
 /**
  * Curated "Shop The Look" Outfits (High Conversion Multi-Item Bundles)
@@ -2964,7 +2993,7 @@ const OUTFITS = [
         category: "Eyewear",
         price: "$15.99",
         asin: "B0H3V41YPX",
-        amazonLink: "https://www.amazon.com/dp/B0H3V41YPX/?tag=likeefashionh-20&linkCode=ogi&th=1"
+        amazonLink: "https://www.amazon.com/dp/B0H3V41YPX&linkCode=ogi&th=1"
       }
     ]
   },
