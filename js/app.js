@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="v5-rating-num">${product.rating.toFixed(1)}</span>
               <span class="reviews-count">(${product.reviewsCount.toLocaleString()})</span>
             </div>
-            <h4 class="product-title" title="${product.title}"><a href="products/${product.id}.html" style="color: inherit; text-decoration: none;">${product.title}</a></h4>
+            <h4 class="product-title" title="${product.title}"><a href="products/${product.id}" style="color: inherit; text-decoration: none;">${product.title}</a></h4>
             <div class="product-tags">
               ${product.tags.map(tag => `<span class="product-tag">${tag}</span>`).join("")}
             </div>
@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
               </svg>
               <span>Check Price on Amazon</span>
             </a>
-            <a href="products/${product.id}.html" class="product-view-details-link" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; color: var(--accent-gold); border: 1px solid var(--border-gold); border-radius: var(--radius-full); transition: all 0.2s ease; text-decoration: none;">
+            <a href="products/${product.id}" class="product-view-details-link" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; color: var(--accent-gold); border: 1px solid var(--border-gold); border-radius: var(--radius-full); transition: all 0.2s ease; text-decoration: none;">
               <span>Read Full Review &amp; Fit Guide</span> &rarr;
             </a>
           </div>
@@ -545,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <h4 class="guide-title">${guide.title}</h4>
             <p class="guide-excerpt">${guide.excerpt}</p>
-            <a href="guides/${guide.id}.html" class="guide-link">
+            <a href="guides/${guide.id}" class="guide-link">
               <span>Read Full Edit</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -837,7 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
             <span>Save to Pinterest &bull; Pin Item</span>
           </button>
-          <a href="products/${product.id}.html" class="quickview-details-link" style="display: block; text-align: center; margin-top: 10px; font-size: 0.84rem; color: var(--accent-gold); font-weight: 600; text-decoration: underline;">
+          <a href="products/${product.id}" class="quickview-details-link" style="display: block; text-align: center; margin-top: 10px; font-size: 0.84rem; color: var(--accent-gold); font-weight: 600; text-decoration: underline;">
             View Dedicated Product Page &amp; Full Reviews &rarr;
           </a>
           <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
@@ -1201,7 +1201,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="spotlight-empty-state">
             <p>No curated pieces found matching "<strong>${escapeHtml(q)}</strong>".</p>
             <p class="spotlight-empty-hint">Try a category (&ldquo;dress&rdquo;, &ldquo;sneakers&rdquo;), a brand, or a price like &ldquo;under $25&rdquo;.</p>
-            <a href="${siteUrl("shop.html")}" class="btn-secondary" onclick="closeSpotlightSearch()" style="margin-top: 10px; display: inline-block;">Browse Full Shop Catalog &rarr;</a>
+            <a href="${siteUrl("shop")}" class="btn-secondary" onclick="closeSpotlightSearch()" style="margin-top: 10px; display: inline-block;">Browse Full Shop Catalog &rarr;</a>
           </div>
         `;
         return;
@@ -1210,7 +1210,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resultsContainer.innerHTML = matched.map(p => {
         const affLink = getAffiliateLink(p.asin, p.amazonLink);
         return `
-          <a href="${siteUrl("products/" + p.id + ".html")}" class="spotlight-item" onclick="closeSpotlightSearch()">
+          <a href="${siteUrl("products/" + p.id)}" class="spotlight-item" onclick="closeSpotlightSearch()">
             <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
             <div class="spotlight-item-content">
               <div class="spotlight-item-title">${escapeHtml(p.title)}</div>
@@ -1270,7 +1270,7 @@ document.addEventListener("DOMContentLoaded", () => {
    * shop.html. A real page is simpler, shareable and works everywhere.
    */
   function initWishlistNav() {
-    const goToWishlist = () => { window.location.href = siteUrl("wishlist.html"); };
+    const goToWishlist = () => { window.location.href = siteUrl("wishlist"); };
     document.querySelectorAll("#wishlist-header-btn, .action-btn[title='Saved Favorites']").forEach(btn => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -1307,8 +1307,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <h3>Your wishlist is empty</h3>
             <p>Tap the heart on any piece you love and it will be waiting for you here.</p>
             <div class="wl-empty-actions">
-              <a href="${siteUrl("shop.html")}" class="wl-btn-primary">Browse the Shop</a>
-              <a href="${siteUrl("holiday-event-shop.html")}" class="wl-btn-secondary">Holiday Event Shop</a>
+              <a href="${siteUrl("shop")}" class="wl-btn-primary">Browse the Shop</a>
+              <a href="${siteUrl("holiday-event-shop")}" class="wl-btn-secondary">Holiday Event Shop</a>
             </div>
           </div>
         `;
@@ -1320,16 +1320,16 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
           <article class="wl-card">
             <button class="wl-remove" onclick="removeWishlistItem('${p.id}', event)" aria-label="Remove from wishlist" title="Remove">&times;</button>
-            <a class="wl-card-img" href="${siteUrl("products/" + p.id + ".html")}">
+            <a class="wl-card-img" href="${siteUrl("products/" + p.id)}">
               <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
             </a>
             <div class="wl-card-body">
-              <h3 class="wl-card-title"><a href="${siteUrl("products/" + p.id + ".html")}">${escapeHtml(p.title)}</a></h3>
+              <h3 class="wl-card-title"><a href="${siteUrl("products/" + p.id)}">${escapeHtml(p.title)}</a></h3>
               <div class="wl-card-rating"><span class="stars">${renderStarRating(p.rating)}</span><span class="wl-card-rating-num">${p.rating.toFixed(1)} (${(p.reviewsCount || 0).toLocaleString()} reviews)</span></div>
               <div class="wl-card-price">$${p.price.toFixed(2)}${p.originalPrice ? ` <span class="wl-card-was">$${p.originalPrice.toFixed(2)}</span>` : ""}</div>
               <div class="wl-card-actions">
                 <a href="${affLink}" target="_blank" rel="nofollow sponsored noopener" class="wl-btn-primary" onclick="trackClick('${p.id}', 'wishlist_page')">View on Amazon</a>
-                <a href="${siteUrl("products/" + p.id + ".html")}" class="wl-btn-secondary">Details</a>
+                <a href="${siteUrl("products/" + p.id)}" class="wl-btn-secondary">Details</a>
               </div>
             </div>
           </article>
@@ -1351,7 +1351,7 @@ document.addEventListener("DOMContentLoaded", () => {
    * product you are viewing was impossible.
    */
   function initPdpWishlistButton() {
-    const match = window.location.pathname.match(/\/products\/([a-z0-9-]+)\.html/i);
+    const match = window.location.pathname.match(/\/products\/([a-z0-9-]+)(?:\.html)?/i);
     if (!match) return;
     const productId = match[1];
     ensureCatalog().then(ok => {
@@ -1433,7 +1433,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
             <span>Save to Pinterest &bull; Pin Item</span>
           </button>
-          <a href="products/${product.id}.html" class="quickview-details-link" style="display: block; text-align: center; margin-top: 10px; font-size: 0.84rem; color: var(--accent-gold); font-weight: 600; text-decoration: underline;">
+          <a href="products/${product.id}" class="quickview-details-link" style="display: block; text-align: center; margin-top: 10px; font-size: 0.84rem; color: var(--accent-gold); font-weight: 600; text-decoration: underline;">
             View Dedicated Product Page &amp; Full Reviews &rarr;
           </a>
           <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
@@ -1581,7 +1581,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!product) return;
 
     const baseUrl = "https://lookiqfashion.com/";
-    const pageUrl = `${baseUrl}products/${product.id}.html`;
+    const pageUrl = `${baseUrl}products/${product.id}`;
     const imgUrl = product.image.startsWith("http") ? product.image : `${baseUrl}${product.image}`;
     const description = `${product.title} - Verified Amazon Find on LOOKIQ for $${product.price.toFixed(2)}. Check sizing, reviews & style tips!`;
 
@@ -1598,7 +1598,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!outfit) return;
 
     const baseUrl = "https://lookiqfashion.com/";
-    const pageUrl = `${baseUrl}lookbook.html#${outfitId}`;
+    const pageUrl = `${baseUrl}lookbook#${outfitId}`;
     const imgUrl = outfit.image.startsWith("http") ? outfit.image : `${baseUrl}${outfit.image}`;
     const description = `${outfit.title} (${outfit.tag}) - Shop this complete aesthetic outfit capsule on LOOKIQ!`;
 
@@ -1695,56 +1695,56 @@ document.addEventListener("DOMContentLoaded", () => {
         category: 'OUTERWEAR • THE LOOK FOR LESS',
         title: 'Farktop Double-Breasted Long Trench Coat',
         meta: 'Verified Amazon Prime Deal • <strong>$39.99</strong> (Save $1,400+ vs Burberry)',
-        link: 'products/oversized-trench-coat.html'
+        link: 'products/oversized-trench-coat'
       },
       {
         num: '#02',
         category: 'EYEWEAR • CELINE TRIOMPHE TWIN',
         title: 'SOJOS Retro Oval Polarized Sunglasses',
         meta: 'Verified UV400 Protection • <strong>$15.99</strong> (Save $334 vs Luxury)',
-        link: 'products/retro-oval-sunglasses.html'
+        link: 'products/retro-oval-sunglasses'
       },
       {
         num: '#03',
         category: 'BAGS • THE ROW BOURSE TWIN',
         title: 'Soft Vegan Leather Slouchy Hobo Shoulder Bag',
         meta: 'Ultra-Soft Aesthetic Drape • <strong>$28.90</strong> (Save $1,420 vs Luxury)',
-        link: 'products/slouchy-hobo-shoulder-bag.html'
+        link: 'products/slouchy-hobo-shoulder-bag'
       },
       {
         num: '#04',
         category: 'KNITWEAR • AUTUMN CAPSULE',
         title: 'ANRABESS Chunky Batwing Turtleneck Sweater',
         meta: 'Heavyweight Ribbed Knit • <strong>$39.99</strong> (4.6★ 8,900+ Reviews)',
-        link: 'products/oversized-turtleneck-sweater.html'
+        link: 'products/oversized-turtleneck-sweater'
       },
       {
         num: '#05',
         category: 'PANTS • CAPSULE ESSENTIAL',
         title: 'Nimin High-Waisted Wide-Leg Pleated Trousers',
         meta: 'Flattering Drape with Pockets • <strong>$34.99</strong> (4.7★ 4,120+ Reviews)',
-        link: 'products/pleated-wide-leg-trousers.html'
+        link: 'products/pleated-wide-leg-trousers'
       },
       {
         num: '#06',
         category: 'RESORT • SUMMER CHIC',
         title: 'Ekouaer Casual Button-Down Beach Shirt Coverup',
         meta: 'Breezy Linen Feel • <strong>$29.99</strong> (4.8★ 7,300+ Reviews)',
-        link: 'products/beach-shirt-coverup.html'
+        link: 'products/beach-shirt-coverup'
       },
       {
         num: '#07',
         category: 'SHOES • BESTSELLING BOOT',
         title: 'SODA Chance Lug Sole Chelsea Ankle Booties',
         meta: 'Elastic Gore Pull-On • <strong>$34.50</strong> (4.7★ 9,400+ Reviews)',
-        link: 'products/chunky-chelsea-booties.html'
+        link: 'products/chunky-chelsea-booties'
       },
       {
         num: '#08',
         category: 'JEWELRY • EVERYDAY STAPLE',
         title: 'PAVOI 14K Gold Plated Thick Huggie Hoop Earrings',
         meta: 'Hypoallergenic Classic • <strong>$12.95</strong> (4.9★ 45,000+ Reviews)',
-        link: 'products/gold-huggie-hoop-earrings.html'
+        link: 'products/gold-huggie-hoop-earrings'
       }
     ];
 
