@@ -7,6 +7,7 @@
 
 - [Home](https://lookiqfashion.com/): Curated Amazon fashion finds for women — quiet-luxury and designer-inspired pieces, buying guides and outfit ideas.
 - [Shop](https://lookiqfashion.com/shop): The full LOOKIQ catalogue of curated Amazon fashion products for women, newest first.
+- [Today's Deals](https://lookiqfashion.com/deals): Today's verified Amazon fashion price drops — catalogue finds at least 15% below their earlier tracked prices, re-checked daily.
 - [Guides](https://lookiqfashion.com/guides): All LOOKIQ buying guides and reviews — honest picks with prices and ratings taken from the product listings.
 - [Top Sellers](https://lookiqfashion.com/top-sellers): LOOKIQ's most popular and best-rated Amazon fashion picks in one place.
 - [Holiday Event Shop](https://lookiqfashion.com/holiday-event-shop): Holiday and event outfits — Thanksgiving, Black Friday, Christmas parties, Hanukkah and New Year's Eve picks.
