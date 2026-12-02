@@ -2866,6 +2866,72 @@ const PRODUCTS = [
       "Made for prom, masquerade parties, black-tie events, cocktail evenings, balls and banquets"
     ],
     amazonLink: "https://www.amazon.com/dp/B0FG8GQY5Y"
+  },
+  {
+    id: "amazon-essentials-cotton-modal-pajama-set",
+    asin: "B0D8V4PC76",
+    title: "Amazon Essentials Cotton Modal Pajama Set — Blush Floral",
+    category: "women",
+    subCategory: "Sleepwear & Lounge",
+    badge: "Stocking Stuffer Pick",
+    price: 22.40,
+    originalPrice: 23.70,
+    rating: 4.5,
+    reviewsCount: 11077,
+    image: "assets/products/amazon-essentials-cotton-modal-pajama-set.jpg",
+    tags: ["Amazon Fashion", "Pajama Set", "Amazon Essentials", "Christmas Gifts", "Loungewear"],
+    shortDesc: "A super-soft cotton-modal pajama set with a button-front notch-collar top and full-length pants in a blush floral print — the $22.40 giftable sleep set rated 4.5 by 11,077 Amazon buyers.",
+    features: [
+      "Super-soft cotton-modal jersey with gentle stretch — breathable comfort for sleeping and lounging",
+      "Button-front long-sleeve top with a classic notch collar, single patch pocket and delicate contrast piping",
+      "Full-length pants with an elasticated waistband and adjustable tie waist — relaxed through the hip and thigh",
+      "Made for slow holiday mornings, cozy nights in and gifting — the stocking stuffer that feels premium"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0D8V4PC76"
+  },
+  {
+    id: "simplee-v-neck-velvet-maxi-dress-burnt-orange",
+    asin: "B0C7Q3XDM7",
+    title: "Simplee V-Neck Velvet Maxi Dress — Burnt Orange",
+    category: "women",
+    subCategory: "Dresses",
+    badge: "Holiday Party Pick",
+    price: 59.99,
+    originalPrice: 59.99,
+    rating: 4.5,
+    reviewsCount: 2410,
+    image: "assets/products/simplee-v-neck-velvet-maxi-dress-burnt-orange.jpg",
+    tags: ["Amazon Fashion", "Velvet Dress", "Maxi Dress", "Holiday Dresses", "Wedding Guest"],
+    shortDesc: "A burnt-orange velvet maxi dress with a V-neckline, short flutter sleeves and a smocked empire waist — the $59.99 holiday party dress rated 4.5 by 2,410 Amazon buyers.",
+    features: [
+      "Rich burnt-orange velvet with fine pleats — soft, flowy and lightweight with a flattering light-catching sheen",
+      "V-neckline with short flutter sleeves and a smocked high empire waist that skims comfortably over the tummy",
+      "A-line ankle-length skirt in an easy pull-on fit — size-inclusive fits run to plus, true to size per buyers",
+      "Made for Christmas parties, holiday dinners, weddings and evening events"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0C7Q3XDM7"
+  },
+  {
+    id: "dream-pairs-square-toe-knee-high-riding-boots-tan",
+    asin: "B0DWT1KVZD",
+    title: "DREAM PAIRS Square Toe Knee High Riding Boots — Tan",
+    category: "women",
+    subCategory: "Boots",
+    badge: "Winter Staple",
+    price: 52.99,
+    originalPrice: 52.99,
+    rating: 4.2,
+    reviewsCount: 649,
+    image: "assets/products/dream-pairs-square-toe-knee-high-riding-boots-tan.jpg",
+    tags: ["Amazon Fashion", "Knee High Boots", "Riding Boots", "Winter Boots", "Quiet Luxury"],
+    shortDesc: "Tan knee-high riding boots with a chic square toe, a low 1.8-inch block heel and an easy side zip — the $52.99 winter boot rated 4.2 by 649 Amazon buyers.",
+    features: [
+      "Chic square toe on a classic knee-high riding silhouette — pairs with dresses, skirts and jeans alike",
+      "Comfortable 1.8-inch low block heel — all-day height without the wobble",
+      "Side zipper for easy on and off, in a smooth faux-leather finish in warm tan",
+      "Made for winter days out, holiday markets, office looks and sweater-dress outfits"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0DWT1KVZD"
   }
 ];
 
