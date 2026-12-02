@@ -2932,6 +2932,29 @@ const PRODUCTS = [
       "Made for winter days out, holiday markets, office looks and sweater-dress outfits"
     ],
     amazonLink: "https://www.amazon.com/dp/B0DWT1KVZD"
+  },
+  {
+    id: "patricia-nash-carducci-leather-tote-brown",
+    asin: "B00KWK1T80",
+    title: "Patricia Nash Carducci Leather Tote — Brown",
+    category: "women",
+    subCategory: "Bags",
+    badge: "Premium Gift Pick",
+    price: 239.00,
+    originalPrice: 280.00,
+    rating: 4.4,
+    reviewsCount: 77,
+    image: "assets/products/patricia-nash-carducci-leather-tote-brown.jpg",
+    tags: ["Amazon Fashion", "Leather Tote", "Satchel Bag", "Designer Gift", "Quiet Luxury"],
+    shortDesc: "A full-grain Italian leather satchel tote with a tooled floral front and twisted rope handles — the $239.00 statement bag rated 4.4 by 77 Amazon buyers.",
+    features: [
+      "Full-grain Italian leather satchel with a tooled floral front — craftsmanship-first, built to last",
+      "Twisted rope leather handles with a vintage-inspired top-zip silhouette and a dust bag included",
+      "Organised interior: main compartment with a zip pocket, two slip pockets and two additional compartments",
+      "13½″ W × 10½″ H × 6″ D with a 10″ handle drop — a true everyday large tote",
+      "A giftable statement piece for Christmas, birthdays and milestone moments"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B00KWK1T80/?tag=likeefashionh-20"
   }
 ];
 
