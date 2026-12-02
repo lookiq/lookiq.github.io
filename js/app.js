@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!catalogPromise) {
       catalogPromise = new Promise(resolve => {
         const s = document.createElement("script");
-        s.src = SITE_BASE + "js/data.js?v=6.3";
+        s.src = SITE_BASE + "js/data.js?v=7.8";
         s.onload = () => resolve(typeof PRODUCTS !== "undefined");
         s.onerror = () => resolve(false);
         document.head.appendChild(s);
