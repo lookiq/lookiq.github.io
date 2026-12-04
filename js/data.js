@@ -2955,6 +2955,28 @@ const PRODUCTS = [
       "A giftable statement piece for Christmas, birthdays and milestone moments"
     ],
     amazonLink: "https://www.amazon.com/dp/B00KWK1T80/?tag=likeefashionh-20"
+  },
+  {
+    id: "pavoi-3mm-cz-classic-tennis-bracelet-yellow-gold",
+    asin: "B07TBN9JRJ",
+    title: "PAVOI 14K Gold Plated 3mm CZ Classic Tennis Bracelet — Yellow Gold",
+    category: "women",
+    subCategory: "Jewelry",
+    badge: "Best Seller",
+    price: 20.95,
+    rating: 4.3,
+    reviewsCount: 32410,
+    image: "assets/products/pavoi-3mm-cz-classic-tennis-bracelet-yellow-gold.jpg",
+    tags: ["Amazon Fashion", "Tennis Bracelet", "Gold Jewelry", "Stocking Stuffers", "Christmas Gifts"],
+    shortDesc: "A 14K yellow-gold tennis bracelet with a continuous row of 3mm cubic zirconia stones — the $20.95 best seller rated 4.3 by 32,410 Amazon buyers.",
+    features: [
+      "3mm cubic zirconia stones in a continuous four-prong 14K gold-plated setting — the classic tennis-bracelet line",
+      "14K yellow-gold plated finish with a secure box clasp — the #1 Best Seller in Women's Tennis Bracelets",
+      "Sizes 6.5–7.5 inches in yellow, white and rose gold — this listing is the 6.5-inch yellow-gold version",
+      "2K+ bought in the past month — the giftable bracelet 32,410 buyers already rated 4.3 stars",
+      "A ready-to-gift stocking stuffer at $20.95 — under the $25 gift band"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07TBN9JRJ/?tag=likeefashionh-20"
   }
 ];
 
