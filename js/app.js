@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!catalogPromise) {
       catalogPromise = new Promise(resolve => {
         const s = document.createElement("script");
-        s.src = SITE_BASE + "js/data.js?v=7.9";
+        s.src = SITE_BASE + "js/data.js?v=8.0";
         s.onload = () => resolve(typeof PRODUCTS !== "undefined");
         s.onerror = () => resolve(false);
         document.head.appendChild(s);
@@ -1736,7 +1736,7 @@ document.addEventListener("DOMContentLoaded", () => {
         num: '#07',
         category: 'SHOES • BESTSELLING BOOT',
         title: 'SODA Chance Lug Sole Chelsea Ankle Booties',
-        meta: 'Elastic Gore Pull-On • <strong>$34.50</strong> (4.7★ 9,400+ Reviews)',
+        meta: 'Elastic Gore Pull-On • <strong>$39.98</strong> (4.7★ 9,400+ Reviews)',
         link: 'products/chunky-chelsea-booties'
       },
       {
