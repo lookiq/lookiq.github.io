@@ -2977,6 +2977,29 @@ const PRODUCTS = [
       "A ready-to-gift stocking stuffer at $20.95 — under the $25 gift band"
     ],
     amazonLink: "https://www.amazon.com/dp/B07TBN9JRJ/?tag=likeefashionh-20"
+  },
+  {
+    id: "swomog-silk-satin-pajama-set-pink",
+    asin: "B087D369NS",
+    title: "SWOMOG Silk Satin Pajama Set — Pink, Short-Sleeve Button-Down Top with Long Pants",
+    category: "women",
+    subCategory: "Sleepwear",
+    badge: "Holiday Gift Pick",
+    price: 18.99,
+    originalPrice: 23.99,
+    rating: 4.5,
+    reviewsCount: 2034,
+    image: "assets/products/swomog-silk-satin-pajama-set-pink.jpg",
+    tags: ["Amazon Fashion", "Satin Pajamas", "Christmas Gifts", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "A light-pink silk-satin pajama set with a short-sleeve button-down top and matching long pants — the $18.99 Christmas-morning set rated 4.5 by 2,034 Amazon buyers.",
+    features: [
+      "Silky satin two-piece set — short-sleeve button-down top with black piping, chest pocket and black buttons, matching long pants",
+      "Light pink satin with a soft sheen, in 100+ colors and patterns — this listing is the pink short-sleeve top and long-pants set",
+      "4.5 stars from 2,034 Amazon buyers — rated 9/10 on pricehistory.app",
+      "At $18.99 it is the lowest price ever tracked for this set (average $21, highest $23.99)",
+      "A ready-to-gift stocking stuffer at $18.99 — under the $25 gift band"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B087D369NS/?tag=likeefashionh-20"
   }
 ];
 
