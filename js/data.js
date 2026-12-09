@@ -3000,6 +3000,29 @@ const PRODUCTS = [
       "A ready-to-gift stocking stuffer at $18.99 — under the $25 gift band"
     ],
     amazonLink: "https://www.amazon.com/dp/B087D369NS/?tag=likeefashionh-20"
+  },
+  {
+    id: "anne-klein-womens-bracelet-watch-champagne-gold",
+    asin: "B09WNHPB79",
+    title: "Anne Klein Women's Bracelet Watch — Champagne Dial, Gold-Tone",
+    category: "women",
+    subCategory: "Watches",
+    badge: "Top Rated",
+    price: 39.99,
+    originalPrice: 75.00,
+    rating: 4.6,
+    reviewsCount: 6601,
+    image: "assets/products/anne-klein-womens-bracelet-watch-champagne-gold.jpg",
+    tags: ["Amazon Fashion", "Gold Watch", "Watches", "Christmas Gifts", "Gift For Her"],
+    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $39.99 gift pick rated 4.6 by 6,601 Amazon buyers.",
+    features: [
+      "Gold-tone rectangular case with a light champagne dial, Roman numerals XII and VI, and ANNE KLEIN under XII",
+      "Gold-tone link bracelet with a jewelry clasp and extender link — adjusts to a 7-inch wrist",
+      "4.6 stars from 6,601 Amazon buyers — rated 9.2/10 on pricehistory.app",
+      "At $39.99 it is 47% off the $75.00 list price (highest tracked $90.00)",
+      "A ready-to-gift Christmas pick at $39.99 — the gold watch that finishes a party outfit"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B09WNHPB79/?tag=likeefashionh-20"
   }
 ];
 
