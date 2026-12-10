@@ -3008,21 +3008,44 @@ const PRODUCTS = [
     category: "women",
     subCategory: "Watches",
     badge: "Top Rated",
-    price: 39.99,
+    price: 46.96,
     originalPrice: 75.00,
     rating: 4.6,
-    reviewsCount: 6601,
+    reviewsCount: 6619,
     image: "assets/products/anne-klein-womens-bracelet-watch-champagne-gold.jpg",
     tags: ["Amazon Fashion", "Gold Watch", "Watches", "Christmas Gifts", "Gift For Her"],
-    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $39.99 gift pick rated 4.6 by 6,601 Amazon buyers.",
+    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $46.96 gift pick rated 4.6 by 6,619 Amazon buyers.",
     features: [
       "Gold-tone rectangular case with a light champagne dial, Roman numerals XII and VI, and ANNE KLEIN under XII",
       "Gold-tone link bracelet with a jewelry clasp and extender link — adjusts to a 7-inch wrist",
-      "4.6 stars from 6,601 Amazon buyers — rated 9.2/10 on pricehistory.app",
-      "At $39.99 it is 47% off the $75.00 list price (highest tracked $90.00)",
-      "A ready-to-gift Christmas pick at $39.99 — the gold watch that finishes a party outfit"
+      "4.6 stars from 6,619 Amazon buyers — rated 9.2/10 on pricehistory.app",
+      "At $46.96 it is 37% off the $75.00 list price (highest tracked $90.00)",
+      "A ready-to-gift Christmas pick at $46.96 — the gold watch that finishes a party outfit"
     ],
     amazonLink: "https://www.amazon.com/dp/B09WNHPB79/?tag=likeefashionh-20"
+  },
+  {
+    id: "grace-karin-sequin-open-front-blazer-black",
+    asin: "B0D9H7JYWS",
+    title: "GRACE KARIN Sequin Open-Front Blazer — Black, 3/4 Sleeve",
+    category: "women",
+    subCategory: "Blazers",
+    badge: "Holiday Party Pick",
+    price: 23.99,
+    originalPrice: 33.24,
+    rating: 4.2,
+    reviewsCount: 250,
+    image: "assets/products/grace-karin-sequin-open-front-blazer-black.jpg",
+    tags: ["Amazon Fashion", "Sequin Blazer", "Christmas Party", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "A black sequin open-front blazer with 3/4 sleeves that turns a camisole and trousers into a holiday-party outfit — $23.99, rated 4.2 by 250 Amazon buyers, in sizes S–2XL.",
+    features: [
+      "All-over black sequins on a soft, lightweight knit — lined, open-front V-neck blazer silhouette with 3/4 sleeves",
+      "Sizes S–2XL, so the party layer works across the size range, not just sample sizes",
+      "4.2 stars from 250 Amazon buyers — rated 8.4/10 on pricehistory.app",
+      "At $23.99 it sits below its $33.24 tracked average price (highest tracked $45.99)",
+      "The under-$25 holiday-party layer: over a satin camisole, a slip dress or a plain tee with leather-look trousers"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0D9H7JYWS/?tag=likeefashionh-20"
   }
 ];
 
