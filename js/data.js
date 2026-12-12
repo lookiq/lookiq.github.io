@@ -3008,19 +3008,19 @@ const PRODUCTS = [
     category: "women",
     subCategory: "Watches",
     badge: "Top Rated",
-    price: 46.96,
+    price: 45.50,
     originalPrice: 75.00,
     rating: 4.6,
     reviewsCount: 6619,
     image: "assets/products/anne-klein-womens-bracelet-watch-champagne-gold.jpg",
     tags: ["Amazon Fashion", "Gold Watch", "Watches", "Christmas Gifts", "Gift For Her"],
-    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $46.96 gift pick rated 4.6 by 6,619 Amazon buyers.",
+    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $45.50 gift pick rated 4.6 by 6,619 Amazon buyers.",
     features: [
       "Gold-tone rectangular case with a light champagne dial, Roman numerals XII and VI, and ANNE KLEIN under XII",
       "Gold-tone link bracelet with a jewelry clasp and extender link — adjusts to a 7-inch wrist",
       "4.6 stars from 6,619 Amazon buyers — rated 9.2/10 on pricehistory.app",
-      "At $46.96 it is 37% off the $75.00 list price (highest tracked $90.00)",
-      "A ready-to-gift Christmas pick at $46.96 — the gold watch that finishes a party outfit"
+      "At $45.50 it is 39% off the $75.00 list price (highest tracked $90.00)",
+      "A ready-to-gift Christmas pick at $45.50 — the gold watch that finishes a party outfit"
     ],
     amazonLink: "https://www.amazon.com/dp/B09WNHPB79/?tag=likeefashionh-20"
   },
@@ -3070,6 +3070,29 @@ const PRODUCTS = [
     ],
     amazonLink: "https://www.amazon.com/dp/B0C5BTQGDJ/?tag=likeefashionh-20"
   },
+  {
+    id: "enjoynight-cotton-capri-pajama-set-grey-coffee-cup",
+    asin: "B07PSMDTQR",
+    title: "ENJOYNIGHT Cotton Capri Pajama Set — Grey Coffee-Cup Print, Short-Sleeve V-Neck Top",
+    category: "women",
+    subCategory: "Sleepwear",
+    badge: "Stocking Stuffer Pick",
+    price: 19.99,
+    originalPrice: 23.99,
+    rating: 4.5,
+    reviewsCount: 21772,
+    image: "assets/products/enjoynight-cotton-capri-pajama-set-grey-coffee-cup.jpg",
+    tags: ["Amazon Fashion", "Cotton Pajamas", "Christmas Gifts", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "A soft cotton-blend capri pajama set in heather grey with a playful coffee-cup print — the $19.99 stocking-stuffer gift set rated 4.5 by 21,772 Amazon buyers, in sizes S–3XL.",
+    features: [
+      "Soft, breathable cotton-blend two-piece set — short-sleeve V-neck top with matching capri pants",
+      "Heather-grey coffee-cup print with small pink hearts; stretchy elastic waist on the capris",
+      "Sizes S through 3XL — a genuinely inclusive range that makes gifting easy",
+      "4.5 stars from 21,772 Amazon buyers — rated 9/10 on pricehistory.app",
+      "At $19.99 it is 17% below the $23.99 list price, inside the under-$25 stocking-stuffer band"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07PSMDTQR/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  }
 ];
 
 /**
