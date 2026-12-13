@@ -2809,13 +2809,13 @@ const PRODUCTS = [
     category: "women",
     subCategory: "Dresses",
     badge: "Holiday Party Pick",
-    price: 59.50,
+    price: 78.40,
     originalPrice: 129.00,
     rating: 4.1,
     reviewsCount: 106,
     image: "assets/products/dkny-balloon-sleeve-twist-front-chiffon-midi-dress-midnight-navy.jpg",
     tags: ["Amazon Fashion", "Chiffon Dress", "Midi Dress", "Holiday Dresses", "Date Night Dress"],
-    shortDesc: "A midnight-navy balloon-sleeve twist-front chiffon midi dress — the $59.50 day-to-night dress rated 4.1 by 106 Amazon buyers.",
+    shortDesc: "A midnight-navy balloon-sleeve twist-front chiffon midi dress — the $78.40 day-to-night dress rated 4.1 by 106 Amazon buyers.",
     features: [
       "Sheer 3/4 balloon sleeves and a surplice V-neck — soft structure with movement",
       "Front twist at the waist and a fit-and-flare silhouette — definition without a belt",
@@ -3092,6 +3092,29 @@ const PRODUCTS = [
       "At $19.99 it is 17% below the $23.99 list price, inside the under-$25 stocking-stuffer band"
     ],
     amazonLink: "https://www.amazon.com/dp/B07PSMDTQR/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+{
+    id: "achiou-touchscreen-winter-gloves-dark-green",
+    asin: "B0936Y7DY5",
+    title: "Achiou Touchscreen Winter Gloves — Dark Green Knit, Soft Fleece-Lined",
+    category: "women",
+    subCategory: "Accessories",
+    badge: "Stocking Stuffer Pick",
+    price: 8.99,
+    originalPrice: 9.99,
+    rating: 4.3,
+    reviewsCount: 67365,
+    image: "assets/products/achiou-touchscreen-winter-gloves-dark-green.jpg",
+    tags: ["Amazon Fashion", "Winter Gloves", "Christmas Gifts", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "Dark green-black marled knit touchscreen winter gloves with black fingertips and a soft fleece lining — the $8.99 stocking stuffer rated 4.3 by 67,365 Amazon buyers.",
+    features: [
+      "Triple-finger conductive fingertips — text, swipe and take photos without bare hands",
+      "Dark green-black marled knit with black fingertips, soft fleece lining and ribbed cuff",
+      "Anti-slip silicone palm for a secure grip on a phone or coffee cup",
+      "4.3 stars from 67,365 Amazon buyers — rated 8.6/10 on pricehistory.app",
+      "At $8.99 it is 10% below the $9.99 list price, deep inside the under-$25 stocking-stuffer band"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 ];
 
