@@ -3115,6 +3115,29 @@ const PRODUCTS = [
       "At $8.99 it is 10% below the $9.99 list price, deep inside the under-$25 stocking-stuffer band"
     ],
     amazonLink: "https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "jewlpire-sterling-silver-box-chain-necklace-24-inch",
+    asin: "B07Z3QL4FH",
+    title: "Jewlpire 925 Sterling Silver Box Chain Necklace — 24 Inch, 0.8mm",
+    category: "women",
+    subCategory: "Jewelry",
+    badge: "Stocking Stuffer Pick",
+    price: 12.39,
+    originalPrice: 19.99,
+    rating: 4.4,
+    reviewsCount: 19573,
+    image: "assets/products/jewlpire-sterling-silver-box-chain-necklace-24-inch.jpg",
+    tags: ["Amazon Fashion", "Silver Necklace", "Box Chain", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "A delicate 0.8mm 925 sterling silver box chain necklace with a lobster claw clasp, 24 inch — the $12.39 stocking stuffer rated 4.4 by 19,573 Amazon buyers.",
+    features: [
+      "Genuine 925 sterling silver — hypoallergenic, nickel-free, anti-oxidation finish",
+      "Delicate 0.8mm box-link chain with a sturdy lobster claw clasp",
+      "24-inch length layers over sweaters and holiday dresses; wear solo or with a light pendant",
+      "4.4 stars from 19,573 Amazon buyers — rated 8.8/10 on pricehistory.app",
+      "At $12.39 it is 38% below the $19.99 list price, deep inside the under-$25 stocking-stuffer band"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07Z3QL4FH/?tag=likeefashionh-20"
   }
 ];
 
