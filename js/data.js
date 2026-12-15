@@ -3138,6 +3138,29 @@ const PRODUCTS = [
       "At $12.39 it is 38% below the $19.99 list price, deep inside the under-$25 stocking-stuffer band"
     ],
     amazonLink: "https://www.amazon.com/dp/B07Z3QL4FH/?tag=likeefashionh-20"
+  },
+  {
+    id: "cicy-bell-black-single-button-blazer",
+    asin: "B07WD9BS96",
+    title: "Cicy Bell Black Single-Button Blazer — Notch Lapel, Long Sleeve",
+    category: "women",
+    subCategory: "Blazers & Jackets",
+    badge: "Best Seller",
+    price: 43.68,
+    originalPrice: 58.99,
+    rating: 4.0,
+    reviewsCount: 23612,
+    image: "assets/products/cicy-bell-black-single-button-blazer.jpg",
+    tags: ["Amazon Fashion", "Black Blazer", "Workwear", "Quiet Luxury", "Capsule Wardrobe"],
+    shortDesc: "Amazon's #1 best-selling women's blazer: a tailored black single-button blazer with notch lapels and flap pockets — $43.68, rated 4.0 by 23,612 Amazon buyers.",
+    features: [
+      "#1 best seller in Women's Blazers & Suit Jackets on Amazon",
+      "Tailored slim fit with notch lapels, single button and two functional flap pockets",
+      "Wrinkle-resistant stretch fabric (75% polyester, 19% viscose, 6% spandex), fully lined",
+      "4.0 stars from 23,612 Amazon buyers — rated 8/10 on pricehistory.app",
+      "At $43.68 it is 26% below the $58.99 list price and under its $50.21 tracked average"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07WD9BS96/?tag=likeefashionh-20"
   }
 ];
 
