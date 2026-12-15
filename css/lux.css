@@ -327,8 +327,21 @@ body.lux .mobile-nav-link:active {
 body.lux .site-header.scrolled .action-btn { color: #8E1150; }
 body.lux .site-header.scrolled .action-btn:hover { color: #9E2B4E; }
 
-/* --- Desktop widening (2026-12-15): homepage sections 1240 -> 1400 on
-   large screens only, matching the site container. --- */
+/* --- Desktop FULL-WIDTH (owner order 2026-12-15 evening): homepage
+   sections + hero text use the same fluid shell as the site container
+   (--shell-w from styles.css: clamp(24px,3vw,56px) gutters, 1808px cap,
+   56px margins at 1920). Large screens only; mobile untouched. --- */
 @media (min-width: 1280px) {
-  .lux-sec, .lux-hero-inner, .lux-disc { max-width: 1400px; }
+  .lux-sec, .lux-hero-inner, .lux-disc {
+    width: var(--shell-w);
+    max-width: 1808px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  /* Principles band copy stays a readable centered measure */
+  .lux-prin { max-width: 1280px; }
+}
+/* Guide cards: 6 across once wide enough, instead of giant 3-across */
+@media (min-width: 1600px) {
+  .lux-guides { grid-template-columns: repeat(6, 1fr); gap: 20px; }
 }
