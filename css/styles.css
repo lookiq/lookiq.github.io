@@ -5873,11 +5873,82 @@ html, body {
   color: #ffffff;
 }
 
-/* --- Desktop container widening (owner-approved 2026-12-15; GA4: 70%
-   desktop users). Large screens only: main layout container 1280 -> 1400.
-   Article/guide body columns keep their own narrower inline max-width
-   (e.g. 880px), so readable measure is untouched. --- */
+/* --- Desktop FULL-WIDTH layout (owner order 2026-12-15 evening: red-boxed
+   empty side margins on a 1920px monitor). Large screens only (>=1280px);
+   mobile/tablet untouched. One shared shell width: fluid with a
+   clamp(24px, 3vw, 56px) gutter each side, capped at 1808px so ultrawide
+   stays sane (56px margins at 1920). Article/guide body columns keep
+   their own narrower inline max-width (880px) — readable measure intact.
+   Doubled-class selectors below deliberately outrank the page-inline
+   <style> blocks (shop/deals/PDP/404) without editing 190 files. --- */
 @media (min-width: 1280px) {
-  .container { max-width: 1400px; }
-  .announcement-bar .inner { max-width: 1400px; }
+  :root {
+    --shell-w: min(1808px, calc(100% - clamp(48px, 6vw, 112px)));
+  }
+
+  /* Main shell: header, nav, sections, footer (all .container) */
+  .container {
+    width: var(--shell-w);
+    max-width: 1808px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .announcement-bar { padding-left: 0; padding-right: 0; }
+  .announcement-bar .inner {
+    width: var(--shell-w);
+    max-width: 1808px;
+  }
+
+  /* Shop + deals (inline styles in shop.html / deals.html) */
+  body.v5-shop.v5-shop .coco-crumb,
+  body.v5-shop.v5-shop .coco-layout,
+  body.v5-shop.v5-shop .deals-wrap {
+    width: var(--shell-w);
+    max-width: 1808px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* PDP shell (inline .product-page-container in every product file);
+     the buy panel itself caps at 1440 so the gallery never balloons,
+     while breadcrumbs/related/footer use the full shell. */
+  body.v5-pdp .product-page-container {
+    width: var(--shell-w);
+    max-width: 1808px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body.v5-pdp .product-main-grid {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Look-for-less dupes + 404 conversion sections */
+  body.v5-dupes.v5-dupes .dupes-page-container,
+  .nf-sec.nf-sec {
+    width: var(--shell-w);
+    max-width: 1808px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Extra columns at wide widths: more products, not stretched cards. */
+@media (min-width: 1500px) {
+  body.v5-shop .coco-layout .coco-grid { grid-template-columns: repeat(4, 1fr); }
+  body.v5-shop .deals-wrap .coco-grid { grid-template-columns: repeat(4, 1fr); }
+  .guides-grid { grid-template-columns: repeat(4, 1fr); }
+  .products-grid { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1700px) {
+  body.v5 .v5-gcards { grid-template-columns: repeat(5, 1fr); }
+  body.v5 .v5-related .v5-gcards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1800px) {
+  .guides-grid { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 1850px) {
+  /* 5 across only once cards stay >= ~280px (290px at 1920) */
+  body.v5-shop .coco-layout .coco-grid { grid-template-columns: repeat(5, 1fr); }
 }
