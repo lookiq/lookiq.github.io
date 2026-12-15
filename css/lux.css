@@ -326,3 +326,9 @@ body.lux .mobile-nav-link:active {
    every state. --- */
 body.lux .site-header.scrolled .action-btn { color: #8E1150; }
 body.lux .site-header.scrolled .action-btn:hover { color: #9E2B4E; }
+
+/* --- Desktop widening (2026-12-15): homepage sections 1240 -> 1400 on
+   large screens only, matching the site container. --- */
+@media (min-width: 1280px) {
+  .lux-sec, .lux-hero-inner, .lux-disc { max-width: 1400px; }
+}

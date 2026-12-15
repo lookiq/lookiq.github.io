@@ -5872,3 +5872,12 @@ html, body {
   border-color: transparent;
   color: #ffffff;
 }
+
+/* --- Desktop container widening (owner-approved 2026-12-15; GA4: 70%
+   desktop users). Large screens only: main layout container 1280 -> 1400.
+   Article/guide body columns keep their own narrower inline max-width
+   (e.g. 880px), so readable measure is untouched. --- */
+@media (min-width: 1280px) {
+  .container { max-width: 1400px; }
+  .announcement-bar .inner { max-width: 1400px; }
+}

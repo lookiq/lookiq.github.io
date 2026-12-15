@@ -35,8 +35,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css?v=11.3">
-  <link rel="stylesheet" href="css/redesign.css?v=2.3">
+  <link rel="stylesheet" href="/css/styles.css?v=11.4">
+  <link rel="stylesheet" href="/css/redesign.css?v=2.3">
 
   <style>
     .error-container {
@@ -89,6 +89,34 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       border-radius: 999px; text-decoration: none; font-weight: 600;
     }
     .error-actions .btn-secondary:hover { background: #FADCE9; }
+    .error-container { min-height: 0; padding-bottom: 10px; }
+    .nf-sec { max-width: 1120px; margin: 0 auto; padding: 34px 20px 10px; }
+    .nf-sec h2 { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2rem); color: #630A38; text-align: center; margin: 0 0 8px; }
+    .nf-disc { text-align: center; font-size: .85rem; color: var(--text-secondary); margin: 0 auto 24px; max-width: 560px; line-height: 1.6; }
+    .nf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .nf-grid.guides { grid-template-columns: repeat(3, 1fr); }
+    .nf-card { background: #fff; border: 1px solid #E5B7CE; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 28px rgba(99,10,56,.08); }
+    .nf-card .ph img { width: 100%; aspect-ratio: 1 / 1.02; object-fit: cover; display: block; }
+    .nf-grid.guides .ph img { aspect-ratio: 4 / 3.4; object-position: center top; }
+    .nf-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .nf-cat { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8E1150; }
+    .nf-body h3 { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.35; margin: 0; }
+    .nf-body h3 a { color: #630A38; text-decoration: none; }
+    .nf-stars { color: #C9920E; font-size: .85rem; }
+    .nf-stars span { color: var(--text-secondary); }
+    .nf-price { font-size: 1.1rem; font-weight: 700; color: #8E1150; }
+    .nf-price s { color: var(--text-secondary); font-weight: 400; font-size: .92rem; margin-left: 6px; }
+    .nf-btn { margin-top: auto; align-self: flex-start; background: linear-gradient(135deg, #8E1150 0%, #630A38 100%); color: #fff; border-radius: 999px; padding: 10px 14px; font-weight: 700; font-size: .85rem; white-space: nowrap; text-decoration: none; }
+    .nf-btn:hover { background: #630A38; }
+    .nf-read { margin-top: auto; color: #8E1150; font-weight: 600; font-size: .92rem; text-decoration: none; }
+    .nf-quick { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; padding: 6px 20px 54px; }
+    .nf-quick a { border: 1px solid #8E1150; color: #8E1150; border-radius: 999px; padding: 10px 22px; font-weight: 600; text-decoration: none; background: #fff; }
+    .nf-quick a:hover { background: #FADCE9; }
+    @media (max-width: 900px) {
+      .nf-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .nf-grid.guides { grid-template-columns: 1fr; }
+      .nf-sec { padding: 26px 14px 6px; }
+    }
   </style>
 
   <script>
@@ -99,7 +127,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         var params = new URLSearchParams(search);
         var id = params.get('id') || params.get('product');
         if (id) {
-          window.location.replace('products/' + encodeURIComponent(id) + '.html');
+          window.location.replace('/products/' + encodeURIComponent(id) + '.html');
         }
       }
     })();
@@ -164,7 +192,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           LOOKIQ Assistant
         </span>
         <div class="trending-ticker-track">
-          <a href="./#catalog" class="ticker-item active">
+          <a href="/shop" class="ticker-item active">
             <span class="ticker-badge">HOT PICKS</span>
             <span>Discover Viral Amazon Fashion Finds &amp; Quiet Luxury Edits</span>
             <span class="ticker-arrow">&rarr;</span>
@@ -178,9 +206,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="./" class="brand-logo" aria-label="LOOKIQ Home">
+      <a href="/" class="brand-logo" aria-label="LOOKIQ Home">
         <div class="logo-mark">
-          <img src="assets/logo-circle.png" alt="LOOKIQ Emblem" width="42" height="42" class="logo-emblem-img">
+          <img src="/assets/logo-circle.png" alt="LOOKIQ Emblem" width="42" height="42" class="logo-emblem-img">
         </div>
         <div class="logo-text-group">
           <span class="logo-text">LOOKIQ</span>
@@ -189,16 +217,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
 
       <nav class="main-nav" aria-label="Main Navigation">
-        <a href="./" class="nav-link">HOME</a>
-        <a href="guides" class="nav-link">GUIDES</a>
-        <a href="blog" class="nav-link">BLOG</a>
-        <a href="shop" class="nav-link">SHOP</a>
-        <a href="deals" class="nav-link">DEALS</a>
-        <a href="lookbook" class="nav-link">LOOKBOOK</a>
-        <a href="look-for-less" class="nav-link">LOOK FOR LESS</a>
+        <a href="/" class="nav-link">HOME</a>
+        <a href="/guides" class="nav-link">GUIDES</a>
+        <a href="/blog" class="nav-link">BLOG</a>
+        <a href="/shop" class="nav-link">SHOP</a>
+        <a href="/deals" class="nav-link">DEALS</a>
+        <a href="/lookbook" class="nav-link">LOOKBOOK</a>
+        <a href="/look-for-less" class="nav-link">LOOK FOR LESS</a>
       </nav>
       <div class="header-actions">
-        <a href="shop" class="btn-primary desktop-only-cta" style="padding: 9px 20px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;">
+        <a href="/shop" class="btn-primary desktop-only-cta" style="padding: 9px 20px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;">
           Shop Trending
         </a>
         <button class="mobile-menu-toggle action-btn" id="mobile-menu-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
@@ -229,43 +257,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <nav class="mobile-drawer-nav">
-      <a href="./" class="mobile-nav-link">
+      <a href="/" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
         </span>
         <span class="nav-text">HOME</span>
       </a>
-      <a href="guides" class="mobile-nav-link">
+      <a href="/guides" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
         </span>
         <span class="nav-text">GUIDES</span>
       </a>
-      <a href="blog" class="mobile-nav-link">
+      <a href="/blog" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
         </span>
         <span class="nav-text">BLOG</span>
       </a>
-      <a href="shop" class="mobile-nav-link">
+      <a href="/shop" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
         </span>
         <span class="nav-text">SHOP</span>
       </a>
-      <a href="deals" class="mobile-nav-link">
+      <a href="/deals" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
         </span>
         <span class="nav-text">DEALS</span>
       </a>
-      <a href="lookbook" class="mobile-nav-link">
+      <a href="/lookbook" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
         </span>
         <span class="nav-text">LOOKBOOK</span>
       </a>
-      <a href="look-for-less" class="mobile-nav-link">
+      <a href="/look-for-less" class="mobile-nav-link">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
         </span>
@@ -274,13 +302,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="mobile-drawer-divider"></div>
 
-      <a href="about" class="mobile-nav-link secondary">
+      <a href="/about" class="mobile-nav-link secondary">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         </span>
         <span class="nav-text">About LOOKIQ</span>
       </a>
-      <a href="contact" class="mobile-nav-link secondary">
+      <a href="/contact" class="mobile-nav-link secondary">
         <span class="nav-icon-container">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
         </span>
@@ -289,7 +317,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </nav>
 
     <div class="mobile-drawer-footer">
-      <a href="shop" class="btn-primary w-full" style="text-align:center; padding:12px 20px; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;">Shop Trending Amazon Picks</a>
+      <a href="/shop" class="btn-primary w-full" style="text-align:center; padding:12px 20px; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;">Shop Trending Amazon Picks</a>
       <p class="drawer-disclosure">Amazon Associate Partner &bull; Verified US Prime Deals</p>
     </div>
   </aside>
@@ -312,24 +340,109 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   
 
   <!-- 404 Content -->
-  <main class="error-container">
-    <div class="error-code">404</div>
-    <h1 class="error-title">This Look Is No Longer In Stock</h1>
-    <p class="error-desc">
-      The piece or page you are looking for might have been updated, moved, or temporarily retired from our editorial catalog. Let's find you something even better.
-    </p>
-
-    <div class="error-actions">
-      <a href="shop" class="btn-primary" style="padding: 14px 30px;">
-        Browse Trending Finds &rarr;
-      </a>
-      <a href="lookbook" class="btn-secondary" style="padding: 14px 26px;">
-        Explore Fashion Lookbook
-      </a>
-      <a href="guides" class="btn-secondary" style="padding: 14px 26px;">
-        Read Buying Guides
-      </a>
+  <main>
+    <div class="error-container">
+      <div class="error-code">404</div>
+      <h1 class="error-title">This Look Is No Longer In Stock</h1>
+      <p class="error-desc">
+        The piece or page you are looking for might have been updated, moved, or temporarily retired from our editorial catalog. Let's find you something even better.
+      </p>
+      <div class="error-actions">
+        <a href="/deals" class="btn-primary" style="padding: 14px 30px;">
+          See Today&rsquo;s Deals &rarr;
+        </a>
+        <a href="/shop" class="btn-secondary" style="padding: 14px 26px;">
+          Browse Trending Finds
+        </a>
+        <a href="/guides" class="btn-secondary" style="padding: 14px 26px;">
+          Read Buying Guides
+        </a>
+      </div>
     </div>
+
+    <section class="nf-sec" aria-label="Popular right now">
+      <h2>Popular Right Now</h2>
+      <p class="nf-disc">As an Amazon Associate I earn from qualifying purchases. Prices shown are from Amazon and can change — the price at checkout is the one that counts.</p>
+      <div class="nf-grid">
+        <article class="nf-card">
+          <a class="ph" href="/products/anne-klein-womens-bracelet-watch-champagne-gold"><img src="/assets/thumbs/anne-klein-womens-bracelet-watch-champagne-gold.webp" onerror="this.onerror=null;this.src='/assets/products/anne-klein-womens-bracelet-watch-champagne-gold.jpg'" alt="Anne Klein Women's Bracelet Watch — Champagne Dial, Gold-Tone" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">The Gift Pick</div>
+            <h3><a href="/products/anne-klein-womens-bracelet-watch-champagne-gold">Anne Klein Women&rsquo;s Bracelet Watch</a></h3>
+            <div class="nf-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>4.6 &middot; 6,619 ratings</span></div>
+            <div class="nf-price">$45.50 <s>$75.00</s></div>
+            <a class="nf-btn" href="https://www.amazon.com/dp/B09WNHPB79/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+        <article class="nf-card">
+          <a class="ph" href="/products/swomog-silk-satin-pajama-set-pink"><img src="/assets/thumbs/swomog-silk-satin-pajama-set-pink.webp" onerror="this.onerror=null;this.src='/assets/products/swomog-silk-satin-pajama-set-pink.jpg'" alt="SWOMOG Silk Satin Pajama Set — Pink" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">Cosy Season</div>
+            <h3><a href="/products/swomog-silk-satin-pajama-set-pink">SWOMOG Silk Satin Pajama Set — Pink</a></h3>
+            <div class="nf-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>4.5 &middot; 2,034 ratings</span></div>
+            <div class="nf-price">$18.99 <s>$23.99</s></div>
+            <a class="nf-btn" href="https://www.amazon.com/dp/B087D369NS/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+        <article class="nf-card">
+          <a class="ph" href="/products/tindtop-formal-evening-clutch-black"><img src="/assets/thumbs/tindtop-formal-evening-clutch-black.webp" onerror="this.onerror=null;this.src='/assets/products/tindtop-formal-evening-clutch-black.jpg'" alt="TINDTOP Formal Evening Clutch — Black" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">Party Finishing Touch</div>
+            <h3><a href="/products/tindtop-formal-evening-clutch-black">TINDTOP Formal Evening Clutch — Black</a></h3>
+            <div class="nf-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>4.5 &middot; 1,126 ratings</span></div>
+            <div class="nf-price">$12.79</div>
+            <a class="nf-btn" href="https://www.amazon.com/dp/B0C3LC21LY/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+        <article class="nf-card">
+          <a class="ph" href="/products/achiou-touchscreen-winter-gloves-dark-green"><img src="/assets/products/achiou-touchscreen-winter-gloves-dark-green.jpg" alt="Achiou Touchscreen Winter Gloves — Dark Green" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">Stocking Stuffer</div>
+            <h3><a href="/products/achiou-touchscreen-winter-gloves-dark-green">Achiou Touchscreen Winter Gloves</a></h3>
+            <div class="nf-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>4.3 &middot; 67,365 ratings</span></div>
+            <div class="nf-price">$8.99 <s>$9.99</s></div>
+            <a class="nf-btn" href="https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="nf-sec" aria-label="Most-read guides">
+      <h2>Most-Read Guides</h2>
+      <div class="nf-grid guides" style="margin-top:22px;">
+        <article class="nf-card">
+          <a class="ph" href="/guides/best-christmas-party-dresses-2026"><img src="/assets/covers/best-christmas-party-dresses-2026.webp" alt="Best Christmas party dresses on Amazon 2026" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">Party Guide</div>
+            <h3><a href="/guides/best-christmas-party-dresses-2026">Best Christmas Party Dresses on Amazon</a></h3>
+            <a class="nf-read" href="/guides/best-christmas-party-dresses-2026">Read the guide &rarr;</a>
+          </div>
+        </article>
+        <article class="nf-card">
+          <a class="ph" href="/guides/stocking-stuffers-for-women-under-25"><img src="/assets/covers/stocking-stuffers-for-women-under-25.webp" alt="Stocking stuffers for women under $25" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">Gift Guide</div>
+            <h3><a href="/guides/stocking-stuffers-for-women-under-25">Stocking Stuffers for Women Under $25</a></h3>
+            <a class="nf-read" href="/guides/stocking-stuffers-for-women-under-25">Read the guide &rarr;</a>
+          </div>
+        </article>
+        <article class="nf-card">
+          <a class="ph" href="/guides/best-new-years-eve-dresses-amazon-2026"><img src="/assets/covers/best-new-years-eve-dresses-amazon-2026.webp" alt="Best New Year's Eve dresses on Amazon 2026" loading="lazy" decoding="async"></a>
+          <div class="nf-body">
+            <div class="nf-cat">Party Guide</div>
+            <h3><a href="/guides/best-new-years-eve-dresses-amazon-2026">Best New Year&rsquo;s Eve Dresses on Amazon</a></h3>
+            <a class="nf-read" href="/guides/best-new-years-eve-dresses-amazon-2026">Read the guide &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="nf-quick" aria-label="Quick links">
+      <a href="/deals">Today&rsquo;s Deals</a>
+      <a href="/shop">Shop</a>
+      <a href="/guides">Guides</a>
+      <a href="/blog">Blog</a>
+    </nav>
   </main>
 
   <!-- Footer -->
@@ -340,15 +453,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>Curated Amazon fashion staples, verified sizing reviews, and viral designer dupes for the modern wardrobe.</p>
       </div>
       <div class="footer-links">
-        <a href="./">Home</a>
-        <a href="look-for-less">The Look for Less</a>
-        <a href="lookbook">Shop The Look</a>
-        <a href="shop">Curated Finds</a>
-        <a href="guides">Style Guides</a>
-        <a href="about">About</a>
-        <a href="contact">Contact</a>
-        <a href="privacy-policy">Privacy Policy</a>
-        <a href="disclosure">Affiliate Disclosure</a>
+        <a href="/">Home</a>
+        <a href="/look-for-less">The Look for Less</a>
+        <a href="/lookbook">Shop The Look</a>
+        <a href="/shop">Curated Finds</a>
+        <a href="/guides">Style Guides</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/disclosure">Affiliate Disclosure</a>
       </div>
       <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
