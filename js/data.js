@@ -3161,6 +3161,29 @@ const PRODUCTS = [
       "At $43.68 it is 26% below the $58.99 list price and under its $50.21 tracked average"
     ],
     amazonLink: "https://www.amazon.com/dp/B07WD9BS96/?tag=likeefashionh-20"
+  },
+  {
+    id: "maxigerui-velvet-maxi-dress-army-green",
+    asin: "B0FKBFQ9H2",
+    title: "Maxigerui Velvet Maxi Dress — Army Green, Puff Sleeve V-Neck",
+    category: "women",
+    subCategory: "Dresses & Skirts",
+    badge: "Holiday Velvet Pick",
+    price: 56.99,
+    originalPrice: 69.99,
+    rating: 4.4,
+    reviewsCount: 768,
+    image: "assets/products/maxigerui-velvet-maxi-dress-army-green.jpg",
+    tags: ["Amazon Fashion", "Velvet Dress", "Holiday Dress", "Christmas Party Dress", "Wedding Guest Dress"],
+    shortDesc: "An army green pleated velvet maxi dress with a V-neckline, puff sleeves and gathered empire waist — $56.99, rated 4.4 by 768 Amazon buyers, sizes S–2XL.",
+    features: [
+      "Pleated army green velvet (95% polyester, 5% spandex) with soft sheen and slight stretch",
+      "V-neckline, short puff sleeves and gathered empire waist over a flowing A-line maxi skirt",
+      "Sizes S–2XL; brand describes the fit as true to size, including postpartum wear",
+      "4.4 stars from 768 Amazon buyers — rated 8.8/10 on pricehistory.app",
+      "At $56.99 it is 19% below the $69.99 list price; machine washable, wrinkle-resistant velvet"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0FKBFQ9H2/?tag=likeefashionh-20"
   }
 ];
 
