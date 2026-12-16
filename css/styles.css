@@ -2880,19 +2880,15 @@ input, select {
   }
 }
 
-/* Style Club signup — MailerLite form (replaces the dead Brevo form) */
-#mlb2-48551469 {
+/* Style Club signup — EmailOctopus embed */
+.eo-signup {
   max-width: 500px;
   margin: 22px auto 0;
   text-align: left;
   background: transparent;
 }
-
-#mlb2-48551469 .ml-form-fieldRow {
-  margin: 0 0 14px;
-}
-
-#mlb2-48551469 input.form-control {
+.eo-signup .inline-container { margin: 0 auto; }
+.eo-signup input[type="email"] {
   width: 100%;
   box-sizing: border-box;
   padding: 14px 20px;
@@ -2901,69 +2897,44 @@ input, select {
   background: #fff;
   color: #27272a;
   font-size: 0.95rem;
+  margin: 0 0 14px;
 }
-
-#mlb2-48551469 input.form-control::placeholder {
-  color: #8b8b93;
-}
-
-#mlb2-48551469 input.form-control:focus {
+.eo-signup input[type="email"]::placeholder { color: #8b8b93; }
+.eo-signup input[type="email"]:focus {
   outline: none;
   border-color: #8E1150;
   box-shadow: 0 0 0 3px rgba(142, 17, 80, 0.15);
 }
-
-#mlb2-48551469 .ml-form-recaptcha {
-  display: flex;
-  justify-content: center;
-  margin: 2px 0 14px;
-}
-
-#mlb2-48551469 .ml-form-embedSubmit {
-  text-align: center;
-}
-
-#mlb2-48551469 .ml-form-embedSubmit button.primary {
-  background: #8E1150;
-  color: #fff;
-  border: none;
+.eo-signup .emailoctopus-form input[type="submit"] {
+  display: block;
+  margin: 0 auto;
+  background: #8E1150 !important;
+  color: #fff !important;
+  border: none !important;
   cursor: pointer;
-  padding: 14px 34px;
+  padding: 14px 34px !important;
+  width: auto !important;
   border-radius: var(--radius-full, 999px);
   font-weight: 700;
   font-size: 0.9rem;
   white-space: nowrap;
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
-
-#mlb2-48551469 .ml-form-embedSubmit button.primary:hover {
-  background: #630A38;
-}
-
-#mlb2-48551469 .ml-form-successBody {
+.eo-signup .emailoctopus-form input[type="submit"]:hover { background: #630A38 !important; }
+.eo-signup .emailoctopus-success-message:not(:empty) {
   text-align: center;
   background: #FADCE9;
   border: 1px solid #E5B7CE;
   border-radius: 18px;
   padding: 20px 18px;
-}
-
-#mlb2-48551469 .ml-form-successBody h4 {
-  margin: 0 0 6px;
   color: #630A38;
 }
-
-#mlb2-48551469 .ml-form-successBody p {
-  margin: 0;
-  color: #57493D;
+.eo-signup .emailoctopus-error-message:not(:empty) {
+  text-align: center;
+  color: #b91c1c;
+  margin: 0 0 10px;
 }
-
-@media (max-width: 400px) {
-  #mlb2-48551469 .g-recaptcha {
-    transform: scale(0.92);
-    transform-origin: center top;
-  }
-}
+.eo-signup .mastfoot { text-align: center; font-size: 0.75rem; opacity: 0.7; }
 
 /* ==========================================================================
    Footer & Legal Disclaimer (Strict Amazon Associates Compliance)
