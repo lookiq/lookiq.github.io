@@ -3184,7 +3184,50 @@ const PRODUCTS = [
       "At $56.99 it is 19% below the $69.99 list price; machine washable, wrinkle-resistant velvet"
     ],
     amazonLink: "https://www.amazon.com/dp/B0FKBFQ9H2/?tag=likeefashionh-20"
+  },
+  {
+    id: "kopari-hydrating-body-wash",
+    asin: "B08HNJX4Z2",
+    title: "Kopari Hydrating Body Wash — Coconut",
+    category: "women",
+    subCategory: "Bath & Body",
+    badge: "Self-Care Gift Pick",
+    price: 16.00,
+    rating: 4.5,
+    reviewsCount: 1408,
+    image: "assets/products/kopari-hydrating-body-wash.jpg",
+    tags: ["Amazon Beauty", "Christmas Gifts", "Self-Care", "Body Wash", "Gift Idea"],
+    shortDesc: "A coconut-based hydrating body wash — the $16.00 self-care gift that needs no size guessing, rated 4.5 by 1,408 Amazon buyers.",
+    features: [
+      "Coconut-based hydrating body wash from Kopari",
+      "4.5 stars from 1,408 Amazon ratings; in stock when checked December 17, 2026",
+      "No size or shade guessing — an easy, low-risk gift",
+      "Pairs with the Kopari Coconut Deodorant for a $32 self-care bundle"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B08HNJX4Z2/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "kopari-coconut-deodorant",
+    asin: "B07Z38WSTT",
+    title: "Kopari Coconut Deodorant",
+    category: "women",
+    subCategory: "Bath & Body",
+    badge: "Self-Care Gift Pick",
+    price: 16.00,
+    rating: 0,
+    reviewsCount: 0,
+    image: "assets/products/kopari-coconut-deodorant.jpg",
+    tags: ["Amazon Beauty", "Christmas Gifts", "Self-Care", "Deodorant", "Stocking Stuffers"],
+    shortDesc: "A coconut-based deodorant and stocking-size self-care upgrade — $16.00, in stock when checked December 17, 2026. Check the live rating on Amazon.",
+    features: [
+      "Coconut-based deodorant from Kopari",
+      "Stocking-size everyday upgrade at $16.00; in stock when checked December 17, 2026",
+      "No size guessing — bundles with the Kopari body wash for a $32 self-care gift",
+      "Check the current rating on the Amazon listing before ordering"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07Z38WSTT/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
+
 ];
 
 /**
