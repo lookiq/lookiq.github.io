@@ -3186,6 +3186,29 @@ const PRODUCTS = [
     amazonLink: "https://www.amazon.com/dp/B0FKBFQ9H2/?tag=likeefashionh-20"
   },
   {
+    id: "sam-edelman-lucca-loafers-french-burgundy",
+    asin: "B0CTJ68THF",
+    title: "Sam Edelman Lucca Loafers — French Burgundy Croc, Gold Horsebit",
+    category: "women",
+    subCategory: "Footwear",
+    badge: "Quiet Luxury Loafer",
+    price: 86.27,
+    originalPrice: 150.00,
+    rating: 4.4,
+    reviewsCount: 111,
+    image: "assets/products/sam-edelman-lucca-loafers-french-burgundy.jpg",
+    tags: ["Amazon Fashion", "Burgundy Loafers", "Croc Loafers", "Quiet Luxury Shoes", "Work Flats"],
+    shortDesc: "French burgundy croc-embossed loafers with gold horsebit hardware and a 0.375-inch flat heel — $86.27 (was $150.00), rated 4.4 by 111 Amazon buyers.",
+    features: [
+      "French burgundy croc-embossed finish with gold horsebit hardware and side ruching",
+      "Slip-on almond toe with a 0.375-inch flat heel — office polish you can walk in all day",
+      "The tailoring-capsule finisher for blazers, tailored trousers and dark straight-leg denim",
+      "4.4 stars from 111 Amazon buyers — rated 8.8/10 on pricehistory.app",
+      "At $86.27 it is 42% below the $150.00 earlier Amazon price, checked December 17, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0CTJ68THF/?tag=likeefashionh-20"
+  },
+  {
     id: "kopari-hydrating-body-wash",
     asin: "B08HNJX4Z2",
     title: "Kopari Hydrating Body Wash — Coconut",
