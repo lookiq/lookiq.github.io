@@ -16,9 +16,10 @@ def _classify_product(slug: str, title: str = "") -> str:
     s = (slug + " " + title).lower()
     def has(*words):
         return any(w in s for w in words)
+    if has("corset", "bodysuit") or re.search(r"\bbra\b", s): return "intimates"
     if has("earring"): return "earrings"
-    if has("necklace", "pendant"): return "necklace"
     if has("watch"): return "watch"
+    if has("necklace", "pendant", "bracelet"): return "necklace"
     if has("sunglasses", "aviator"): return "sunglasses"
     if has("crossbody", "tote", "hobo", "clutch", "satchel", "backpack", "shoulder-bag", " bag"): return "bag"
     if has("belt"): return "belt"
@@ -37,7 +38,7 @@ def _classify_product(slug: str, title: str = "") -> str:
     if has("lounge", "pajama", "thermal", "long-johns"): return "loungewear"
     if re.search(r"\bbra\b", s): return "intimates"
     if has("dress", "gown"): return "dress"
-    if has("tank", "blouse", "tunic", "corset", "bodysuit", "top", "shirt", "tee", "henley"): return "top"
+    if has("tank", "blouse", "tunic", "top", "shirt", "tee", "henley"): return "top"
     return "other"
 
 _RELATED_COMPLEMENTS = {
@@ -54,7 +55,7 @@ _RELATED_COMPLEMENTS = {
     "sunglasses":["bag", "dress", "hat", "top"],
     "earrings":  ["necklace", "dress", "top", "knitwear"],
     "necklace":  ["earrings", "dress", "top"],
-    "watch":     ["top", "dress", "knitwear", "outerwear"],
+    "watch":     ["earrings", "necklace", "bag", "dress", "knitwear", "outerwear"],
     "belt":      ["dress", "bottoms", "skirt", "top"],
     "scarf":     ["outerwear", "knitwear", "gloves", "hat"],
     "hat":       ["outerwear", "sunglasses", "scarf", "dress"],
@@ -80,38 +81,73 @@ def _load_catalog(project_root: Path):
         pid, title, price, image = mm.group(1), mm.group(2), float(mm.group(3)), mm.group(4)
         seg = mm.group(0)
         sub = re.search(r'subCategory: "([^"]+)"', seg)
+        cat = re.search(r'category: "([^"]+)"', seg)
         rating_m = re.search(r'rating: ([0-9.]+)', seg)
         reviews_m = re.search(r'reviewsCount: ([0-9]+)', seg)
         catalog.append({"id": pid, "title": title, "price": price, "image": image,
                         "subCategory": sub.group(1) if sub else "",
+                        "category": cat.group(1) if cat else "",
                         "rating": float(rating_m.group(1)) if rating_m else None,
                         "reviewsCount": int(reviews_m.group(1)) if reviews_m else None,
                         "type": _classify_product(pid, title)})
     return catalog
 
+# Audience guard (2026-12-18): never pair men's products on women's PDPs or
+# vice versa (a men's BUREI watch was paired on a women's Anne Klein PDP).
+# Only a handful of catalog items are men's; everything else on this
+# women's-first site is treated as women's unless clearly unisex.
+_MENS_IDS = {"heavyweight-fleece-hoodie", "slim-fit-stretch-chinos",
+             "minimalist-mens-leather-watch", "mens-white-tennis-sneakers"}
+_UNISEX_IDS = {"retro-oval-sunglasses", "classic-white-sneakers"}
+
+def _audience(pid: str, title: str = "", category: str = "") -> str:
+    if pid in _MENS_IDS or category == "men" or re.search(r"\bmen'?s\b|\bmens\b", title.lower()):
+        return "men"
+    if pid in _UNISEX_IDS:
+        return "unisex"
+    return "women"
+
 def _pick_related_products(project_root: Path, slug: str, raw_title: str = ""):
     """Return up to 4 catalog products relevant to the given slug:
-    same category first, then complementary categories, then the rest."""
+    complementary categories first, then same type, then the rest --
+    always same-audience (or unisex), and intimates (corset/bra/bodysuit)
+    are never paired onto non-intimates PDPs."""
     catalog = _load_catalog(project_root)
     if not catalog:
         return []
     ptype = _classify_product(slug, raw_title)
-    tiers = [[p for p in catalog if p["type"] == ptype and p["id"] != slug]]
+    self_entry = next((p for p in catalog if p["id"] == slug), None)
+    self_aud = _audience(slug, raw_title or (self_entry["title"] if self_entry else ""),
+                         self_entry["category"] if self_entry else "")
+    def ok(p):
+        if p["id"] == slug:
+            return False
+        aud = _audience(p["id"], p["title"], p.get("category", ""))
+        if aud != "unisex" and self_aud != "unisex" and aud != self_aud:
+            return False
+        if p["type"] == "intimates" and ptype != "intimates":
+            return False
+        return True
+    tiers = []
     for t in _RELATED_COMPLEMENTS.get(ptype, []):
-        tiers.append([p for p in catalog if p["type"] == t and p["id"] != slug])
-    tiers.append([p for p in catalog if p["id"] != slug])
-    # Rotate within tiers by a slug hash so different PDPs surface different picks.
+        tiers.append([p for p in catalog if p["type"] == t and ok(p)])
+    tiers.append([p for p in catalog if p["type"] == ptype and ok(p)])
+    tiers.append([p for p in catalog if ok(p)])
+    # Rotate within tiers by a slug hash so different PDPs surface different
+    # picks, then round-robin across tiers (one per complement category per
+    # pass) so a watch pairs with earrings + necklace + bag, not 4 earrings.
     rot = sum(ord(c) for c in slug)
+    tiers = [tier[rot % len(tier):] + tier[:rot % len(tier)] if tier else tier
+             for tier in tiers]
     picked = []
-    for tier in tiers:
-        if tier:
-            k = rot % len(tier)
-            tier = tier[k:] + tier[:k]
-        for p in tier:
-            if p not in picked:
-                picked.append(p)
-            if len(picked) >= 4:
-                return picked
+    depth = 0
+    while len(picked) < 4 and any(depth < len(tier) for tier in tiers):
+        for tier in tiers:
+            if depth < len(tier) and tier[depth] not in picked:
+                picked.append(tier[depth])
+                if len(picked) >= 4:
+                    return picked
+        depth += 1
     return picked
 
 def _escape(text: str) -> str:
@@ -218,36 +254,19 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
         og_image_url = image_hero_abs
         print(f"[PDPBuilder] WARNING: pin image missing for {slug} ({pin_file.name}); og:image falls back to hero image")
 
-    bullets = product.get("bullets", [])
-    if bullets:
-        bullet_items = []
-        for b in bullets[:5]:
-            bullet_items.append(f"""              <li>
+    # Real bullets only. The old fallback invented generic claims
+    # ("Ultra-soft fine ribbed knit...") for every product; with no real
+    # bullets the Why section is removed below instead of faked.
+    bullets = [b for b in product.get("bullets", []) if b and str(b).strip()]
+    bullet_items = []
+    for b in bullets[:5]:
+        bullet_items.append(f"""              <li>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                <span>{b}</span>
+                <span>{_escape(str(b))}</span>
               </li>""")
-        bullets_html = "\n".join(bullet_items)
-    else:
-        bullets_html = f"""              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Ultra-soft fine ribbed knit with comfortable all-day drape and stretch</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Verified true-to-size fit based on customer reviews</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Amazon Prime eligible with fast shipping and free 30-day returns</span>
-              </li>"""
+    bullets_html = "\n".join(bullet_items)
 
     editorial_summary = (
         f"Curated Amazon fashion staple: {title}. Evaluated by LOOKIQ style editors "
@@ -368,26 +387,37 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
         count=1
     )
 
-    # 10. Update Feature List
-    html, n_feat = re.subn(
-        r'<ul class="feature-list-check">[\s\S]*?</ul>',
-        lambda m: f'<ul class="feature-list-check">\n{bullets_html}\n          </ul>',
-        html,
-        count=1
-    )
-    if n_feat == 0:
-        # Post-#231 master template: the AdSense wave replaced the feature
-        # checklist with prose, so there is no <ul> to replace. Re-insert the
-        # checklist right after the "Why We Recommend" heading (the old
-        # layout: heading -> checklist -> prose).
-        html, n_ins = re.subn(
-            r'(<h2>Why We Recommend This[^<]*</h2>)',
-            lambda m: m.group(1) + f'\n          <ul class="feature-list-check">\n{bullets_html}\n          </ul>',
-            html,
-            count=1
-        )
-        if n_ins == 0:
-            print("[PDPBuilder] WARNING: no feature-list anchor in master template; bullets not inserted")
+    # 10. "Why We Recommend" section. Heading must name THIS product (the
+    # master template's sundress heading/prose used to survive cloning), the
+    # checklist is inserted only from real bullets, and with no real bullets
+    # the whole section is removed rather than shipped empty or invented.
+    if bullets_html:
+        html, n_feat = re.subn(
+            r'<ul class="feature-list-check">[\s\S]*?</ul>',
+            lambda m: f'<ul class="feature-list-check">\n{bullets_html}\n          </ul>',
+            html, count=1)
+        if n_feat == 0:
+            html, n_ins = re.subn(
+                r'(<h2>Why We Recommend[^<]*</h2>)',
+                lambda m: f'<h2>Why We Recommend This {title}</h2>\n          <ul class="feature-list-check">\n{bullets_html}\n          </ul>',
+                html, count=1)
+            if n_ins == 0:
+                print("[PDPBuilder] WARNING: no Why-section anchor in master template; bullets not inserted")
+        else:
+            html = re.sub(r'<h2>Why We Recommend[^<]*</h2>',
+                          lambda m: f'<h2>Why We Recommend This {title}</h2>', html, count=1)
+        # Drop the master template's sundress prose paragraph if it survived.
+        html = re.sub(r'\s*<p[^>]*>\s*We picked this Elescat sundress[\s\S]*?</p>', '', html, count=1)
+    else:
+        html, n_rm = re.subn(
+            r'<!-- Key Features Checklist -->\s*<div class="product-section-block">\s*<h2>Why We Recommend[\s\S]*?</div>\s*(?=<!-- Sizing)',
+            '', html, count=1)
+        if n_rm == 0:
+            html, n_rm = re.subn(
+                r'<div class="product-section-block">\s*<h2>Why We Recommend[\s\S]*?</div>\s*(?=<div class="product-section-block">)',
+                '', html, count=1)
+        if n_rm == 0:
+            print("[PDPBuilder] WARNING: no bullets and Why section not found to remove")
 
     # 11. Update Hero and Zoom Image in Gallery
     html = re.sub(
