@@ -6173,3 +6173,41 @@ body.has-email-bar .back-to-top { bottom: 108px; }
   body.has-email-bar .back-to-top { bottom: 164px; }
   .eo-mid-block { padding: 22px 18px; }
 }
+
+/* ==========================================================================
+   Amazon click conversion (2026-12-18)
+   Guide pick cards: on mobile the Amazon button sat below spec, two
+   paragraphs and pros/cons. Reorder card content so badge/title/rating/
+   price are followed immediately by the CTAs; copy unchanged.
+   ========================================================================== */
+@media (max-width: 760px) {
+  body.v5-guide .v5-pick > div:not(.ph) {
+    display: flex;
+    flex-direction: column;
+  }
+  body.v5-guide .v5-pick .bdg { order: 1; align-self: flex-start; }
+  body.v5-guide .v5-pick h3 { order: 2; }
+  body.v5-guide .v5-pick .rate { order: 3; }
+  body.v5-guide .v5-pick .pr { order: 4; }
+  body.v5-guide .v5-pick .v5-pick-ctas { order: 5; margin: 2px 0 16px; }
+  body.v5-guide .v5-pick .v5-pick-ctas .v5-btn { flex: 1; text-align: center; padding: 12px 10px; }
+  body.v5-guide .v5-pick .v5-spec { order: 6; }
+  body.v5-guide .v5-pick > div:not(.ph) > p { order: 7; }
+  body.v5-guide .v5-pick .v5-proscons { order: 8; }
+}
+
+/* PDP sticky buy bar disclosure microcopy (injected by app.js) */
+.sticky-bar-disclosure {
+  display: none;
+}
+@media (max-width: 768px) {
+  .sticky-bar-disclosure {
+    display: block;
+    max-width: 500px;
+    margin: 6px auto 0;
+    font-size: 0.68rem;
+    color: rgba(250, 248, 245, 0.65);
+    text-align: center;
+  }
+  body.has-sticky-bar { padding-bottom: 98px; }
+}
