@@ -2129,3 +2129,217 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 })();
+
+/* ============================================================
+   STYLE CLUB EMAIL CAPTURE — sticky bar + mid-guide block
+   EmailOctopus embed note: the EO script binds to the FIRST
+   script[data-form] on the page only, so the same form cannot
+   be embedded twice. Pages that already carry the real embed
+   get lightweight "proxy" forms that copy the email into the
+   real EO form and submit it (reCAPTCHA + handler stay EO's);
+   success/error messages are mirrored back into the proxy.
+   Pages with no embed get the real EO script inside the bar.
+   Lead tracking: the existing inline observer (PR #284) fires
+   dataLayer generate_lead on EO success — reused, not duplicated.
+   ============================================================ */
+(function () {
+  var EO_FORM_ID = 'f7dd28b8-f957-11f1-8eca-ddb1b1294f67';
+  var DISMISS_KEY = 'lookiq_email_bar_dismissed_until';
+  var SUBSCRIBED_KEY = 'lookiq_style_club_subscribed';
+  var path = window.location.pathname;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function realEoForm() {
+    return document.querySelector('.emailoctopus-form');
+  }
+
+  function mirrorResult(proxyForm) {
+    var msg = proxyForm.querySelector('.eo-proxy-msg');
+    var success = document.querySelector('.emailoctopus-success-message');
+    var error = document.querySelector('.emailoctopus-error-message');
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (success && success.textContent.trim()) {
+        clearInterval(iv);
+        lsSet(SUBSCRIBED_KEY, '1');
+        if (msg) { msg.textContent = success.textContent.trim(); msg.className = 'eo-proxy-msg ok'; }
+        proxyForm.classList.add('done');
+        hideBarSoon();
+      } else if (error && error.textContent.trim()) {
+        clearInterval(iv);
+        if (msg) { msg.textContent = error.textContent.trim(); msg.className = 'eo-proxy-msg err'; }
+      } else if (tries > 60) {
+        clearInterval(iv);
+      }
+    }, 500);
+  }
+
+  function wireProxyForm(form) {
+    if (form.dataset.eoWired) return;
+    form.dataset.eoWired = '1';
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var msg = form.querySelector('.eo-proxy-msg');
+      var email = input ? input.value.trim() : '';
+      if (!email || email.indexOf('@') < 1) {
+        if (msg) { msg.textContent = 'Please enter a valid email address.'; msg.className = 'eo-proxy-msg err'; }
+        return;
+      }
+      var waited = 0;
+      (function attempt() {
+        var real = realEoForm();
+        var realInput = real ? real.querySelector('input[type="email"]') : null;
+        if (real && realInput) {
+          realInput.value = email;
+          realInput.dispatchEvent(new Event('input', { bubbles: true }));
+          realInput.dispatchEvent(new Event('change', { bubbles: true }));
+          if (msg) { msg.textContent = 'Sending…'; msg.className = 'eo-proxy-msg'; }
+          mirrorResult(form);
+          if (typeof real.requestSubmit === 'function') real.requestSubmit();
+          else real.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        } else if (waited < 20) {
+          waited++;
+          setTimeout(attempt, 250);
+        } else if (msg) {
+          msg.textContent = 'The signup form is still loading — please try again in a moment.';
+          msg.className = 'eo-proxy-msg err';
+        }
+      })();
+    });
+  }
+
+  function proxyFormHTML(buttonText) {
+    return '<form class="eo-proxy-form" novalidate>'
+      + '<input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>'
+      + '<button type="submit">' + buttonText + '</button>'
+      + '<p class="eo-proxy-msg" role="status" aria-live="polite"></p>'
+      + '</form>';
+  }
+
+  /* --- Mid-guide / mid-blog Style Club block (proxy form) --- */
+  function injectMidBlock() {
+    if (!/\/(guides|blog)\//.test(path)) return;
+    if (document.querySelector('.eo-mid-block, .eo-proxy-form')) return;
+    if (!document.querySelector('script[data-form="' + EO_FORM_ID + '"]')) return;
+    var article = document.querySelector('.article-body') || document.querySelector('article') || document.querySelector('main');
+    if (!article) return;
+    var picks = article.querySelectorAll('.v5-pick');
+    var anchor = null;
+    if (picks.length >= 4) {
+      anchor = picks[2];
+    } else {
+      var kids = Array.prototype.filter.call(article.children, function (el) {
+        return el.offsetHeight > 0 && !el.classList.contains('v5-club');
+      });
+      if (kids.length < 6) return;
+      anchor = kids[Math.floor(kids.length * 0.4)];
+    }
+    if (!anchor || !anchor.parentNode) return;
+    var block = document.createElement('section');
+    block.className = 'eo-mid-block';
+    block.id = 'style-club-mid';
+    block.setAttribute('aria-label', 'Join the LOOKIQ Style Club');
+    block.innerHTML = '<div class="eo-mid-kicker">The Style Club</div>'
+      + '<h3>Get 25 Amazon Fashion Finds Under $50 — free</h3>'
+      + '<p>Join free and we will email the list, then one short edit a week: best-rated finds and price drops. No spam, ever.</p>'
+      + proxyFormHTML('Send my free list');
+    anchor.parentNode.insertBefore(block, anchor.nextSibling);
+  }
+
+  /* --- Sticky bottom email bar --- */
+  var bar = null;
+  function hideBarSoon() {
+    if (!bar) return;
+    setTimeout(function () {
+      bar.classList.remove('visible');
+      document.body.classList.remove('has-email-bar');
+    }, 4000);
+  }
+
+  function injectStickyBar() {
+    if (/\/(contact|freebie-25-finds-under-50)(\.html)?$/.test(path)) return;
+    if (/\/products\//.test(path)) return; /* PDP sticky buy bar wins */
+    if (lsGet(SUBSCRIBED_KEY)) return;
+    var dismissedUntil = parseInt(lsGet(DISMISS_KEY) || '0', 10);
+    if (dismissedUntil && Date.now() < dismissedUntil) return;
+
+    bar = document.createElement('div');
+    bar.className = 'email-sticky-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Join the LOOKIQ Style Club');
+
+    var hasEmbed = !!document.querySelector('script[data-form="' + EO_FORM_ID + '"]');
+    var formHTML = hasEmbed
+      ? proxyFormHTML('Send my free list')
+      : '<div class="club-signup eo-signup eo-bar-signup"></div>';
+
+    bar.innerHTML = '<div class="email-bar-inner">'
+      + '<div class="email-bar-text"><strong>Get 25 Amazon Fashion Finds Under $50 — free.</strong>'
+      + '<span>One short Style Club email a week. No spam.</span></div>'
+      + formHTML
+      + '<button type="button" class="email-bar-close" aria-label="Dismiss signup bar">&times;</button>'
+      + '</div>';
+    document.body.appendChild(bar);
+
+    if (!hasEmbed) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://eocampaign1.com/form/' + EO_FORM_ID + '.js';
+      s.setAttribute('data-form', EO_FORM_ID);
+      bar.querySelector('.eo-bar-signup').appendChild(s);
+    }
+
+    bar.querySelector('.email-bar-close').addEventListener('click', function () {
+      lsSet(DISMISS_KEY, String(Date.now() + 14 * 24 * 60 * 60 * 1000));
+      bar.classList.remove('visible');
+      document.body.classList.remove('has-email-bar');
+    });
+
+    var clubInView = false;
+    var club = document.querySelector('.v5-club');
+    if (club && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        clubInView = entries[0].isIntersecting;
+        update();
+      }, { threshold: 0.15 }).observe(club);
+    }
+
+    function update() {
+      var show = window.scrollY > 500 && !clubInView;
+      bar.classList.toggle('visible', show);
+      document.body.classList.toggle('has-email-bar', show);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  /* Mark subscribed + retire the bar when any EO form succeeds */
+  function watchSuccess() {
+    var obs = new MutationObserver(function () {
+      var success = document.querySelector('.emailoctopus-success-message');
+      if (success && success.textContent.trim()) {
+        lsSet(SUBSCRIBED_KEY, '1');
+        hideBarSoon();
+        obs.disconnect();
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  function init() {
+    injectMidBlock();
+    injectStickyBar();
+    document.querySelectorAll('form.eo-proxy-form').forEach(wireProxyForm);
+    watchSuccess();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
