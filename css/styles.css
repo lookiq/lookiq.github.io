@@ -2951,14 +2951,15 @@ input, select {
   border-top: 1px solid #1c1c20;
 }
 
-.footer-top {
+.footer-top, .footer-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 48px;
   margin-bottom: 60px;
 }
 
-.footer-brand h3 {
+.footer-brand h3, .footer-brand .logo-text {
+  display: block;
   font-family: var(--font-serif);
   font-size: 1.75rem;
   color: #fff;
@@ -3284,7 +3285,7 @@ input, select {
   .props-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .footer-top {
+  .footer-top, .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -3359,7 +3360,7 @@ input, select {
   .props-grid {
     grid-template-columns: 1fr;
   }
-  .footer-top {
+  .footer-top, .footer-grid {
     grid-template-columns: 1fr;
   }
 }
