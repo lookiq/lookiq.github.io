@@ -64,7 +64,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=11.8">
+  <link rel="stylesheet" href="css/styles.css?v=11.9">
   <link rel="stylesheet" href="css/redesign.css?v=2.3">
 
   <!-- Schema.org JSON-LD Structured Data -->
@@ -741,8 +741,13 @@ body.v5-shop .coco-img { position:relative; display:block; aspect-ratio:3/3.4; o
 body.v5-shop .coco-img img { width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block; }
 body.v5-shop .coco-badge { position:absolute; bottom:12px; left:12px; background:#8E1150; color:#fff; font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; z-index:2; font-family:'Segoe UI',system-ui,sans-serif; }
 body.v5-shop .coco-badge.gold { background:#C9A24B; color:#3D2C07; }
-body.v5-shop .coco-heart { position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.92); color:#8E1150; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; box-shadow:0 3px 10px rgba(0,0,0,.14); }
-body.v5-shop .coco-heart.active { color:#E75480; }
+body.v5-shop .coco-heart { position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.92); color:#8E1150; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; box-shadow:0 3px 10px rgba(0,0,0,.14); transition:background .18s, color .18s, transform .18s; }
+body.v5-shop .coco-heart svg { fill:none; }
+/* Hover = light pink tint only, never the saved look */
+body.v5-shop .coco-heart:hover { background:#FADCE9; color:#8E1150; transform:scale(1.1); }
+/* Saved = solid deep-pink circle + white filled heart (2026-12-18) */
+body.v5-shop .coco-heart.active, body.v5-shop .coco-heart.active:hover { background:linear-gradient(135deg,#8E1150,#630A38); color:#fff; transform:none; box-shadow:0 4px 14px rgba(99,10,56,.45); }
+body.v5-shop .coco-heart.active svg { fill:currentColor; }
 body.v5-shop .coco-body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; font-family:'Segoe UI',system-ui,sans-serif; }
 body.v5-shop .coco-catlabel { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#B0765F; font-weight:700; }
 body.v5-shop .coco-title { font-size:15.5px; line-height:1.35; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:42px; font-family:'Segoe UI',system-ui,sans-serif; }
@@ -1338,7 +1343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Scripts -->
   <script src="js/data.js?v=9.5"></script>
-  <script src="js/app.js?v=10.9"></script>
+  <script src="js/app.js?v=11.0"></script>
 
 
 </body>

@@ -2146,10 +2146,95 @@ input, select {
   box-shadow: var(--shadow-sm);
 }
 
-.wishlist-btn:hover, .wishlist-btn.active {
-  color: var(--accent-rose);
-  background: #fff;
+/* Unsaved: white circle + pink outline heart. Hover is only a light
+   pink tint + scale, so hover never looks like the saved state. */
+.wishlist-btn {
+  color: #8E1150;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.wishlist-btn svg { fill: none; }
+.wishlist-btn:hover {
+  color: #8E1150;
+  background: #FADCE9;
   transform: scale(1.1);
+}
+/* Saved: solid deep-pink filled circle + white filled heart —
+   unmistakably different from unsaved/hover (2026-12-18 fix). */
+.wishlist-btn.active,
+.wishlist-btn.active:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #8E1150, #630A38);
+  transform: none;
+  box-shadow: 0 4px 14px rgba(99, 10, 56, 0.45);
+}
+.wishlist-btn.active svg { fill: currentColor; }
+
+/* Hearts injected by app.js onto static cards (homepage lux-prod,
+   deals coco-card, guide v5-pick, wishlist-page cards). Same
+   unsaved/hover/saved language as .wishlist-btn above. */
+.lux-prod, .coco-card, .v5-pick { position: relative; }
+.v5-pick .ph { position: relative; }
+.v5-pick.noimg { padding-right: 64px; }
+.wishlist-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  color: #8E1150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.wishlist-heart-btn svg { fill: none; }
+.wishlist-heart-btn:hover {
+  background: #FADCE9;
+  color: #8E1150;
+  transform: scale(1.1);
+}
+.wishlist-heart-btn.active,
+.wishlist-heart-btn.active:hover {
+  background: linear-gradient(135deg, #8E1150, #630A38);
+  color: #ffffff;
+  transform: none;
+  box-shadow: 0 4px 14px rgba(99, 10, 56, 0.45);
+}
+.wishlist-heart-btn.active svg { fill: currentColor; }
+.wl-card .wishlist-heart-btn { top: 10px; left: 10px; right: auto; }
+
+/* Wishlist toast — fixed, auto-dismissed by app.js (~2s), no layout shift */
+.wishlist-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 16px);
+  background: linear-gradient(135deg, #8E1150, #630A38);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(99, 10, 56, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  white-space: nowrap;
+}
+.wishlist-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .quick-view-overlay {
@@ -5842,12 +5927,17 @@ html, body {
 }
 
 .pdp-wishlist-btn:hover { background: #FADCE9; }
+.pdp-wishlist-btn svg { fill: none; }
 
-.pdp-wishlist-btn.saved {
-  background: linear-gradient(135deg, #E75480, #C7436F);
+/* Saved PDP button: solid deep-pink fill + white filled heart,
+   matching the card hearts; hover keeps the filled saved look. */
+.pdp-wishlist-btn.saved,
+.pdp-wishlist-btn.saved:hover {
+  background: linear-gradient(135deg, #8E1150, #630A38);
   border-color: transparent;
   color: #ffffff;
 }
+.pdp-wishlist-btn.saved svg { fill: currentColor; }
 
 /* --- Desktop FULL-WIDTH layout (owner order 2026-12-15 evening: red-boxed
    empty side margins on a 1920px monitor). Large screens only (>=1280px);
