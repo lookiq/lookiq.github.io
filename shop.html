@@ -464,7 +464,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1>Shop All <span class="lux-script">Finds</span></h1>
     <p>The pieces women actually buy — hand-picked, honestly rated, fairly priced.</p>
     <div class="coco-disc">As an Amazon Associate I earn from qualifying purchases.</div>
-    <p style="max-width: 680px; margin: 16px auto 0;">Every dress, knit, coat and finishing piece we love, in one place — and nothing here is filler. Each find earned its spot: real buyer ratings of 4.0 stars or higher, fit notes checked line by line, and prices tracked so a deal here is a real deal. Filter by category, budget or rating — then open any piece for its full story: who it suits, who should skip it, and what to check before you order.</p>
+    <p style="max-width: 680px; margin: 16px auto 0;">Every dress, knit, coat and finishing piece we love, in one place — and nothing here is filler. Each find earned its spot: real buyer ratings of 4.0 stars or higher on our rated picks (brand-new picks are labelled until their rating is verified), fit notes checked line by line, and prices tracked so a deal here is a real deal. Filter by category, budget or rating — then open any piece for its full story: who it suits, who should skip it, and what to check before you order.</p>
   </div>
   <div class="coco-layout">
     <aside class="coco-filters" id="cocoFilters" aria-label="Product filters">
@@ -621,8 +621,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <!-- Scripts -->
-  <script src="js/data.js?v=9.3"></script>
-  <script src="js/app.js?v=10.8"></script>
+  <script src="js/data.js?v=9.4"></script>
+  <script src="js/app.js?v=10.9"></script>
 
 
 <script>
@@ -644,18 +644,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function displayCategory(p) {
     var t = (p.title || "").toLowerCase();
+    var sub = p.subCategory || "";
     if (/\bwatch\b/.test(t)) return "Watches";
     if (/necklace|earring|hoop|huggie|pendant|bracelet/.test(t)) return "Jewelry";
-    if (/boot|sneaker|shoe/.test(t)) return "Shoes & Boots";
-    if (/coat|jacket|trench|shacket|blazer/.test(t)) return "Coats & Jackets";
-    if ((/dress|skirt|romper|jumpsuit/.test(t)) && !/dress pants/.test(t)) return "Dresses & Skirts";
-    if (/cardigan|sweater|knit/.test(t)) return "Sweaters & Cardigans";
-    if (/bag|tote|crossbody|purse|handbag|satchel|sunglasses|scarf|belt|hat|gloves|shawl|pashmina/.test(t)) return "Bags & Accessories";
-    if (/legging|\bpants?\b|chino|jeans|trouser|tights/.test(t)) return "Pants & Bottoms";
-    if (/lounge|bra\b|thermal|underwear|pajama/.test(t)) return "Loungewear";
+    if (/boot|sneaker|shoe|loafer|heel|sandal|stiletto/.test(t) || /footwear|shoes|boots/i.test(sub)) return "Shoes & Boots";
+    if (/pajama|lounge|nightshirt|sleepwear|thermal|underwear|\bbra\b/.test(t)) return "Loungewear";
     if (/swim|cover-up|coverup/.test(t)) return "Swim & Cover-Ups";
-    if (/top|tee|shirt|blouse|tank|tunic|hoodie|sweatshirt/.test(t)) return "Tops & Tees";
-    return p.subCategory || "Curated Finds";
+    if (/clutch|\bbag\b|tote|crossbody|purse|handbag|satchel|sunglasses|gloves/.test(t)) return "Bags & Accessories";
+    if ((/\bdress(es)?\b|skirt|romper|jumpsuit/.test(t)) && !/dress pants|dress shirt/.test(t)) return "Dresses & Skirts";
+    if (/coat|jacket|trench|shacket|blazer/.test(t)) return "Coats & Jackets";
+    if (/cardigan|sweater|knit/.test(t)) return "Sweaters & Cardigans";
+    if (/scarf|belt|\bhat\b|shawl|pashmina/.test(t)) return "Bags & Accessories";
+    if (/legging|\bpants?\b|chino|jeans|trouser|tights/.test(t)) return "Pants & Bottoms";
+    if (/\btops?\b|\btee\b|shirt|blouse|tank|tunic|hoodie|sweatshirt/.test(t)) return "Tops & Tees";
+    var subMap = {
+      "Dresses": "Dresses & Skirts", "Skirts": "Dresses & Skirts",
+      "Bags": "Bags & Accessories", "Accessories": "Bags & Accessories",
+      "Eyewear": "Bags & Accessories", "Hats": "Bags & Accessories",
+      "Gloves & Accessories": "Bags & Accessories", "Belts & Accessories": "Bags & Accessories",
+      "Scarves & Wraps": "Bags & Accessories",
+      "Sleepwear": "Loungewear", "Sleepwear & Lounge": "Loungewear", "Basics & Loungewear": "Loungewear",
+      "Sweaters": "Sweaters & Cardigans", "Knitwear & Sweaters": "Sweaters & Cardigans",
+      "Outerwear": "Coats & Jackets", "Blazers": "Coats & Jackets", "Blazers & Jackets": "Coats & Jackets",
+      "Tops": "Tops & Tees", "Tops & Blouses": "Tops & Tees",
+      "Bottoms": "Pants & Bottoms",
+      "Swimwear": "Swim & Cover-Ups", "Cover-Ups": "Swim & Cover-Ups",
+      "Necklaces": "Jewelry"
+    };
+    return subMap[sub] || sub || "Curated Finds";
   }
   function stars(r) {
     var full = Math.floor(r), half = (r - full) >= 0.4 ? 1 : 0, out = "";
@@ -664,7 +680,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     for (var j = 0; j < 5 - full - half; j++) out += "\u2606";
     return out;
   }
-  var GROUP_ORDER = ["Dresses & Skirts", "Coats & Jackets", "Sweaters & Cardigans", "Tops & Tees", "Pants & Bottoms", "Shoes & Boots", "Jewelry", "Bags & Accessories", "Loungewear", "Swim & Cover-Ups", "Watches", "Curated Finds"];
+  var GROUP_ORDER = ["Dresses & Skirts", "Coats & Jackets", "Sweaters & Cardigans", "Tops & Tees", "Pants & Bottoms", "Shoes & Boots", "Jewelry", "Bags & Accessories", "Loungewear", "Swim & Cover-Ups", "Watches", "Bath & Body", "Curated Finds"];
   var items = PRODUCTS.map(function (p, i) { return { p: p, idx: i, group: displayCategory(p) }; });
   var counts = {};
   items.forEach(function (it) { counts[it.group] = (counts[it.group] || 0) + 1; });
@@ -714,8 +730,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         + '<div class="coco-body">'
         + '<div class="coco-catlabel">' + esc(it.group) + "</div>"
         + '<h3 class="coco-title"><a href="products/' + p.id + '.html">' + esc(p.title) + "</a></h3>"
-        + '<div class="coco-rate"><span class="stars">' + stars(p.rating) + "</span> " + p.rating.toFixed(1) + ' <span class="rev">(' + p.reviewsCount.toLocaleString() + " reviews)</span></div>"
-        + '<div class="coco-price"><span class="now">$' + p.price.toFixed(2) + "</span>" + (p.originalPrice ? '<span class="was">$' + p.originalPrice.toFixed(2) + "</span>" : "") + "</div>"
+        + (p.rating > 0
+            ? '<div class="coco-rate"><span class="stars">' + stars(p.rating) + "</span> " + p.rating.toFixed(1) + ' <span class="rev">(' + p.reviewsCount.toLocaleString() + " reviews)</span></div>"
+            : '<div class="coco-rate"><span class="rev">New pick</span></div>')
+        + '<div class="coco-price"><span class="now">$' + p.price.toFixed(2) + "</span>" + ((p.originalPrice && p.originalPrice > p.price) ? '<span class="was">$' + p.originalPrice.toFixed(2) + "</span>" : "") + "</div>"
         + '<a class="coco-btn" href="' + p.amazonLink + '" target="_blank" rel="nofollow sponsored noopener" onclick="trackClick(\'' + p.id + '\', \'card_btn\')">Check Price on Amazon</a>'
         + '<a class="coco-review" href="products/' + p.id + '.html">Read Full Review &amp; Fit Guide &rarr;</a>'
         + "</div></article>";

@@ -177,10 +177,15 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
     
     price = product.get("price", "$39.99")
     price_num = re.sub(r'[^0-9.]', '', price) or "39.99"
+    # Was-price only from a verified list price supplied by the caller —
+    # never price*1.35 (2026-12-18 correctness pass; that template faked
+    # -26% discounts across the catalogue and PDPs).
+    orig_raw = product.get("original_price") or product.get("list_price")
     try:
-        orig_price = f"${float(price_num) * 1.35:.2f}"
-    except Exception:
-        orig_price = "$59.99"
+        orig_num = float(re.sub(r'[^0-9.]', '', str(orig_raw))) if orig_raw else None
+    except ValueError:
+        orig_num = None
+    orig_price = f"${orig_num:.2f}" if orig_num and orig_num > float(price_num) else None
 
     rating = product.get("rating", 4.6)
     reviews = product.get("review_count", 1850)
@@ -315,11 +320,17 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
         lambda m: f'<span class="price-value">{price}</span>',
         html
     )
-    html = re.sub(
-        r'<span class="price-original-val">\$[0-9.]+</span>',
-        lambda m: f'<span class="price-original-val">{orig_price}</span>',
-        html
-    )
+    if orig_price:
+        html = re.sub(
+            r'<span class="price-original-val">\$[0-9.]+</span>',
+            lambda m: f'<span class="price-original-val">{orig_price}</span>',
+            html
+        )
+    else:
+        # No verified was-price: drop the template's was-price + discount
+        # badge entirely rather than showing an invented saving.
+        html = re.sub(r'\s*<span class="price-original-val">\$[0-9.]+</span>', '', html)
+        html = re.sub(r'\s*<span class="product-page-discount">[^<]*</span>', '', html)
     html = re.sub(
         r'<span class="rating-score">[0-9.]+ out of 5</span>',
         lambda m: f'<span class="rating-score">{rating} out of 5</span>',
@@ -524,7 +535,7 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
     # glance facts would have been cloned verbatim to every new PDP.
     try:
         price_f = float(price_num)
-        orig_f = float(re.sub(r'[^0-9.]', '', orig_price) or price_f)
+        orig_f = float(re.sub(r'[^0-9.]', '', orig_price)) if orig_price else price_f
         if orig_f > price_f:
             pct = round((1 - price_f / orig_f) * 100)
             html = re.sub(r'<span class="product-page-discount">[^<]*</span>',
