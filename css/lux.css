@@ -123,6 +123,7 @@ body.lux .nav-toggle { color: #F4D7E4; }
 .lux-total { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #E7B7C2; margin-top: 10px; }
 .lux-stars { color: #E9B949; font-size: 14px; letter-spacing: 2px; }
 .lux-stars span { color: rgba(243, 230, 220, .65); letter-spacing: 0; font-size: 13px; margin-left: 6px; }
+.lux-stars .star-half { font-style: normal; background: linear-gradient(90deg, #E9B949 50%, rgba(233, 185, 73, .28) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lux-price { font-size: 19px; font-weight: 700; color: #F9E0EC; }
 .lux-price s { color: rgba(243, 230, 220, .45); font-weight: 400; font-size: 15px; margin-left: 8px; }
 .lux-card-body .v5-btn { margin-top: auto; align-self: flex-start; }

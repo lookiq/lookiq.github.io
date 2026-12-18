@@ -560,14 +560,21 @@ document.addEventListener("DOMContentLoaded", () => {
   /**
    * Rating Star Renderer
    */
+  let starGradientSeq = 0;
   function renderStarRating(rating) {
-    const fullStars = Math.floor(rating);
+    const rounded = Math.round(rating * 2) / 2; // nearest half star
+    const fullStars = Math.floor(rounded);
+    const hasHalf = rounded - fullStars === 0.5;
+    const starPath = "M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z";
     let starsHtml = "";
     for (let i = 0; i < 5; i++) {
       if (i < fullStars) {
-        starsHtml += `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+        starsHtml += `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="${starPath}"/></svg>`;
+      } else if (i === fullStars && hasHalf) {
+        const gid = `halfStar${++starGradientSeq}`;
+        starsHtml += `<svg width="14" height="14" viewBox="0 0 24 24"><defs><linearGradient id="${gid}"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path d="${starPath}" fill="url(#${gid})" stroke="currentColor"/></svg>`;
       } else {
-        starsHtml += `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+        starsHtml += `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="${starPath}"/></svg>`;
       }
     }
     return starsHtml;
