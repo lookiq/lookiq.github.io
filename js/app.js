@@ -2343,3 +2343,29 @@ document.addEventListener("DOMContentLoaded", () => {
     init();
   }
 })();
+
+/* ============================================================
+   PDP STICKY BUY BAR — disclosure microcopy + full CTA label
+   The bar itself already exists on all 149 PDPs and hides while
+   the main Amazon CTA is in view; this only adds the affiliate
+   disclosure line and the full "Check Price on Amazon" label.
+   ============================================================ */
+(function () {
+  function init() {
+    var bar = document.getElementById('mobile-sticky-bar');
+    if (!bar || bar.querySelector('.sticky-bar-disclosure')) return;
+    var btnLabel = bar.querySelector('.btn-sticky-buy span');
+    if (btnLabel && btnLabel.textContent.trim() === 'Check Price') {
+      btnLabel.textContent = 'Check Price on Amazon';
+    }
+    var note = document.createElement('div');
+    note.className = 'sticky-bar-disclosure';
+    note.textContent = 'Affiliate link — we may earn a commission at no extra cost to you.';
+    bar.appendChild(note);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
