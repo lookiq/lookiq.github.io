@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const itemsPerPage = 12;
   let searchDebounceTimer = null;
   let wishlist = JSON.parse(localStorage.getItem("lookiq_wishlist")) || [];
+  // Shared heart icon for injected wishlist buttons (see toggle section).
+  const HEART_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
 
   // Parse URL Search Parameters (Sitelinks Searchbox & Deep Linking)
   const initialUrlParams = new URLSearchParams(window.location.search);
@@ -287,6 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initSpotlightSearch();
   initWishlistNav();
   initPdpWishlistButton();
+  initStaticWishlistHearts();
+  syncWishlistButtons();
   setupEventListeners();
   handleDeepLink();
   window.addEventListener("hashchange", handleDeepLink);
@@ -415,7 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
               <span>Pin</span>
             </button>
-            <button class="wishlist-btn ${isSaved ? 'active' : ''}" onclick="toggleWishlist('${product.id}', event)" title="Save to Favorites">
+            <button type="button" class="wishlist-btn ${isSaved ? 'active' : ''}" data-wishlist-id="${product.id}" aria-pressed="${isSaved ? 'true' : 'false'}" onclick="toggleWishlist('${product.id}', event)" title="${isSaved ? 'Saved to Wishlist' : 'Save to Favorites'}" aria-label="${isSaved ? 'Remove from wishlist' : 'Save to wishlist'}">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
               </svg>
@@ -801,22 +805,105 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /**
+   * Wishlist hearts — one visual language everywhere (2026-12-18 fix):
+   * unsaved = white circle + pink outline heart; hover = light pink
+   * tint only; saved (.active) = solid deep-pink circle + white filled
+   * heart. CSS lives in styles.css (.wishlist-btn / .wishlist-heart-btn)
+   * and in the inline .coco-heart rules on shop.html / deals.html.
+   */
+
+  function paintHeartButton(btn, saved) {
+    btn.classList.toggle("active", saved);
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.setAttribute("aria-label", saved ? "Remove from wishlist" : "Save to wishlist");
+    btn.title = saved ? "Saved to Wishlist" : "Save to Favorites";
+    const svg = btn.querySelector("svg");
+    if (svg) svg.setAttribute("fill", saved ? "currentColor" : "none");
+  }
+
+  // Repaint every heart on the page from storage. This is what makes a
+  // click visibly flip the heart on pages whose grid is rendered by an
+  // inline script (shop.html) or static HTML (homepage/deals/guides),
+  // where renderProducts() below is a no-op.
+  function syncWishlistButtons() {
+    document.querySelectorAll("[data-wishlist-id], .wishlist-btn, .coco-heart, .wishlist-heart-btn").forEach(btn => {
+      let id = btn.getAttribute("data-wishlist-id");
+      if (!id) {
+        const m = (btn.getAttribute("onclick") || "").match(/toggleWishlist\('([^']+)'/);
+        if (m) id = m[1];
+      }
+      if (id) paintHeartButton(btn, wishlist.includes(id));
+    });
+  }
+
+  let wishlistToastTimer = null;
+  function showWishlistToast(added) {
+    let toast = document.getElementById("wishlist-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "wishlist-toast";
+      toast.className = "wishlist-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = added ? "Saved to wishlist \u2665" : "Removed from wishlist";
+    // Restart the transition even on rapid toggles.
+    toast.classList.remove("show");
+    void toast.offsetWidth;
+    toast.classList.add("show");
+    clearTimeout(wishlistToastTimer);
+    wishlistToastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+  }
+
+  // Static product cards that ship without a heart (homepage Today's
+  // Top Picks + Bestsellers .lux-prod, Deals .coco-card, guide-article
+  // .v5-pick) get one injected, wired to the same lookiq_wishlist
+  // storage. The product id comes from the card's own products/ link;
+  // cards that already carry a heart (shop grid) are left alone.
+  function initStaticWishlistHearts() {
+    document.querySelectorAll(".lux-prod, .coco-card, .v5-pick").forEach(card => {
+      if (card.querySelector(".wishlist-btn, .coco-heart, .wishlist-heart-btn")) return;
+      let productId = null;
+      card.querySelectorAll("a[href]").forEach(a => {
+        if (productId) return;
+        const m = (a.getAttribute("href") || "").match(/(?:^|\/)products\/([a-z0-9-]+)(?:\.html)?(?:[?#]|$)/i);
+        if (m) productId = m[1];
+      });
+      if (!productId) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wishlist-heart-btn";
+      btn.setAttribute("data-wishlist-id", productId);
+      btn.innerHTML = HEART_SVG;
+      paintHeartButton(btn, wishlist.includes(productId));
+      btn.addEventListener("click", e => toggleWishlist(productId, e));
+      // Guide picks: sit on the photo, not over the article text.
+      const host = card.classList.contains("v5-pick") ? (card.querySelector(".ph") || card) : card;
+      host.appendChild(btn);
+    });
+  }
+
+  /**
    * Wishlist Toggle (Local Storage)
    */
   window.toggleWishlist = function(productId, event) {
-    if (event) event.stopPropagation();
+    if (event) { event.preventDefault(); event.stopPropagation(); }
 
     const index = wishlist.indexOf(productId);
-    if (index > -1) {
-      wishlist.splice(index, 1);
-    } else {
+    const added = index === -1;
+    if (added) {
       wishlist.push(productId);
+    } else {
+      wishlist.splice(index, 1);
     }
 
     localStorage.setItem("lookiq_wishlist", JSON.stringify(wishlist));
     updateWishlistCount();
     renderProducts();
     renderWishlistPage();
+    syncWishlistButtons();
+    showWishlistToast(added);
   };
 
   function updateWishlistCount() {
@@ -1331,6 +1418,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const saved = ok ? PRODUCTS.filter(p => wishlist.includes(p.id)) : [];
       const countEl = document.getElementById("wishlist-page-count");
       if (countEl) countEl.textContent = saved.length;
+      const countLabel = document.getElementById("wishlist-page-count-label");
+      if (countLabel) countLabel.textContent = saved.length === 1 ? "saved piece" : "saved pieces";
 
       if (saved.length === 0) {
         wrap.innerHTML = `
@@ -1355,6 +1444,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const affLink = getAffiliateLink(p.asin, p.amazonLink);
         return `
           <article class="wl-card">
+            <button type="button" class="wishlist-heart-btn active" data-wishlist-id="${p.id}" aria-pressed="true" onclick="removeWishlistItem('${p.id}', event)" aria-label="Remove from wishlist" title="Saved to Wishlist">${HEART_SVG}</button>
             <button class="wl-remove" onclick="removeWishlistItem('${p.id}', event)" aria-label="Remove from wishlist" title="Remove">&times;</button>
             <a class="wl-card-img" href="${siteUrl("products/" + p.id)}">
               <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
@@ -1403,7 +1493,10 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.id = "pdp-wishlist-btn";
       btn.className = "pdp-wishlist-btn";
       const paint = () => {
-        const saved = wishlist.includes(productId);
+        // Read storage fresh so the label always matches what is saved.
+        let stored = [];
+        try { stored = JSON.parse(localStorage.getItem("lookiq_wishlist")) || []; } catch (e) {}
+        const saved = stored.includes(productId);
         btn.classList.toggle("saved", saved);
         btn.setAttribute("aria-pressed", saved ? "true" : "false");
         btn.innerHTML = `
