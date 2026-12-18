@@ -3046,6 +3046,29 @@ const PRODUCTS = [
     amazonLink: "https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   },
   {
+    id: "lorome-winter-beanie-scarf-gloves-set-light-gray",
+    asin: "B0CC2K9HSG",
+    title: "LOROME Winter Beanie, Scarf & Gloves Set — Light Gray Chunky Knit",
+    category: "women",
+    subCategory: "Hats, Scarves & Gloves",
+    badge: "Stocking Stuffer Pick",
+    price: 17.99,
+    originalPrice: 25.99,
+    rating: 4.6,
+    reviewsCount: 5260,
+    image: "assets/products/lorome-winter-beanie-scarf-gloves-set-light-gray.jpg",
+    tags: ["Amazon Fashion", "Winter Beanie", "Scarf Gloves Set", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "Light gray chunky cable-knit beanie, infinity scarf and touchscreen gloves as one matching 3-piece set — $17.99 (was $25.99), rated 4.6 by 5,260 Amazon buyers.",
+    features: [
+      "Matching 3-piece set — chunky cable-knit beanie, infinity scarf and touchscreen gloves in light gray",
+      "Plush fleece-lined beanie with double-layered brim; small tan patch detail on beanie and scarf",
+      "Touchscreen thumb and index fingertips — use a phone without bare hands",
+      "4.6 stars from 5,260 Amazon buyers — rated 9.2/10 on pricehistory.app",
+      "At $17.99 it is 30% below the $25.99 list price, checked December 18, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0CC2K9HSG/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
     id: "jewlpire-sterling-silver-box-chain-necklace-24-inch",
     asin: "B07Z3QL4FH",
     title: "Jewlpire 925 Sterling Silver Box Chain Necklace — 24 Inch, 0.8mm",
