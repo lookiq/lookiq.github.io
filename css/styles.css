@@ -1623,6 +1623,7 @@ input, select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   transition: transform 0.5s ease;
 }
 
@@ -2472,12 +2473,15 @@ input, select {
 
 .guide-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px 12px;
   font-size: 0.75rem;
   color: var(--text-muted);
   margin-bottom: 10px;
 }
+
+.guide-meta span { white-space: nowrap; }
 
 .guide-title {
   font-family: var(--font-serif);
@@ -5910,6 +5914,7 @@ html, body {
   body.v5-shop .coco-layout .coco-grid { grid-template-columns: repeat(4, 1fr); }
   body.v5-shop .deals-wrap .coco-grid { grid-template-columns: repeat(4, 1fr); }
   .guides-grid { grid-template-columns: repeat(4, 1fr); }
+  .guides-grid.blog-grid { grid-template-columns: repeat(3, 1fr); }
   .products-grid { grid-template-columns: repeat(5, 1fr); }
 }
 @media (min-width: 1700px) {
@@ -5918,6 +5923,7 @@ html, body {
 }
 @media (min-width: 1800px) {
   .guides-grid { grid-template-columns: repeat(5, 1fr); }
+  .guides-grid.blog-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 1850px) {
   /* 5 across only once cards stay >= ~280px (290px at 1920) */
