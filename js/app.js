@@ -293,20 +293,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Display category for the v5 card anatomy — derived from the product
   // title at render time; catalog data in data.js is never modified.
+  // Rule order matters (2026-12-18 correctness pass): sleepwear before
+  // pants/tops (pajama set with long pants), clutch/gloves before
+  // tops/knitwear (TINDTOP clutch, knit gloves), dress before jacket
+  // (two-piece dress with jacket), word-boundary "dress"/"top" so
+  // "dressy" tops and brand names like TINDTOP don't miscategorize.
   function displayCategory(product) {
     const t = (product.title || "").toLowerCase();
+    const sub = product.subCategory || "";
     if (/\bwatch\b/.test(t)) return "Watches";
     if (/necklace|earring|hoop|huggie|pendant|bracelet/.test(t)) return "Jewelry";
-    if (/boot|sneaker|shoe/.test(t)) return "Shoes & Boots";
-    if (/coat|jacket|trench|shacket|blazer/.test(t)) return "Coats & Jackets";
-    if ((/dress|skirt|romper|jumpsuit/.test(t)) && !/dress pants/.test(t)) return "Dresses & Skirts";
-    if (/cardigan|sweater|knit/.test(t)) return "Sweaters & Cardigans";
-    if (/bag|tote|crossbody|purse|handbag|satchel|sunglasses|scarf|belt|hat|gloves|shawl|pashmina/.test(t)) return "Bags & Accessories";
-    if (/legging|\bpants?\b|chino|jeans|trouser|tights/.test(t)) return "Pants & Bottoms";
-    if (/lounge|bra\b|thermal|underwear|pajama/.test(t)) return "Loungewear";
+    if (/boot|sneaker|shoe|loafer|heel|sandal|stiletto/.test(t) || /footwear|shoes|boots/i.test(sub)) return "Shoes & Boots";
+    if (/pajama|lounge|nightshirt|sleepwear|thermal|underwear|\bbra\b/.test(t)) return "Loungewear";
     if (/swim|cover-up|coverup/.test(t)) return "Swim & Cover-Ups";
-    if (/top|tee|shirt|blouse|tank|tunic|hoodie|sweatshirt/.test(t)) return "Tops & Tees";
-    return product.subCategory || "Curated Finds";
+    if (/clutch|\bbag\b|tote|crossbody|purse|handbag|satchel|sunglasses|gloves/.test(t)) return "Bags & Accessories";
+    if ((/\bdress(es)?\b|skirt|romper|jumpsuit/.test(t)) && !/dress pants|dress shirt/.test(t)) return "Dresses & Skirts";
+    if (/coat|jacket|trench|shacket|blazer/.test(t)) return "Coats & Jackets";
+    if (/cardigan|sweater|knit/.test(t)) return "Sweaters & Cardigans";
+    if (/scarf|belt|\bhat\b|shawl|pashmina/.test(t)) return "Bags & Accessories";
+    if (/legging|\bpants?\b|chino|jeans|trouser|tights/.test(t)) return "Pants & Bottoms";
+    if (/\btops?\b|\btee\b|shirt|blouse|tank|tunic|hoodie|sweatshirt/.test(t)) return "Tops & Tees";
+    const subMap = {
+      "Dresses": "Dresses & Skirts", "Skirts": "Dresses & Skirts",
+      "Bags": "Bags & Accessories", "Accessories": "Bags & Accessories",
+      "Eyewear": "Bags & Accessories", "Hats": "Bags & Accessories",
+      "Gloves & Accessories": "Bags & Accessories", "Belts & Accessories": "Bags & Accessories",
+      "Scarves & Wraps": "Bags & Accessories",
+      "Sleepwear": "Loungewear", "Sleepwear & Lounge": "Loungewear", "Basics & Loungewear": "Loungewear",
+      "Sweaters": "Sweaters & Cardigans", "Knitwear & Sweaters": "Sweaters & Cardigans",
+      "Outerwear": "Coats & Jackets", "Blazers": "Coats & Jackets", "Blazers & Jackets": "Coats & Jackets",
+      "Tops": "Tops & Tees", "Tops & Blouses": "Tops & Tees",
+      "Bottoms": "Pants & Bottoms",
+      "Swimwear": "Swim & Cover-Ups", "Cover-Ups": "Swim & Cover-Ups",
+      "Necklaces": "Jewelry"
+    };
+    return subMap[sub] || sub || "Curated Finds";
+  }
+
+  // Honesty guards (2026-12-18): a product with no verified rating
+  // (rating 0/missing, e.g. Kopari deodorant) shows a neutral "New pick"
+  // label instead of 0.0 stars, and a was-price only renders when it is
+  // genuinely higher than the current price.
+  function hasRating(product) { return product.rating > 0; }
+  function wasPrice(product) {
+    return (product.originalPrice && product.originalPrice > product.price) ? product.originalPrice : null;
   }
 
   /**
@@ -397,18 +427,18 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="product-content">
             <div class="v5-cat-label">${displayCategory(product)}</div>
-            <div class="product-rating">
+            ${hasRating(product) ? `<div class="product-rating">
               <div class="stars">${starIcons}</div>
               <span class="v5-rating-num">${product.rating.toFixed(1)}</span>
               <span class="reviews-count">(${product.reviewsCount.toLocaleString()})</span>
-            </div>
+            </div>` : `<div class="product-rating"><span class="reviews-count">New pick</span></div>`}
             <h4 class="product-title" title="${product.title}"><a href="products/${product.id}" style="color: inherit; text-decoration: none;">${product.title}</a></h4>
             <div class="product-tags">
               ${product.tags.map(tag => `<span class="product-tag">${tag}</span>`).join("")}
             </div>
             <div class="price-row">
               <span class="current-price">${LOOKIQ_CONFIG.currency}${product.price.toFixed(2)}</span>
-              ${product.originalPrice ? `<span class="original-price">${LOOKIQ_CONFIG.currency}${product.originalPrice.toFixed(2)}</span>` : ""}
+              ${wasPrice(product) ? `<span class="original-price">${LOOKIQ_CONFIG.currency}${wasPrice(product).toFixed(2)}</span>` : ""}
             </div>
             <a href="${product.amazonLink}" target="_blank" rel="nofollow sponsored noopener" class="btn-amazon-buy" onclick="trackClick('${product.id}', 'card_btn')">
               <svg viewBox="0 0 24 24">
@@ -828,7 +858,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3 class="quickview-title">${product.title}</h3>
           <div class="price-row" style="margin-bottom: 12px;">
             <span class="current-price" style="font-size: 1.6rem;">${LOOKIQ_CONFIG.currency}${product.price.toFixed(2)}</span>
-            ${product.originalPrice ? `<span class="original-price">${LOOKIQ_CONFIG.currency}${product.originalPrice.toFixed(2)}</span>` : ""}
+            ${wasPrice(product) ? `<span class="original-price">${LOOKIQ_CONFIG.currency}${wasPrice(product).toFixed(2)}</span>` : ""}
           </div>
           <p class="quickview-desc">${product.shortDesc}</p>
           <ul class="quickview-features">
@@ -1224,8 +1254,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="spotlight-item-sub">
                 <span class="spotlight-item-price">$${p.price.toFixed(2)}</span>
                 <span>&bull;</span>
-                <span>${p.rating} \u2605</span>
-                <span>(${(p.reviewsCount || 0).toLocaleString()})</span>
+                ${hasRating(p) ? `<span>${p.rating} \u2605</span><span>(${(p.reviewsCount || 0).toLocaleString()})</span>` : `<span>New pick</span>`}
               </div>
             </div>
             <span class="spotlight-item-action" onclick="event.preventDefault(); event.stopPropagation(); window.open('${affLink}', '_blank');">Shop Prime &rarr;</span>
@@ -1332,8 +1361,8 @@ document.addEventListener("DOMContentLoaded", () => {
             </a>
             <div class="wl-card-body">
               <h3 class="wl-card-title"><a href="${siteUrl("products/" + p.id)}">${escapeHtml(p.title)}</a></h3>
-              <div class="wl-card-rating"><span class="stars">${renderStarRating(p.rating)}</span><span class="wl-card-rating-num">${p.rating.toFixed(1)} (${(p.reviewsCount || 0).toLocaleString()} reviews)</span></div>
-              <div class="wl-card-price">$${p.price.toFixed(2)}${p.originalPrice ? ` <span class="wl-card-was">$${p.originalPrice.toFixed(2)}</span>` : ""}</div>
+              ${hasRating(p) ? `<div class="wl-card-rating"><span class="stars">${renderStarRating(p.rating)}</span><span class="wl-card-rating-num">${p.rating.toFixed(1)} (${(p.reviewsCount || 0).toLocaleString()} reviews)</span></div>` : `<div class="wl-card-rating"><span class="wl-card-rating-num">New pick</span></div>`}
+              <div class="wl-card-price">$${p.price.toFixed(2)}${wasPrice(p) ? ` <span class="wl-card-was">$${wasPrice(p).toFixed(2)}</span>` : ""}</div>
               <div class="wl-card-actions">
                 <a href="${affLink}" target="_blank" rel="nofollow sponsored noopener" class="wl-btn-primary" onclick="trackClick('${p.id}', 'wishlist_page')">View on Amazon</a>
                 <a href="${siteUrl("products/" + p.id)}" class="wl-btn-secondary">Details</a>
@@ -1424,7 +1453,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3 class="quickview-title">${product.title}</h3>
           <div class="price-row" style="margin-bottom: 12px;">
             <span class="current-price" style="font-size: 1.6rem;">${LOOKIQ_CONFIG.currency}${product.price.toFixed(2)}</span>
-            ${product.originalPrice ? `<span class="original-price">${LOOKIQ_CONFIG.currency}${product.originalPrice.toFixed(2)}</span>` : ""}
+            ${wasPrice(product) ? `<span class="original-price">${LOOKIQ_CONFIG.currency}${wasPrice(product).toFixed(2)}</span>` : ""}
           </div>
           <p class="quickview-desc">${product.shortDesc}</p>
           <ul class="quickview-features">

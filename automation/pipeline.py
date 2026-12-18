@@ -40,7 +40,16 @@ def inject_into_data_js(product: dict, data_js_path: Path):
 
     price = product.get("price", "$39.99")
     price_num = float(re.sub(r'[^0-9.]', '', price) or "39.99")
-    orig_price = round(price_num * 1.35, 2)
+    # Was-price only when a verified list price was supplied and it is
+    # genuinely higher — never derive one from the selling price
+    # (2026-12-18: the old price*1.35 template put fake -26% discounts
+    # on 68 catalogue products).
+    orig_raw = product.get("original_price") or product.get("list_price")
+    try:
+        orig_num = float(re.sub(r'[^0-9.]', '', str(orig_raw))) if orig_raw else None
+    except ValueError:
+        orig_num = None
+    orig_line = f"    originalPrice: {orig_num},\n" if orig_num and orig_num > price_num else ""
     asin = product.get("asin", "")
     title = product.get("raw_title", "")
     rating = product.get("rating", 4.6)
@@ -63,7 +72,7 @@ def inject_into_data_js(product: dict, data_js_path: Path):
     subCategory: "Curated Finds",
     badge: "Trending Pick",
     price: {price_num},
-    originalPrice: {orig_price},
+{orig_line}
     rating: {rating},
     reviewsCount: {reviews},
     image: "{img_path}",
