@@ -3046,6 +3046,28 @@ const PRODUCTS = [
     amazonLink: "https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   },
   {
+    id: "wytidian-wine-satin-evening-clutch-tassel",
+    asin: "B0DK69YVLP",
+    title: "Wytidian Wine Satin Evening Clutch — Gold Chain & Tassel",
+    category: "women",
+    subCategory: "Bags & Clutches",
+    badge: "Stocking Stuffer Pick",
+    price: 19.99,
+    rating: 4.4,
+    reviewsCount: 282,
+    image: "assets/products/wytidian-wine-satin-evening-clutch-tassel.jpg",
+    tags: ["Amazon Fashion", "Evening Clutch", "Wine Clutch", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "A wine satin evening clutch with geometric pleats, gold frame clasp, chain strap and tassel — $19.99, rated 4.4 by 282 Amazon buyers.",
+    features: [
+      "Wine satin clutch with geometric pleated front, gold-tone frame clasp and side tassel",
+      "Two removable gold chain straps — carry as a clutch, handbag or shoulder chain bag; magnetic closure",
+      "6.75 x 2.75 x 4.25 inches — fits a regular phone up to 6.1 inches, cards, keys and lipstick",
+      "4.4 stars from 282 Amazon buyers — rated 8.8/10 on pricehistory.app",
+      "At $19.99 it is a stocking-stuffer gift pick, checked December 19, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0DK69YVLP/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
     id: "lorome-winter-beanie-scarf-gloves-set-light-gray",
     asin: "B0CC2K9HSG",
     title: "LOROME Winter Beanie, Scarf & Gloves Set — Light Gray Chunky Knit",
