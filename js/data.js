@@ -3046,6 +3046,28 @@ const PRODUCTS = [
     amazonLink: "https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   },
   {
+    id: "cololura-sequin-one-shoulder-mermaid-gown-black-gold",
+    asin: "B0FQCPK7T6",
+    title: "Cololura Sequin One-Shoulder Mermaid Gown — Black & Gold",
+    category: "women",
+    subCategory: "Dresses",
+    badge: "New Year's Eve Pick",
+    price: 75.99,
+    rating: 4.2,
+    reviewsCount: 820,
+    image: "assets/products/cololura-sequin-one-shoulder-mermaid-gown-black-gold.jpg",
+    tags: ["Amazon Fashion", "Sequin Dress", "New Years Eve Dress", "Black Tie Gown", "Holiday Party Dress"],
+    shortDesc: "A black floor-length mermaid gown with shimmering gold sequins and an asymmetric one-shoulder neckline, sizes S to 3XL — $75.99, rated 4.2 by 820 Amazon buyers.",
+    features: [
+      "Black floor-length mermaid gown covered in shimmering gold sequins in a wavy lattice pattern",
+      "Asymmetric one-shoulder neckline with a small ruffle cap sleeve; fitted bodycon shaping with stretch (95% polyester, 5% spandex)",
+      "Sizes S (US 2-4) to 3XL (US 22-24) — an extended size run; check the brand size chart before ordering",
+      "4.2 stars from 820 Amazon buyers — rated 8.4/10 on pricehistory.app",
+      "At $75.99 it is a New Year's Eve and black-tie party pick, checked December 20, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0FQCPK7T6/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
     id: "wytidian-wine-satin-evening-clutch-tassel",
     asin: "B0DK69YVLP",
     title: "Wytidian Wine Satin Evening Clutch — Gold Chain & Tassel",
