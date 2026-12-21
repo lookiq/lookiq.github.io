@@ -3046,6 +3046,28 @@ const PRODUCTS = [
     amazonLink: "https://www.amazon.com/dp/B0936Y7DY5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   },
   {
+    id: "ekouaer-emerald-green-satin-pajama-set-ruffle",
+    asin: "B0CDWNB3D9",
+    title: "Ekouaer Emerald Green Satin Pajama Set — Ruffle-Trim Shorts Set",
+    category: "women",
+    subCategory: "Sleepwear",
+    badge: "Christmas Gift Pick",
+    price: 19.99,
+    rating: 4.5,
+    reviewsCount: 628,
+    image: "assets/products/ekouaer-emerald-green-satin-pajama-set-ruffle.jpg",
+    tags: ["Amazon Fashion", "Satin Pajamas", "Christmas Gifts", "Stocking Stuffers", "Gift For Her"],
+    shortDesc: "An emerald green satin pajama set with a ruffle-trim button-down top and matching ruffle-hem shorts — the $19.99 Christmas-morning gift set rated 4.5 by 628 Amazon buyers.",
+    features: [
+      "Emerald green satin two-piece set — short-sleeve button-down top with notch collar, V-neck and chest pocket",
+      "Ruffle trim on the sleeves and shorts hems; shorts have a soft elastic waist and two side pockets",
+      "Soft, breathable, lightweight satin fabric; machine washable, hand wash suggested",
+      "4.5 stars from 628 Amazon buyers — rated 9.0/10 on pricehistory.app",
+      "At $19.99 (was $29.99 in early December) it is a Christmas gift and stocking-stuffer pick, checked December 21, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0CDWNB3D9/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
     id: "cololura-sequin-one-shoulder-mermaid-gown-black-gold",
     asin: "B0FQCPK7T6",
     title: "Cololura Sequin One-Shoulder Mermaid Gown — Black & Gold",
