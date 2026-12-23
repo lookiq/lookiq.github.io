@@ -3068,6 +3068,28 @@ const PRODUCTS = [
     amazonLink: "https://www.amazon.com/dp/B0CDWNB3D9/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   },
   {
+    id: "allegra-k-white-cropped-faux-fur-coat",
+    asin: "B0B3CR21WN",
+    title: "Allegra K White Cropped Faux Fur Coat — Formal Bolero Jacket",
+    category: "women",
+    subCategory: "Outerwear",
+    badge: "Holiday Party Pick",
+    price: 49.99,
+    rating: 4.5,
+    reviewsCount: 162,
+    image: "assets/products/allegra-k-white-cropped-faux-fur-coat.jpg",
+    tags: ["Amazon Fashion", "Faux Fur Coat", "Holiday Party", "Quiet Luxury", "Wedding Guest"],
+    shortDesc: "A plush white cropped faux fur bolero with shawl lapel, long sleeves and open front — the $49.99 holiday layer over slip dresses and velvet gowns, rated 4.5 by 162 Amazon buyers.",
+    features: [
+      "Smooth plush white faux fur with soft shawl/notched lapel collar",
+      "Cropped open-front bolero with long sleeves, two side pockets and full lining",
+      "Formal wedding-bolero silhouette for Christmas parties, New Year's Eve and date nights",
+      "4.5 stars from 162 Amazon buyers — rated 9.0/10 on pricehistory.app",
+      "At $49.99 it is a holiday outfit completer, checked December 23, 2026"
+    ],
+    amazonLink: getAffiliateLink("B0B3CR21WN")
+  },
+  {
     id: "belle-poque-black-white-tweed-sweater-blazer",
     asin: "B0D8P889PR",
     title: "Belle Poque Black & White Tweed Sweater Blazer — Gold-Button Jacket",
