@@ -3090,6 +3090,28 @@ const PRODUCTS = [
     amazonLink: getAffiliateLink("B0B3CR21WN")
   },
   {
+    id: "btfbm-dusty-rose-satin-midi-skirt",
+    asin: "B0CN4K48HQ",
+    title: "BTFBM Dusty Rose Satin Midi Skirt — High-Waist A-Line",
+    category: "women",
+    subCategory: "Skirts",
+    badge: "Quiet Luxury Pick",
+    price: 34.99,
+    rating: 4.3,
+    reviewsCount: 2691,
+    image: "assets/products/btfbm-dusty-rose-satin-midi-skirt.jpg",
+    tags: ["Amazon Fashion", "Satin Skirt", "Quiet Luxury", "Holiday Outfit", "Capsule Wardrobe"],
+    shortDesc: "A dusty-rose satin A-line midi skirt with elastic high waist and soft ruffle hem — the $34.99 quiet-luxury separate for holiday dinners and date nights, rated 4.3 by 2,691 Amazon buyers.",
+    features: [
+      "Smooth dusty-rose satin with silk-like sheen and elegant drape",
+      "Elastic high waist, A-line silhouette, ruffle hem below the knee",
+      "Pairs with knits, blouses and tees — holiday, wedding-guest and office looks",
+      "4.3 stars from 2,691 Amazon buyers — rated 8.6/10 on pricehistory.app",
+      "At $34.99 it is a capsule staple, checked December 24, 2026"
+    ],
+    amazonLink: getAffiliateLink("B0CN4K48HQ")
+  },
+  {
     id: "belle-poque-black-white-tweed-sweater-blazer",
     asin: "B0D8P889PR",
     title: "Belle Poque Black & White Tweed Sweater Blazer — Gold-Button Jacket",
