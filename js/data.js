@@ -3112,6 +3112,28 @@ const PRODUCTS = [
     amazonLink: getAffiliateLink("B0CN4K48HQ")
   },
   {
+    id: "uborse-ivory-pearl-beaded-evening-clutch",
+    asin: "B082HLZ2HT",
+    title: "UBORSE Ivory Pearl Beaded Evening Clutch — Pearl Chain Bag",
+    category: "women",
+    subCategory: "Evening Bags",
+    badge: "Quiet Luxury Pick",
+    price: 39.99,
+    rating: 4.5,
+    reviewsCount: 1193,
+    image: "assets/products/uborse-ivory-pearl-beaded-evening-clutch.jpg",
+    tags: ["Amazon Fashion", "Pearl Clutch", "Evening Bag", "Quiet Luxury", "Holiday Outfit"],
+    shortDesc: "A handmade ivory pearl beaded evening clutch with pearl-and-crystal clasp and two detachable straps — the $39.99 quiet-luxury outfit completer rated 4.5 by 1,193 Amazon buyers.",
+    features: [
+      "Handmade ivory pearl beading with gold-tone frame and pearl-and-crystal clasp",
+      "Two detachable straps: 12.6-inch pearl strap and 47-inch metal chain",
+      "9.5 x 2.4 x 5.9 inches, velvet interior — fits phone, keys, lipstick and cards",
+      "4.5 stars from 1,193 Amazon buyers — rated 9.0/10 on pricehistory.app",
+      "At $39.99 it is the New Year's Eve completer, checked December 25, 2026"
+    ],
+    amazonLink: getAffiliateLink("B082HLZ2HT")
+  },
+  {
     id: "belle-poque-black-white-tweed-sweater-blazer",
     asin: "B0D8P889PR",
     title: "Belle Poque Black & White Tweed Sweater Blazer — Gold-Button Jacket",
@@ -3206,13 +3228,12 @@ const PRODUCTS = [
     category: "women",
     subCategory: "Jewelry",
     badge: "Stocking Stuffer Pick",
-    price: 12.39,
-    originalPrice: 19.99,
+    price: 19.99,
     rating: 4.4,
     reviewsCount: 19573,
     image: "assets/products/jewlpire-sterling-silver-box-chain-necklace-24-inch.jpg",
     tags: ["Amazon Fashion", "Silver Necklace", "Box Chain", "Stocking Stuffers", "Gift For Her"],
-    shortDesc: "A delicate 0.8mm 925 sterling silver box chain necklace with a lobster claw clasp, 24 inch — the $12.39 stocking stuffer rated 4.4 by 19,573 Amazon buyers.",
+    shortDesc: "A delicate 0.8mm 925 sterling silver box chain necklace with a lobster claw clasp, 24 inch — the $19.99 sterling silver chain rated 4.4 by 19,573 Amazon buyers.",
     features: [
       "Genuine 925 sterling silver — hypoallergenic, nickel-free, anti-oxidation finish",
       "Delicate 0.8mm box-link chain with a sturdy lobster claw clasp",
