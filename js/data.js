@@ -3134,6 +3134,28 @@ const PRODUCTS = [
     amazonLink: getAffiliateLink("B082HLZ2HT")
   },
   {
+    id: "madam-uniq-silver-sequin-fringe-tassel-mini-dress",
+    asin: "B0C6WTTC66",
+    title: "Madam Uniq Silver Sequin Fringe Mini Dress — Tassel Party Dress",
+    category: "women",
+    subCategory: "Party Dresses",
+    badge: "New Year’s Eve Pick",
+    price: 55.99,
+    rating: 4.6,
+    reviewsCount: 145,
+    image: "assets/products/madam-uniq-silver-sequin-fringe-tassel-mini-dress.jpg",
+    tags: ["Amazon Fashion", "Sequin Dress", "New Year’s Eve", "Party Dress", "Fringe Dress"],
+    shortDesc: "A silver sequin fringe tassel mini dress with square neckline and thin straps — the $55.99 New Year’s Eve party dress rated 4.6 by 145 Amazon buyers, down 20% from $69.99.",
+    features: [
+      "Tiered silver sequin fringe tassels that move when you dance",
+      "Square neckline, thin spaghetti straps, backless mini silhouette",
+      "Fully lined 100% polyester, US sizes XS (US 2) to XL (US 10)",
+      "4.6 stars from 145 Amazon buyers — rated 9.2/10 on pricehistory.app",
+      "At $55.99 (was $69.99) it is the New Year’s Eve entrance dress, checked December 26, 2026"
+    ],
+    amazonLink: getAffiliateLink("B0C6WTTC66")
+  },
+  {
     id: "belle-poque-black-white-tweed-sweater-blazer",
     asin: "B0D8P889PR",
     title: "Belle Poque Black & White Tweed Sweater Blazer — Gold-Button Jacket",
