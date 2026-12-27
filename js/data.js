@@ -3156,6 +3156,28 @@ const PRODUCTS = [
     amazonLink: getAffiliateLink("B0C6WTTC66")
   },
   {
+    id: "floerns-black-satin-cowl-neck-slip-midi-dress",
+    asin: "B09LTRHJYK",
+    title: "Floerns Black Satin Cowl Neck Slip Midi Dress — Little Black Dress",
+    category: "women",
+    subCategory: "Party Dresses",
+    badge: "New Year’s Eve Pick",
+    price: 26.58,
+    rating: 4.3,
+    reviewsCount: 1262,
+    image: "assets/products/floerns-black-satin-cowl-neck-slip-midi-dress.jpg",
+    tags: ["Amazon Fashion", "Satin Dress", "Little Black Dress", "New Year’s Eve", "Slip Dress"],
+    shortDesc: "A black satin cowl neck slip midi dress with thin spaghetti straps — the $26.58 little black dress rated 4.3 by 1,262 Amazon buyers, down 33% from $39.99.",
+    features: [
+      "Draped cowl neckline with thin spaghetti straps, sleeveless slip silhouette",
+      "Fluid black satin-look fabric, long midi hem that skims the body",
+      "Non-stretch fabric — check the brand size chart before ordering",
+      "4.3 stars from 1,262 Amazon buyers — rated 8.6/10 on pricehistory.app",
+      "At $26.58 (was $39.99) it is the New Year’s Eve little black dress, checked December 27, 2026"
+    ],
+    amazonLink: getAffiliateLink("B09LTRHJYK")
+  },
+  {
     id: "belle-poque-black-white-tweed-sweater-blazer",
     asin: "B0D8P889PR",
     title: "Belle Poque Black & White Tweed Sweater Blazer — Gold-Button Jacket",
