@@ -3178,6 +3178,28 @@ const PRODUCTS = [
     amazonLink: getAffiliateLink("B09LTRHJYK")
   },
   {
+    id: "modatope-brown-knee-high-stiletto-boots",
+    asin: "B0F8B9K88M",
+    title: "Modatope Brown Knee High Stiletto Boots — Tall Winter Boots",
+    category: "women",
+    subCategory: "Boots",
+    badge: "Winter Staple",
+    price: 59.99,
+    rating: 4.2,
+    reviewsCount: 701,
+    image: "assets/products/modatope-brown-knee-high-stiletto-boots.jpg",
+    tags: ["Amazon Fashion", "Knee High Boots", "Tall Boots", "Winter Outfits", "Quiet Luxury"],
+    shortDesc: "Rich brown knee-high stiletto boots with a clean unadorned shaft, 4-inch heel on a small platform and side zipper — the $59.99 tall winter boot rated 4.2 by 701 Amazon buyers.",
+    features: [
+      "Smooth chocolate-brown knee-high shaft, no buckles, straps or logos",
+      "4-inch stiletto heel on a 0.59-inch platform, softly pointed round toe",
+      "Side zipper for easy on and off, breathable lining and padded insole",
+      "4.2 stars from 701 Amazon buyers — rated 8.4/10 on pricehistory.app",
+      "At $59.99 it is the tall boot for sweater dresses, velvet midis and dark denim, checked December 28, 2026"
+    ],
+    amazonLink: getAffiliateLink("B0F8B9K88M")
+  },
+  {
     id: "belle-poque-black-white-tweed-sweater-blazer",
     asin: "B0D8P889PR",
     title: "Belle Poque Black & White Tweed Sweater Blazer — Gold-Button Jacket",
