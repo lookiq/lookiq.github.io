@@ -3421,6 +3421,50 @@ const PRODUCTS = [
     ],
     amazonLink: "https://www.amazon.com/dp/B07Z38WSTT/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
+,
+  {
+    id: "dream-pairs-silver-ballet-flats-bow",
+    asin: "B0D228CLH4",
+    title: "DREAM PAIRS Silver Ballet Flats — Bow Round-Toe Dress Flats",
+    category: "shoes",
+    subCategory: "Shoes & Boots",
+    badge: "NYE Party Flat",
+    price: 16.99,
+    originalPrice: 36.99,
+    rating: 4.2,
+    reviewsCount: 713,
+    image: "assets/products/dream-pairs-silver-ballet-flats-bow.jpg",
+    tags: ["Ballet Flats", "Silver Shoes", "New Years Eve", "Party Shoes", "Stocking Stuffers", "Quiet Luxury"],
+    shortDesc: "Silver metallic bow ballet flats with arch support — $16.99, rated 4.2 by 713 Amazon buyers when checked December 29, 2026. The comfortable NYE party flat for velvet and sequin dresses.",
+    features: [
+      "Silver round-toe ballet flat with pleated bow detail",
+      "Cushioned insole with arch support and anti-slip outsole",
+      "$16.99 checked December 29, 2026 (list $36.99 on the tracked listing)",
+      "Pairs with velvet midi dresses, satin slips and tailored trousers"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0D228CLH4/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "amazon-essentials-black-v-neck-cardigan",
+    asin: "B07QF66XDD",
+    title: "Amazon Essentials Black V-Neck Cardigan — Lightweight Button Sweater",
+    category: "women",
+    subCategory: "Knitwear",
+    badge: "Capsule Staple",
+    price: 16.89,
+    rating: 4.3,
+    reviewsCount: 25973,
+    image: "assets/products/amazon-essentials-black-v-neck-cardigan.jpg",
+    tags: ["Cardigan", "Amazon Essentials", "Capsule Wardrobe", "Quiet Luxury", "Layering", "Stocking Stuffers"],
+    shortDesc: "The black V-neck button cardigan every capsule wardrobe repeats — $16.89, rated 4.3 by 25,973 Amazon buyers when checked December 29, 2026.",
+    features: [
+      "Lightweight cotton-blend knit, regular fit, ribbed cuffs and hem",
+      "Button-front V-neck layers over satin skirts, dresses and tees",
+      "OEKO-TEX STANDARD 100 certified per the listing",
+      "$16.89 checked December 29, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07QF66XDD/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  }
 
 ];
 
