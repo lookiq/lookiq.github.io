@@ -1,0 +1,5 @@
+# Legacy singular paths -> canonical plural (404 cleanup 2026-12-29)
+/product/*  /products/:splat  301
+/guide/*  /guides/:splat  301
+/category/*  /shop  301
+/tag/*  /shop  301
