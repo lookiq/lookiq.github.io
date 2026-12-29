@@ -2983,19 +2983,18 @@ const PRODUCTS = [
     category: "women",
     subCategory: "Bags",
     badge: "Leather Gift Pick",
-    price: 107.99,
-    originalPrice: 134.99,
+    price: 134.99,
     rating: 4.4,
-    reviewsCount: 330,
+    reviewsCount: 332,
     image: "assets/products/iswee-genuine-leather-satchel-bag-black.jpg",
     tags: ["Amazon Fashion", "Leather Bag", "Satchel Bag", "Gift For Her", "Quiet Luxury"],
-    shortDesc: "A black vegetable-tanned genuine leather satchel with twin top handles and a detachable crossbody strap — $107.99, rated 4.4 by 330 Amazon buyers.",
+    shortDesc: "A black vegetable-tanned genuine leather satchel with twin top handles and a detachable crossbody strap — $134.99, rated 4.4 by 332 Amazon buyers.",
     features: [
       "Vegetable-tanned genuine leather that develops a vintage patina and softens with use",
       "Twin top handles plus a detachable, adjustable crossbody strap",
       "Medium satchel, about 10.4 x 4.7 x 10.4 inches and 1.85 lb, silver-tone hardware",
-      "4.4 stars from 330 Amazon buyers — rated 8.8/10 on pricehistory.app",
-      "At $107.99 it is 20% below the $134.99 list price and under its $128.48 tracked average"
+      "4.4 stars from 332 Amazon buyers — rated 8.8/10 on pricehistory.app",
+      "At $134.99 it is at its $134.99 list price on December 29, 2026 — the November $107.99 dip has ended"
     ],
     amazonLink: "https://www.amazon.com/dp/B0C5BTQGDJ/?tag=likeefashionh-20"
   },
