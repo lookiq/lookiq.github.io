@@ -3,3 +3,5 @@
 /guide/*  /guides/:splat  301
 /category/*  /shop  301
 /tag/*  /shop  301
+/products/  /shop  301
+/guides/disclosure  /disclosure  301
