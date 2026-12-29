@@ -165,7 +165,7 @@ def _related_card_html(p: dict) -> str:
         rate_html = (f'<div class="v5-rel-rate">{star_str} {p["rating"]} '
                      f'<span>({int(p["reviewsCount"]):,} ratings)</span></div>'
                      f'<span class="v5-rel-cta">See This Piece</span>')
-    return (f'        <a href="{p["id"]}.html" class="related-card">\n'
+    return (f'        <a href="{p["id"]}" class="related-card">\n'
             f'          <div class="related-card-img">\n'
             f'            <img src="../{p["image"]}" alt="{t}" loading="lazy">\n'
             f'          </div>\n'
@@ -279,13 +279,13 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
     # 1. Update Title and Meta Tags
     html = re.sub(r'<title>.*?</title>', lambda m: f'<title>{clean_short_title} | LOOKIQ Review</title>', html, count=1)
     html = re.sub(r'<meta name="description" content=".*?">', lambda m: f'<meta name="description" content="{editorial_summary}">', html, count=1)
-    html = re.sub(r'<link rel="canonical" href=".*?">', lambda m: f'<link rel="canonical" href="{site_base_url}/products/{slug}.html">', html, count=1)
+    html = re.sub(r'<link rel="canonical" href=".*?">', lambda m: f'<link rel="canonical" href="{site_base_url}/products/{slug}">', html, count=1)
 
     # 2. Update OpenGraph and Twitter
     html = re.sub(r'<meta property="og:title" content=".*?">', lambda m: f'<meta property="og:title" content="{clean_short_title} | LOOKIQ">', html, count=1)
     html = re.sub(r'<meta property="og:description" content=".*?">', lambda m: f'<meta property="og:description" content="{editorial_summary}">', html, count=1)
     html = re.sub(r'<meta property="og:image" content=".*?">', lambda m: f'<meta property="og:image" content="{og_image_url}">', html, count=1)
-    html = re.sub(r'<meta property="og:url" content=".*?">', lambda m: f'<meta property="og:url" content="{site_base_url}/products/{slug}.html">', html, count=1)
+    html = re.sub(r'<meta property="og:url" content=".*?">', lambda m: f'<meta property="og:url" content="{site_base_url}/products/{slug}">', html, count=1)
     html = re.sub(r'<meta property="product:price:amount" content=".*?">', lambda m: f'<meta property="product:price:amount" content="{price_num}">', html, count=1)
 
     html = re.sub(r'<meta name="twitter:title" content=".*?">', lambda m: f'<meta name="twitter:title" content="{clean_short_title} | LOOKIQ">', html, count=1)
@@ -329,7 +329,7 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
     html = html.replace("Viral Summer Favorite", "Trending Fashion Staple")
     html = re.sub(
         r'href="https://www\.pinterest\.com/pin/create/button/\?url=[^"]*"',
-        lambda m: f'href="https://www.pinterest.com/pin/create/button/?url={urllib.parse.quote(f"{site_base_url}/products/{slug}.html")}&media={urllib.parse.quote(image_pin_url)}&description={encoded_pin_desc}"',
+        lambda m: f'href="https://www.pinterest.com/pin/create/button/?url={urllib.parse.quote(f"{site_base_url}/products/{slug}")}&media={urllib.parse.quote(image_pin_url)}&description={encoded_pin_desc}"',
         html
     )
 

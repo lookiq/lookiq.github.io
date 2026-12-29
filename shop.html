@@ -730,17 +730,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var heart = '<button type="button" class="coco-heart' + (isSaved ? " active" : "") + '" data-wishlist-id="' + p.id + '" aria-pressed="' + (isSaved ? "true" : "false") + '" onclick="toggleWishlist(\'' + p.id + '\', event)" title="' + (isSaved ? "Saved to Wishlist" : "Save to Favorites") + '" aria-label="' + (isSaved ? "Remove from wishlist" : "Save to wishlist") + '">'
         + '<svg width="17" height="17" viewBox="0 0 24 24" fill="' + (isSaved ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>';
       return '<article class="coco-card">'
-        + '<a class="coco-img" href="products/' + p.id + '.html"><img src="' + thumbSrc(p.image) + '" onerror="this.onerror=null;this.src=\'' + p.image + '\'" alt="' + esc(p.altText || p.title) + '" loading="lazy" decoding="async">' + badge + "</a>"
+        + '<a class="coco-img" href="products/' + p.id + '"><img src="' + thumbSrc(p.image) + '" onerror="this.onerror=null;this.src=\'' + p.image + '\'" alt="' + esc(p.altText || p.title) + '" loading="lazy" decoding="async">' + badge + "</a>"
         + heart
         + '<div class="coco-body">'
         + '<div class="coco-catlabel">' + esc(it.group) + "</div>"
-        + '<h3 class="coco-title"><a href="products/' + p.id + '.html">' + esc(p.title) + "</a></h3>"
+        + '<h3 class="coco-title"><a href="products/' + p.id + '">' + esc(p.title) + "</a></h3>"
         + (p.rating > 0
             ? '<div class="coco-rate"><span class="stars">' + stars(p.rating) + "</span> " + p.rating.toFixed(1) + ' <span class="rev">(' + p.reviewsCount.toLocaleString() + " reviews)</span></div>"
             : '<div class="coco-rate"><span class="rev">New pick</span></div>')
         + '<div class="coco-price"><span class="now">$' + p.price.toFixed(2) + "</span>" + ((p.originalPrice && p.originalPrice > p.price) ? '<span class="was">$' + p.originalPrice.toFixed(2) + "</span>" : "") + "</div>"
         + '<a class="coco-btn" href="' + p.amazonLink + '" target="_blank" rel="nofollow sponsored noopener" onclick="trackClick(\'' + p.id + '\', \'card_btn\')">Check Price on Amazon</a>'
-        + '<a class="coco-review" href="products/' + p.id + '.html">Read Full Review &amp; Fit Guide &rarr;</a>'
+        + '<a class="coco-review" href="products/' + p.id + '">Read Full Review &amp; Fit Guide &rarr;</a>'
         + "</div></article>";
     }).join("");
     countEl.textContent = list.length + " of " + items.length + " finds";

@@ -127,7 +127,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         var params = new URLSearchParams(search);
         var id = params.get('id') || params.get('product');
         if (id) {
-          window.location.replace('/products/' + encodeURIComponent(id) + '.html');
+          window.location.replace('/products/' + encodeURIComponent(id));
         }
       }
     })();
