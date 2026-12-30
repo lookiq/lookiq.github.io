@@ -2943,13 +2943,13 @@ const PRODUCTS = [
     reviewsCount: 6648,
     image: "assets/products/anne-klein-womens-bracelet-watch-champagne-gold.jpg",
     tags: ["Amazon Fashion", "Gold Watch", "Watches", "Christmas Gifts", "Gift For Her"],
-    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $45.50 gift pick rated 4.6 by 6,619 Amazon buyers.",
+    shortDesc: "A gold-tone rectangular bracelet watch with a light champagne dial and Roman numerals — the $34.98 gift pick rated 4.6 by 6,619 Amazon buyers.",
     features: [
       "Gold-tone rectangular case with a light champagne dial, Roman numerals XII and VI, and ANNE KLEIN under XII",
       "Gold-tone link bracelet with a jewelry clasp and extender link — adjusts to a 7-inch wrist",
       "4.6 stars from 6,619 Amazon buyers — rated 9.2/10 on pricehistory.app",
-      "At $45.50 it is 39% off the $75.00 list price (highest tracked $90.00)",
-      "A ready-to-gift Christmas pick at $45.50 — the gold watch that finishes a party outfit"
+      "At $34.98 it is 53% off the $75.00 list price (highest tracked $90.00)",
+      "A ready-to-gift Christmas pick at $34.98 — the gold watch that finishes a party outfit"
     ],
     amazonLink: "https://www.amazon.com/dp/B09WNHPB79/?tag=likeefashionh-20"
   },
