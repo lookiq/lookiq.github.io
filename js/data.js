@@ -3487,7 +3487,51 @@ const PRODUCTS = [
       "$31.99 checked December 30, 2026 (list $36.99 on the tracked listing)"
     ],
     amazonLink: "https://www.amazon.com/dp/B0BLNJ2B93/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "chunli-cream-woven-evening-clutch",
+    asin: "B0DRFP3ZYB",
+    title: "CHUNLI Cream Woven Evening Clutch — Gold Branch Clasp Bag",
+    category: "bags",
+    subCategory: "Evening Bags",
+    badge: "NYE Pick",
+    price: 31.99,
+    originalPrice: 39.99,
+    rating: 4.3,
+    reviewsCount: 319,
+    image: "assets/products/chunli-cream-woven-evening-clutch.jpg",
+    tags: ["Evening Clutch", "Woven Bag", "Wedding Guest", "Quiet Luxury", "Party Bag"],
+    shortDesc: "The cream woven hard-case clutch with a gold branch clasp — $31.99, rated 4.3 by 319 Amazon buyers when checked December 30, 2026. Detachable chain strap for clutch, shoulder or crossbody carry.",
+    features: [
+      "Cream diagonal woven hard case with gold branch-shaped clasp",
+      "Detachable chain strap for clutch, shoulder or crossbody wear",
+      "Structured interior for phone, keys, cards and makeup",
+      "$31.99 checked December 30, 2026 (list $39.99 on the tracked listing)"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0DRFP3ZYB/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "kendra-scott-elisa-emerald-pendant-necklace",
+    asin: "B07JGQ97NX",
+    title: "Kendra Scott Elisa Pendant Necklace — Emerald Cat's Eye, Rhodium",
+    category: "jewelry",
+    subCategory: "Necklaces",
+    badge: "Gift Pick",
+    price: 60.00,
+    rating: 4.6,
+    reviewsCount: 25007,
+    image: "assets/products/kendra-scott-elisa-emerald-pendant-necklace.jpg",
+    tags: ["Pendant Necklace", "Emerald Necklace", "Gift For Her", "Quiet Luxury", "Evening Jewelry"],
+    shortDesc: "The emerald cat's eye Elisa pendant on a fine rhodium chain — $60.00, rated 4.6 by 25,007 Amazon buyers when checked December 30, 2026. Arrives in a branded gift box with jewelry bag.",
+    features: [
+      "Emerald cat's eye oval pendant in a beaded rhodium frame",
+      "15-inch chain with 2-inch extender",
+      "Branded gift box and jewelry bag included",
+      "$60.00 checked December 30, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B07JGQ97NX/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
+
 
 ];
 
