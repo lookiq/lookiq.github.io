@@ -6211,3 +6211,16 @@ body.has-email-bar .back-to-top { bottom: 108px; }
   }
   body.has-sticky-bar { padding-bottom: 98px; }
 }
+
+/* --- Desktop optimize (Boss 2026-12-30): use wide screens fully.
+   >=1280 only, mobile/tablet untouched. Article measure stays 880. --- */
+@media (min-width: 1280px) {
+  /* PDP buy panel wider: less wasted side gap at 1920 */
+  body.v5-pdp .product-main-grid { max-width: 1640px; }
+  /* Guide/blog hero fills its frame, no beige pillarbox */
+  .article-featured-img { object-fit: cover; object-position: center 28%; }
+}
+@media (min-width: 1850px) {
+  /* Deals 5 across like shop at 1920 (cards ~340px) */
+  body.v5-shop .deals-wrap .coco-grid { grid-template-columns: repeat(5, 1fr); }
+}
