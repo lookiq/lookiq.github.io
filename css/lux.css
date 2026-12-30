@@ -346,3 +346,10 @@ body.lux .site-header.scrolled .action-btn:hover { color: #9E2B4E; }
 @media (min-width: 1600px) {
   .lux-guides { grid-template-columns: repeat(6, 1fr); gap: 20px; }
 }
+
+/* Desktop optimize (Boss 2026-12-30): 5 product cards across on wide
+   screens instead of 4 giant ones; mobile untouched. */
+@media (min-width: 1600px) {
+  .lux-prods { grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .lux-occ { grid-template-columns: repeat(3, 1fr); }
+}
