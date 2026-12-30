@@ -48,6 +48,33 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
             errors.append(f"{f}: badge ${price}/${was}/{pct}% != data.js "
                           f"${prod['price']}/${prod['orig']}")
 
+# PDP price blocks must match data.js too (added 2026-12-30 Iswee bug:
+# $134.99 $134.99 Save 20% slipped past because products/ was skipped)
+for f in sorted(glob.glob('products/*.html')):
+    slug = f[len('products/'):-len('.html')]
+    if slug == 'index' or slug not in products:
+        continue
+    s = open(f, encoding='utf-8', errors='ignore').read()
+    m = re.search(r'price-value">\$([\d.,]+)</span>\s*'
+                  r'(?:<span class="price-original-val">\$([\d.,]+)</span>)?\s*'
+                  r'(?:<span class="product-page-discount">Save (\d+)%</span>)?', s)
+    if not m:
+        errors.append(f"{f}: no PDP price block")
+        continue
+    price = float(m.group(1).replace(',', ''))
+    was = float(m.group(2).replace(',', '')) if m.group(2) else None
+    pct = int(m.group(3)) if m.group(3) else None
+    prod = products[slug]
+    if was is not None and was <= price:
+        errors.append(f"{f}: was ${was} <= price ${price} (Save {pct}%)")
+    if pct is not None and (was is None or pct != round((1 - price / was) * 100)):
+        errors.append(f"{f}: Save {pct}% mismatch ${price}/${was}")
+    if abs(price - prod['price']) > 0.005:
+        errors.append(f"{f}: PDP price ${price} != data.js ${prod['price']}")
+    if (prod['orig'] is None) != (was is None) or \
+            (prod['orig'] and was and abs(prod['orig'] - was) > 0.005):
+        errors.append(f"{f}: PDP was ${was} != data.js orig ${prod['orig']}")
+
 if errors:
     print('\n'.join(errors))
     sys.exit(1)

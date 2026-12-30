@@ -339,7 +339,14 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
         lambda m: f'<span class="price-value">{price}</span>',
         html
     )
-    if orig_price:
+    # was-price only counts if strictly above price (Iswee/Jewlpire bug:
+    # orig == price kept template "Save 20%" badge)
+    try:
+        _orig_f = float(re.sub(r'[^0-9.]', '', orig_price)) if orig_price else 0
+        _price_f = float(price_num)
+    except Exception:
+        _orig_f, _price_f = 0, 0
+    if orig_price and _orig_f > _price_f:
         html = re.sub(
             r'<span class="price-original-val">\$[0-9.]+</span>',
             lambda m: f'<span class="price-original-val">{orig_price}</span>',
@@ -572,6 +579,8 @@ def generate_pdp_html(product: dict, site_base_url: str = "https://lookiqfashion
                           f'<span class="product-page-discount">Save {pct}%</span>', html, count=1)
             glance_price = f'{price} <s>{orig_price}</s> — Save {pct}%'
         else:
+            html = re.sub(r'\s*<span class="price-original-val">\$[0-9.]+</span>', '', html)
+            html = re.sub(r'\s*<span class="product-page-discount">[^<]*</span>', '', html)
             glance_price = price
         feats = []
         fl_m = re.search(r'<ul class="feature-list-check">(.*?)</ul>', html, re.S)
