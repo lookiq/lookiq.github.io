@@ -1433,7 +1433,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <p>Tap the heart on any piece you love and it will be waiting for you here.</p>
             <div class="wl-empty-actions">
               <a href="${siteUrl("shop")}" class="wl-btn-primary">Browse the Shop</a>
-              <a href="${siteUrl("holiday-event-shop")}" class="wl-btn-secondary">Holiday Event Shop</a>
+              <a href="${siteUrl("valentines-event-shop")}" class="wl-btn-secondary">Valentine's Event Shop</a>
             </div>
           </div>
         `;
