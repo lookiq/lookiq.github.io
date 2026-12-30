@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://lookiqfashion.com/</loc>
     <lastmod>2026-12-13</lastmod>
@@ -479,6 +479,15 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/btfbm-high-neck-ruched-bodycon-mini-dress-peacock-blue-poster.webp</video:thumbnail_loc>
+      <video:title>BTFBM Ruched Bodycon Mini Dress — Peacock Blue — Styled Look Video</video:title>
+      <video:description>Watch the BTFBM peacock blue high neck ruched bodycon mini dress styled for a striking evening look — an Amazon party dress find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/btfbm-high-neck-ruched-bodycon-mini-dress-peacock-blue.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/btfbm-wide-leg-dress-pants-women-busines</loc>
@@ -599,6 +608,15 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/dream-pairs-strappy-stiletto-lace-up-heeled-sandals-hot-pink-poster.webp</video:thumbnail_loc>
+      <video:title>DREAM PAIRS Strappy Stiletto Sandals — Hot Pink — Styled Look Video</video:title>
+      <video:description>Watch the DREAM PAIRS hot pink strappy stiletto lace-up heeled sandals styled for a bold party look — an Amazon heels find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/dream-pairs-strappy-stiletto-lace-up-heeled-sandals-hot-pink.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/ekouaer-black-v-neck-button-cuff-blouse</loc>
@@ -671,6 +689,15 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/grace-karin-cap-sleeve-bodycon-midi-dress-royal-blue-poster.webp</video:thumbnail_loc>
+      <video:title>GRACE KARIN Bodycon Midi Dress — Royal Blue — Styled Look Video</video:title>
+      <video:description>Watch the GRACE KARIN royal blue cap sleeve bodycon midi dress styled for an elegant occasion look — an Amazon dress find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/grace-karin-cap-sleeve-bodycon-midi-dress-royal-blue.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/grace-karin-cap-sleeve-sequin-midi-dress-rose-gold</loc>
@@ -821,6 +848,15 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/missnine-bow-flap-evening-bag-gold-poster.webp</video:thumbnail_loc>
+      <video:title>Missnine Bow Flap Evening Bag — Gold — Styled Look Video</video:title>
+      <video:description>Watch the Missnine gold bow flap evening bag styled for a glamorous night-out look — an Amazon evening bag find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/missnine-bow-flap-evening-bag-gold.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/moyuxi-8mm-tapered-design-thick-large-go</loc>
@@ -947,6 +983,15 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/prettygarden-floral-puff-sleeve-mini-dress-black-white-flower-poster.webp</video:thumbnail_loc>
+      <video:title>PRETTYGARDEN Floral Puff Sleeve Mini Dress — Styled Look Video</video:title>
+      <video:description>Watch the PRETTYGARDEN black and white floral puff sleeve mini dress styled in a Parisian-inspired quiet luxury look — an affordable Amazon fashion find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/prettygarden-floral-puff-sleeve-mini-dress-black-white-flower.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/prettygarden-knit-sweater-maxi-dress</loc>
@@ -1175,6 +1220,15 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/vintage-cocktail-dress-poster.webp</video:thumbnail_loc>
+      <video:title>DRESSTELLS Vintage A-Line Cocktail Dress — Styled Look Video</video:title>
+      <video:description>Watch the DRESSTELLS vintage A-line cocktail dress styled for an elegant evening look — a timeless Amazon party dress find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/vintage-cocktail-dress.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/wander-agio-warm-blanket-scarf</loc>
@@ -1223,6 +1277,15 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/sam-edelman-lucca-loafers-french-burgundy-poster.webp</video:thumbnail_loc>
+      <video:title>Sam Edelman Lucca Loafers — French Burgundy — Styled Look Video</video:title>
+      <video:description>Watch the Sam Edelman Lucca loafers in French burgundy styled for a polished quiet luxury outfit — an Amazon designer shoe find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/sam-edelman-lucca-loafers-french-burgundy.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/ekouaer-emerald-green-satin-pajama-set-ruffle</loc>
@@ -1283,6 +1346,15 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://lookiqfashion.com/assets/videos/btfbm-dusty-rose-satin-midi-skirt-poster.webp</video:thumbnail_loc>
+      <video:title>BTFBM Dusty Rose Satin Midi Skirt — Styled Look Video</video:title>
+      <video:description>Watch the BTFBM dusty rose satin midi skirt styled with a black top for an expensive-looking quiet luxury outfit — an Amazon fashion find curated by LOOKIQ.</video:description>
+      <video:content_loc>https://lookiqfashion.com/assets/videos/btfbm-dusty-rose-satin-midi-skirt.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://lookiqfashion.com/products/allegra-k-white-cropped-faux-fur-coat</loc>
