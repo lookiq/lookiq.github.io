@@ -1,0 +1,21 @@
+/* Watch the Look — click-to-play reel cards. Poster first; the MP4 is
+   only requested after a tap, so initial page weight is unaffected. */
+.wtl-sec{max-width:1240px;margin:0 auto;padding:8px 24px 84px}
+@media(min-width:1280px){.wtl-sec{width:var(--shell-w);max-width:1808px;padding-left:0;padding-right:0}}
+.wtl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.wtl-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.wtl-card{background:#fff;border:1px solid rgba(142,17,80,.14);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(99,10,56,.08)}
+.wtl-media{position:relative;aspect-ratio:9/16;background:#2b0a1c}
+.wtl-media img,.wtl-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wtl-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(43,10,28,.55));cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wtl-play span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.wtl-play:hover span,.wtl-play:focus-visible span{transform:scale(1.08)}
+.wtl-play svg{margin-left:4px}
+.wtl-body{padding:14px 16px 16px}
+.wtl-body h3{font-size:.95rem;line-height:1.35;margin:0 0 8px}
+.wtl-body h3 a{color:inherit;text-decoration:none}
+.wtl-shop{font-size:.85rem;font-weight:700;color:#8E1150;text-decoration:none}
+.wtl-disc{text-align:center;font-size:.8rem;color:#7a5a6b;margin:18px auto 0;max-width:720px}
+.wtl-pdp{max-width:420px;margin:36px auto}
+.wtl-pdp h2{text-align:center}
+@media(prefers-reduced-motion:reduce){.wtl-play span{transition:none}}
