@@ -14,14 +14,14 @@
    gradient scrim (#630A38 family) + blush rule; end card brand + name +
    "Shop the look at lookiqfashion.com". NO prices in video text ever. */
 var LOOKIQ_VIDEOS = [
-  { id: "prettygarden-floral-puff-sleeve-mini-dress-black-white-flower", title: "PRETTYGARDEN Floral Puff Sleeve Mini Dress" },
-  { id: "vintage-cocktail-dress", title: "DRESSTELLS Vintage A-Line Cocktail Dress" },
-  { id: "btfbm-dusty-rose-satin-midi-skirt", title: "BTFBM Dusty Rose Satin Midi Skirt" },
-  { id: "dream-pairs-strappy-stiletto-lace-up-heeled-sandals-hot-pink", title: "DREAM PAIRS Strappy Stiletto Sandals — Hot Pink" },
-  { id: "btfbm-high-neck-ruched-bodycon-mini-dress-peacock-blue", title: "BTFBM Ruched Bodycon Mini Dress — Peacock Blue" },
-  { id: "sam-edelman-lucca-loafers-french-burgundy", title: "Sam Edelman Lucca Loafers — French Burgundy" },
-  { id: "grace-karin-cap-sleeve-bodycon-midi-dress-royal-blue", title: "GRACE KARIN Bodycon Midi Dress — Royal Blue" },
-  { id: "missnine-bow-flap-evening-bag-gold", title: "Missnine Bow Flap Evening Bag — Gold" }
+  { id: "prettygarden-floral-puff-sleeve-mini-dress-black-white-flower", title: "PRETTYGARDEN Floral Puff Sleeve Mini Dress", description: "Watch the PRETTYGARDEN black and white floral puff sleeve mini dress styled in a Parisian-inspired quiet luxury look — an affordable Amazon fashion find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "vintage-cocktail-dress", title: "DRESSTELLS Vintage A-Line Cocktail Dress", description: "Watch the DRESSTELLS vintage A-line cocktail dress styled for an elegant evening look — a timeless Amazon party dress find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "btfbm-dusty-rose-satin-midi-skirt", title: "BTFBM Dusty Rose Satin Midi Skirt", description: "Watch the BTFBM dusty rose satin midi skirt styled with a black top for an expensive-looking quiet luxury outfit — an Amazon fashion find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "dream-pairs-strappy-stiletto-lace-up-heeled-sandals-hot-pink", title: "DREAM PAIRS Strappy Stiletto Sandals — Hot Pink", description: "Watch the DREAM PAIRS hot pink strappy stiletto lace-up heeled sandals styled for a bold party look — an Amazon heels find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "btfbm-high-neck-ruched-bodycon-mini-dress-peacock-blue", title: "BTFBM Ruched Bodycon Mini Dress — Peacock Blue", description: "Watch the BTFBM peacock blue high neck ruched bodycon mini dress styled for a striking evening look — an Amazon party dress find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "sam-edelman-lucca-loafers-french-burgundy", title: "Sam Edelman Lucca Loafers — French Burgundy", description: "Watch the Sam Edelman Lucca loafers in French burgundy styled for a polished quiet luxury outfit — an Amazon designer shoe find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "grace-karin-cap-sleeve-bodycon-midi-dress-royal-blue", title: "GRACE KARIN Bodycon Midi Dress — Royal Blue", description: "Watch the GRACE KARIN royal blue cap sleeve bodycon midi dress styled for an elegant occasion look — an Amazon dress find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" },
+  { id: "missnine-bow-flap-evening-bag-gold", title: "Missnine Bow Flap Evening Bag — Gold", description: "Watch the Missnine gold bow flap evening bag styled for a glamorous night-out look — an Amazon evening bag find curated by LOOKIQ.", uploadDate: "2026-12-30", duration: "PT10S" }
 ];
 (function () {
   var base = location.pathname.indexOf("/products/") > -1 ? "../" : "";

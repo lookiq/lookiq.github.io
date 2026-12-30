@@ -424,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
               </svg>
             </button>
-            <img src="${thumbSrc(product.image)}" onerror="this.onerror=null;this.src='${product.image}'" alt="${product.altText || product.title}" loading="lazy" decoding="async">
+            <img src="${thumbSrc(product.image)}" onerror="this.onerror=null;this.src='${product.image}'" alt="${product.altText || product.title + " — Amazon fashion find, styled look"}" loading="lazy" decoding="async" width="1000" height="1150">
             <div class="quick-view-overlay">
               <button class="btn-quick-view" onclick="openQuickView('${product.id}')">Quick View</button>
             </div>
@@ -1335,7 +1335,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const affLink = getAffiliateLink(p.asin, p.amazonLink);
         return `
           <a href="${siteUrl("products/" + p.id)}" class="spotlight-item" onclick="closeSpotlightSearch()">
-            <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
+            <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title + " — Amazon fashion find, styled look")}" loading="lazy" decoding="async" width="1000" height="1150" />
             <div class="spotlight-item-content">
               <div class="spotlight-item-title">${escapeHtml(p.title)}</div>
               <div class="spotlight-item-sub">
@@ -1447,7 +1447,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <button type="button" class="wishlist-heart-btn active" data-wishlist-id="${p.id}" aria-pressed="true" onclick="removeWishlistItem('${p.id}', event)" aria-label="Remove from wishlist" title="Saved to Wishlist">${HEART_SVG}</button>
             <button class="wl-remove" onclick="removeWishlistItem('${p.id}', event)" aria-label="Remove from wishlist" title="Remove">&times;</button>
             <a class="wl-card-img" href="${siteUrl("products/" + p.id)}">
-              <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
+              <img src="${productThumb(p)}" onerror="this.onerror=null;this.src='${productImg(p)}'" alt="${escapeHtml(p.altText || p.title + " — Amazon fashion find, styled look")}" loading="lazy" decoding="async" width="1000" height="1150" />
             </a>
             <div class="wl-card-body">
               <h3 class="wl-card-title"><a href="${siteUrl("products/" + p.id)}">${escapeHtml(p.title)}</a></h3>
