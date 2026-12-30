@@ -8,7 +8,7 @@
    SIGNATURE MUSIC + TEXT TEMPLATE (Boss order 2026-12-30): alternate the
    two Flow Music BGM masters so audience does not bore — Atelier Air /
    Cashmere Pulse (hidden_files/reels/signature-music/atelier-air-master.wav
-   + cashmere-pulse-master.wav, -14 LUFS, trim/fade to reel) — never Flow
+   + cashmere-pulse-master.wav, -20 LUFS (Boss 2026-12-30: website sound softer), peak -3 dB, trim/fade to reel) — never Flow
    stock audio. Website 8 videos alternate 4+4 (odd=Atelier, even=Cashmere). Text = elegant lower-third only: LOOKIQ letterspaced (Poppins
    SemiBold), product name Playfair Display 600, italic hook, deep-plum
    gradient scrim (#630A38 family) + blush rule; end card brand + name +
@@ -37,7 +37,7 @@ var LOOKIQ_VIDEOS = [
       '<a class="wtl-shop" href="' + base + "products/" + v.id + '">Shop the look &rarr;</a></div>';
     el.querySelector(".wtl-play").addEventListener("click", function () {
       var media = el.querySelector(".wtl-media");
-      media.innerHTML = '<video src="' + base + "assets/videos/" + v.id + '.mp4?v=3" poster="' + base +
+      media.innerHTML = '<video src="' + base + "assets/videos/" + v.id + '.mp4?v=4" poster="' + base +
         "assets/videos/" + v.id + '-poster.webp?v=2" controls autoplay playsinline preload="auto" aria-label="' + v.title + ' video"></video>';
     });
     return el;
