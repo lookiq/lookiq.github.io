@@ -4,7 +4,14 @@
    540x960 WebP poster assets/videos/<product-id>-poster.webp, then add ONE
    entry at the TOP of LOOKIQ_VIDEOS below. Homepage shows the first 8;
    a PDP shows its video when a [data-wtl-product] container exists.
-   Videos NEVER load on page view: poster image only, MP4 fetched on tap. */
+   Videos NEVER load on page view: poster image only, MP4 fetched on tap.
+   SIGNATURE MUSIC + TEXT TEMPLATE (Boss order 2026-12-30): every reel uses
+   the LOOKIQ signature track (hidden_files/reels/signature-music/
+   lookiq-signature-music-master.wav, -14 LUFS, loopable) — never Flow stock
+   audio. Text = elegant lower-third only: LOOKIQ letterspaced (Poppins
+   SemiBold), product name Playfair Display 600, italic hook, deep-plum
+   gradient scrim (#630A38 family) + blush rule; end card brand + name +
+   "Shop the look at lookiqfashion.com". NO prices in video text ever. */
 var LOOKIQ_VIDEOS = [
   { id: "prettygarden-floral-puff-sleeve-mini-dress-black-white-flower", title: "PRETTYGARDEN Floral Puff Sleeve Mini Dress" },
   { id: "vintage-cocktail-dress", title: "DRESSTELLS Vintage A-Line Cocktail Dress" },
@@ -22,15 +29,15 @@ var LOOKIQ_VIDEOS = [
     el.className = "wtl-card";
     el.innerHTML =
       '<div class="wtl-media">' +
-      '<img src="' + base + "assets/videos/" + v.id + '-poster.webp" alt="' + v.title + ' styled look video poster" loading="lazy" decoding="async" width="540" height="960">' +
+      '<img src="' + base + "assets/videos/" + v.id + '-poster.webp?v=2" alt="' + v.title + ' styled look video poster" loading="lazy" decoding="async" width="540" height="960">' +
       '<button type="button" class="wtl-play" aria-label="Play video: ' + v.title + '">' +
       '<span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#8E1150"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>' +
       '<div class="wtl-body"><h3><a href="' + base + "products/" + v.id + '">' + v.title + "</a></h3>" +
       '<a class="wtl-shop" href="' + base + "products/" + v.id + '">Shop the look &rarr;</a></div>';
     el.querySelector(".wtl-play").addEventListener("click", function () {
       var media = el.querySelector(".wtl-media");
-      media.innerHTML = '<video src="' + base + "assets/videos/" + v.id + '.mp4" poster="' + base +
-        "assets/videos/" + v.id + '-poster.webp" controls autoplay playsinline preload="auto" aria-label="' + v.title + ' video"></video>';
+      media.innerHTML = '<video src="' + base + "assets/videos/" + v.id + '.mp4?v=2" poster="' + base +
+        "assets/videos/" + v.id + '-poster.webp?v=2" controls autoplay playsinline preload="auto" aria-label="' + v.title + ' video"></video>';
     });
     return el;
   }
