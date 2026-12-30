@@ -1,0 +1,44 @@
+/* LOOKIQ "Watch the Look" videos.
+   HOW TO ADD A NEW REEL (daily reels run): compress the final reel to
+   720x1280, CRF 28, <=2MB, save as assets/videos/<product-id>.mp4 plus a
+   540x960 WebP poster assets/videos/<product-id>-poster.webp, then add ONE
+   entry at the TOP of LOOKIQ_VIDEOS below. Homepage shows the first 8;
+   a PDP shows its video when a [data-wtl-product] container exists.
+   Videos NEVER load on page view: poster image only, MP4 fetched on tap. */
+var LOOKIQ_VIDEOS = [
+  { id: "prettygarden-floral-puff-sleeve-mini-dress-black-white-flower", title: "PRETTYGARDEN Floral Puff Sleeve Mini Dress" },
+  { id: "vintage-cocktail-dress", title: "DRESSTELLS Vintage A-Line Cocktail Dress" },
+  { id: "btfbm-dusty-rose-satin-midi-skirt", title: "BTFBM Dusty Rose Satin Midi Skirt" },
+  { id: "dream-pairs-strappy-stiletto-lace-up-heeled-sandals-hot-pink", title: "DREAM PAIRS Strappy Stiletto Sandals — Hot Pink" },
+  { id: "btfbm-high-neck-ruched-bodycon-mini-dress-peacock-blue", title: "BTFBM Ruched Bodycon Mini Dress — Peacock Blue" },
+  { id: "sam-edelman-lucca-loafers-french-burgundy", title: "Sam Edelman Lucca Loafers — French Burgundy" },
+  { id: "grace-karin-cap-sleeve-bodycon-midi-dress-royal-blue", title: "GRACE KARIN Bodycon Midi Dress — Royal Blue" },
+  { id: "missnine-bow-flap-evening-bag-gold", title: "Missnine Bow Flap Evening Bag — Gold" }
+];
+(function () {
+  var base = location.pathname.indexOf("/products/") > -1 ? "../" : "";
+  function card(v) {
+    var el = document.createElement("article");
+    el.className = "wtl-card";
+    el.innerHTML =
+      '<div class="wtl-media">' +
+      '<img src="' + base + "assets/videos/" + v.id + '-poster.webp" alt="' + v.title + ' styled look video poster" loading="lazy" decoding="async" width="540" height="960">' +
+      '<button type="button" class="wtl-play" aria-label="Play video: ' + v.title + '">' +
+      '<span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#8E1150"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>' +
+      '<div class="wtl-body"><h3><a href="' + base + "products/" + v.id + '">' + v.title + "</a></h3>" +
+      '<a class="wtl-shop" href="' + base + "products/" + v.id + '">Shop the look &rarr;</a></div>';
+    el.querySelector(".wtl-play").addEventListener("click", function () {
+      var media = el.querySelector(".wtl-media");
+      media.innerHTML = '<video src="' + base + "assets/videos/" + v.id + '.mp4" poster="' + base +
+        "assets/videos/" + v.id + '-poster.webp" controls autoplay playsinline preload="auto" aria-label="' + v.title + ' video"></video>';
+    });
+    return el;
+  }
+  document.querySelectorAll("[data-wtl-grid]").forEach(function (grid) {
+    LOOKIQ_VIDEOS.slice(0, 8).forEach(function (v) { grid.appendChild(card(v)); });
+  });
+  document.querySelectorAll("[data-wtl-product]").forEach(function (box) {
+    var v = LOOKIQ_VIDEOS.find(function (x) { return x.id === box.getAttribute("data-wtl-product"); });
+    if (v) box.appendChild(card(v)); else box.remove();
+  });
+})();
