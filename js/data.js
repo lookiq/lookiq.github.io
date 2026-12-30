@@ -3465,6 +3465,29 @@ const PRODUCTS = [
     ],
     amazonLink: "https://www.amazon.com/dp/B07QF66XDD/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
+,
+  {
+    id: "dream-pairs-nude-ballet-flats",
+    asin: "B0BLNJ2B93",
+    title: "DREAM PAIRS Nude Ballet Flats — Round-Toe Dress Flats",
+    category: "shoes",
+    subCategory: "Shoes & Boots",
+    badge: "Bestseller Flat",
+    price: 31.99,
+    originalPrice: 36.99,
+    rating: 4.2,
+    reviewsCount: 4182,
+    image: "assets/products/dream-pairs-nude-ballet-flats.jpg",
+    tags: ["Ballet Flats", "Nude Shoes", "Work Shoes", "Quiet Luxury", "Capsule Wardrobe", "Dress Flats"],
+    shortDesc: "The nude round-toe ballet flat that goes with everything — $31.99, rated 4.2 by 4,182 Amazon buyers when checked December 30, 2026. Thick foam insole for all-day work and dress wear.",
+    features: [
+      "Nude PU round-toe ballet flat with minimalist, goes-with-everything styling",
+      "Thick foam insole and padded back heel to reduce chafing",
+      "Slip-resistant TPR outsole for office, dress and everyday wear",
+      "$31.99 checked December 30, 2026 (list $36.99 on the tracked listing)"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0BLNJ2B93/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  }
 
 ];
 
