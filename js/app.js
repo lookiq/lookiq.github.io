@@ -2252,8 +2252,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* --- Sticky bottom email bar --- */
   var bar = null;
+  var barDismissed = false;
   function hideBarSoon() {
     if (!bar) return;
+    barDismissed = true;
     setTimeout(function () {
       bar.classList.remove('visible');
       document.body.classList.remove('has-email-bar');
@@ -2294,7 +2296,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     bar.querySelector('.email-bar-close').addEventListener('click', function () {
-      lsSet(DISMISS_KEY, String(Date.now() + 14 * 24 * 60 * 60 * 1000));
+      lsSet(DISMISS_KEY, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+      barDismissed = true;
       bar.classList.remove('visible');
       document.body.classList.remove('has-email-bar');
     });
@@ -2309,7 +2312,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function update() {
-      var show = window.scrollY > 500 && !clubInView;
+      var show = !barDismissed && window.scrollY > 500 && !clubInView;
       bar.classList.toggle('visible', show);
       document.body.classList.toggle('has-email-bar', show);
     }
