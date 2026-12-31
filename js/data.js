@@ -3636,6 +3636,50 @@ const PRODUCTS = [
       "$44.90 checked December 31, 2026; 4.1 stars from 2,064 Amazon ratings"
     ],
     amazonLink: "https://www.amazon.com/dp/B0DHSW6LT8/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "musshoe-red-pointed-toe-mule-flats",
+    asin: "B09FGXGKMP",
+    title: "MUSSHOE Red Pointed Toe Mule Flats — Backless Slip-On Loafers",
+    category: "shoes",
+    subCategory: "Shoes & Boots",
+    badge: "Valentine Pick",
+    price: 33.29,
+    originalPrice: 36.99,
+    rating: 4.1,
+    reviewsCount: 4692,
+    image: "assets/products/musshoe-red-pointed-toe-mule-flats.jpg",
+    tags: ["Red Mules", "Pointed Toe Flats", "Backless Loafers", "Valentine Shoes", "Quiet Luxury"],
+    shortDesc: "Vivid red pointed-toe backless mule flats with a cushioned insole — $33.29, rated 4.1 by 4,692 Amazon buyers when checked December 31, 2026. The one-color pop for cream trousers and dark denim.",
+    features: [
+      "Pointed-toe backless slip-on mule in vivid red with a flat sole",
+      "Lightweight cushioned insole and breathable lining for sockless wear",
+      "Pairs with tailored trousers, jeans, skirts and little black dresses",
+      "$33.29 checked December 31, 2026 (list $36.99 on the tracked listing)"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B09FGXGKMP/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "v-for-city-plus-size-built-in-bra-tank-apricot",
+    asin: "B0F48354ML",
+    title: "V FOR CITY Plus Size Built-In Bra Tank Top — Apricot Peach Camisole",
+    category: "women",
+    subCategory: "Tops & Basics",
+    badge: "Plus-Size Basic",
+    price: 18.99,
+    originalPrice: 23.99,
+    rating: 4.4,
+    reviewsCount: 107,
+    image: "assets/products/v-for-city-plus-size-built-in-bra-tank-apricot.jpg",
+    tags: ["Plus Size Tank", "Built-In Bra Camisole", "Layering Basic", "Capsule Wardrobe", "Quiet Luxury"],
+    shortDesc: "Plus-size cotton camisole in apricot peach with a removable padded built-in bra and wide adjustable straps — $18.99, rated 4.4 by 107 Amazon buyers when checked December 31, 2026.",
+    features: [
+      "Soft stretchy cotton with a sweetheart V-neckline and wide adjustable straps",
+      "Removable padded built-in bra with elastic underbust band for light support",
+      "Made for layering under blazers, cardigans, shirts and sweaters",
+      "$18.99 checked December 31, 2026 (list $23.99 on the tracked listing)"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0F48354ML/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 
 ];
