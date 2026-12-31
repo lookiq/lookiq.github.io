@@ -3572,6 +3572,28 @@ const PRODUCTS = [
       "$44.98 checked December 31, 2026"
     ],
     amazonLink: "https://www.amazon.com/dp/B0HLDWWGY3/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "lovevook-leopard-croc-embossed-laptop-tote",
+    asin: "B0HNNJF9KK",
+    title: "LOVEVOOK Leopard Laptop Tote — Croc-Embossed Vegan Leather Work Bag",
+    category: "bags",
+    subCategory: "Work Totes",
+    badge: "Work Bag Pick",
+    price: 49.99,
+    originalPrice: 59.99,
+    rating: 4.5,
+    reviewsCount: 8,
+    image: "assets/products/lovevook-leopard-croc-embossed-laptop-tote.jpg",
+    tags: ["Leopard Tote", "Laptop Bag", "Work Bag", "Vegan Leather", "Cup Holder"],
+    shortDesc: "Leopard, but polished — the LOVEVOOK vegan-leather laptop tote with black croc-embossed trim, dual carry handles and a cup holder. $49.99, checked December 31, 2026; 8 early Amazon ratings.",
+    features: [
+      "Leopard print with glossy black croc-embossed vegan-leather trim and gold turn-lock",
+      "Rotatable dual handles for handbag or shoulder-tote carry",
+      "Roomy interior for laptop and daily essentials, with cup holder",
+      "$49.99 checked December 31, 2026 (list $59.99 on the tracked listing)"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0HNNJF9KK/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 
 ];
