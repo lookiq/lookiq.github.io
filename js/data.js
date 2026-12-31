@@ -3530,8 +3530,28 @@ const PRODUCTS = [
       "$60.00 checked December 30, 2026"
     ],
     amazonLink: "https://www.amazon.com/dp/B07JGQ97NX/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "grace-stella-holiday-greeting-cards-eye-patches-3-pack",
+    asin: "B0HFRQH4X5",
+    title: "grace & stella Holiday Greeting Cards with Under Eye Patches — 3 Pack",
+    category: "women",
+    subCategory: "Beauty Gifts",
+    badge: "Gift Pick",
+    price: 9.95,
+    rating: 4.5,
+    reviewsCount: 179,
+    image: "assets/products/grace-stella-holiday-greeting-cards-eye-patches-3-pack.jpg",
+    tags: ["Holiday Gift", "Eye Patches", "Stocking Stuffer", "Gift For Her", "Self Care"],
+    shortDesc: "Three festive greeting cards, each hiding a pair of gold Energizing Eye Masks — $9.95, rated 4.5 with 179 Amazon ratings when checked December 31, 2026. Pink envelopes and heart stickers included.",
+    features: [
+      "3 holiday greeting cards, each with a pair of gold Energizing Eye Masks inside",
+      "Blank inside for a personal message; pink envelopes and heart stickers included",
+      "Vegan and cruelty-free under-eye patches for a 15-minute refresh",
+      "$9.95 checked December 31, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0HFRQH4X5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
-
 
 ];
 
