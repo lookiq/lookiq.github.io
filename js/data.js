@@ -3615,6 +3615,27 @@ const PRODUCTS = [
       "$39.99 checked December 31, 2026"
     ],
     amazonLink: "https://www.amazon.com/dp/B0H79K57L7/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "project-cloud-foamy-genuine-leather-clogs-chocolate-suede",
+    asin: "B0DHSW6LT8",
+    title: "Project Cloud Foamy Clogs — Genuine Leather Slip-On Mules, Chocolate Suede",
+    category: "shoes",
+    subCategory: "Shoes & Boots",
+    badge: "Walk-on-Clouds Pick",
+    price: 44.90,
+    rating: 4.1,
+    reviewsCount: 2064,
+    image: "assets/products/project-cloud-foamy-genuine-leather-clogs-chocolate-suede.jpg",
+    tags: ["Leather Clogs", "Slip-On Mules", "Memory Foam Shoes", "Chocolate Suede", "Comfort Shoes"],
+    shortDesc: "Genuine-leather slip-on clogs with a plush memory-foam footbed, arch support and polished penny strap in chocolate suede — $44.90, checked December 31, 2026; 4.1 stars from 2,064 Amazon ratings.",
+    features: [
+      "100% genuine leather upper in chocolate suede with a penny-strap finish",
+      "Plush memory-foam insole with built-in arch support for all-day comfort",
+      "Water-resistant finish and non-slip rubber outsole, indoors and out",
+      "$44.90 checked December 31, 2026; 4.1 stars from 2,064 Amazon ratings"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0DHSW6LT8/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 
 ];
@@ -3861,6 +3882,5 @@ const GUIDES = [
     image: "assets/slouchy-hobo-bag.webp",
     altText: "Amazon Designer Bag Dupes That Look High End Vegan Leather Slouchy Hobo Bag",
     tags: ["Designer Dupes", "Handbags", "Accessories", "Shopping Guide"]
-  }  }
-
+  }
 ];
