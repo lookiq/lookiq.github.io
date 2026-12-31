@@ -3551,6 +3551,27 @@ const PRODUCTS = [
       "$9.95 checked December 31, 2026"
     ],
     amazonLink: "https://www.amazon.com/dp/B0HFRQH4X5/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+   },
+  {
+    id: "ododos-waffle-knit-straight-leg-pants-pink",
+    asin: "B0HLDWWGY3",
+    title: "ODODOS Waffle Knit Straight Leg Pants — Blush Pink",
+    category: "women",
+    subCategory: "Lounge Pants",
+    badge: "Cozy Pick",
+    price: 44.98,
+    rating: 5.0,
+    reviewsCount: 12,
+    image: "assets/products/ododos-waffle-knit-straight-leg-pants-pink.jpg",
+    tags: ["Waffle Knit Pants", "Lounge Pants", "Straight Leg", "Travel Outfit", "Cozy"],
+    shortDesc: "Heavyweight 325g waffle knit straight-leg lounge pants with drawstring high-rise waist and side pockets — $44.98, 5-star rated with 12 Amazon ratings when checked December 31, 2026.",
+    features: [
+      "Heavyweight 325g/m² textured waffle knit, soft with gentle stretch",
+      "High-rise elastic waistband with adjustable drawstring; slanted side pockets",
+      "Relaxed straight leg, 29-inch inseam, clean drape over sneakers",
+      "$44.98 checked December 31, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0HLDWWGY3/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   },
   {
     id: "lovevook-leopard-croc-embossed-laptop-tote",
@@ -3819,5 +3840,6 @@ const GUIDES = [
     image: "assets/slouchy-hobo-bag.webp",
     altText: "Amazon Designer Bag Dupes That Look High End Vegan Leather Slouchy Hobo Bag",
     tags: ["Designer Dupes", "Handbags", "Accessories", "Shopping Guide"]
-  }
+  }  }
+
 ];
