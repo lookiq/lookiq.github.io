@@ -3594,6 +3594,27 @@ const PRODUCTS = [
       "$49.99 checked December 31, 2026 (list $59.99 on the tracked listing)"
     ],
     amazonLink: "https://www.amazon.com/dp/B0HNNJF9KK/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "zaful-wrap-sweater-tie-front-cropped-cardigan",
+    asin: "B0H79K57L7",
+    title: "ZAFUL Wrap Sweater — Tie-Front Cropped Cardigan with Lantern Sleeves",
+    category: "tops",
+    subCategory: "Cardigans",
+    badge: "Ballet Wrap Pick",
+    price: 39.99,
+    rating: 4.3,
+    reviewsCount: 63,
+    image: "assets/products/zaful-wrap-sweater-tie-front-cropped-cardigan.jpg",
+    tags: ["Wrap Sweater", "Tie Front Cardigan", "Lantern Sleeve", "Cropped Cardigan", "Ballet Style"],
+    shortDesc: "Ballet-inspired wrap cardigan with deep V neckline, adjustable side tie and lantern sleeves — $39.99, checked December 31, 2026; 63 Amazon ratings.",
+    features: [
+      "Overlapping wrap front with deep V neckline and adjustable side tie",
+      "Lantern sleeves with ribbed cuffs; cropped length for high-rise bottoms",
+      "Soft knit in solid, argyle and floral options",
+      "$39.99 checked December 31, 2026"
+    ],
+    amazonLink: "https://www.amazon.com/dp/B0H79K57L7/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 
 ];
