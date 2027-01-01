@@ -2937,7 +2937,7 @@ const PRODUCTS = [
     category: "women",
     subCategory: "Watches",
     badge: "Top Rated",
-    price: 34.98,
+    price: 30.53,
     originalPrice: 75.00,
     rating: 4.6,
     reviewsCount: 6648,
@@ -3602,7 +3602,7 @@ const PRODUCTS = [
     category: "tops",
     subCategory: "Cardigans",
     badge: "Ballet Wrap Pick",
-    price: 39.99,
+    price: 27.99,
     rating: 4.3,
     reviewsCount: 63,
     image: "assets/products/zaful-wrap-sweater-tie-front-cropped-cardigan.jpg",
@@ -3680,6 +3680,48 @@ const PRODUCTS = [
       "$18.99 checked December 31, 2026 (list $23.99 on the tracked listing)"
     ],
     amazonLink: "https://www.amazon.com/dp/B0F48354ML/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "graswe-dusty-blue-loose-fit-plus-size-blazer",
+    asin: "B0B8653DHH",
+    title: "GRASWE Dusty Blue Loose-Fit Blazer — Plus-Size Open-Front Work Jacket",
+    category: "women",
+    subCategory: "Blazers & Tailoring",
+    badge: "Tailoring Pick",
+    price: 38.99,
+    rating: 4.2,
+    reviewsCount: 83,
+    image: "assets/products/graswe-dusty-blue-loose-fit-plus-size-blazer.jpg",
+    tags: ["Plus Size Blazer", "Dusty Blue Blazer", "Work Outfit", "Capsule Wardrobe", "Quiet Luxury"],
+    shortDesc: "Plus-size loose-fit blazer in dusty blue with wide notched lapels, open front and white turned-back cuffs — $38.99, rated 4.2 by 83 Amazon buyers when checked January 1, 2027.",
+    features: [
+      "Loose, relaxed fit with wide notched lapels and an open front",
+      "Two dark front buttons and white turned-back cuffs for a crisp finish",
+      "Plus-size cut made for work, jeans, dresses and capsule wardrobes",
+      "$38.99 checked January 1, 2027; 4.2 stars from 83 Amazon ratings"
+],
+    amazonLink: "https://www.amazon.com/dp/B0B8653DHH/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "g4free-slate-gray-fleece-lined-wide-leg-pants",
+    asin: "B0FHHQTCLK",
+    title: "G4Free Fleece-Lined Wide-Leg Pants — Slate Gray Winter Work Trousers",
+    category: "women",
+    subCategory: "Trousers & Athleisure",
+    badge: "Winter Work Pick",
+    price: 39.99,
+    rating: 4.0,
+    reviewsCount: 706,
+    image: "assets/products/g4free-slate-gray-fleece-lined-wide-leg-pants.jpg",
+    tags: ["Wide Leg Pants", "Fleece Lined Trousers", "Winter Workwear", "Athleisure", "Quiet Luxury"],
+    shortDesc: "Fleece-lined high-waisted wide-leg trousers in slate gray with side pockets and four-way stretch — $39.99, rated 4.0 by 706 Amazon buyers when checked January 1, 2027.",
+    features: [
+      "Thermal fleece lining inside a smooth, dressy wide-leg silhouette",
+      "High waist, flat front and two functional side pockets",
+      "Four-way stretch, moisture-wicking fabric for work and travel",
+      "$39.99 checked January 1, 2027 (a 10% coupon was shown on the tracked listing); 4.0 stars from 706 Amazon ratings"
+],
+    amazonLink: "https://www.amazon.com/dp/B0FHHQTCLK/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 
 ];
