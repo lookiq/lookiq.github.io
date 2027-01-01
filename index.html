@@ -69,7 +69,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=12.2">
   <link rel="stylesheet" href="css/redesign.css?v=2.3">
-  <link rel="stylesheet" href="css/lux.css?v=2.3">
+  <link rel="stylesheet" href="css/lux.css?v=2.4">
   <link rel="stylesheet" href="css/videos.css?v=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
@@ -1370,13 +1370,10 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 </head>
 <body class="v5 v5-home lux">
-<!-- NYE banner (2026-12-30): NYE wins Dec 30-31; after Jan 1, 2027 rotate
-     back to the Valentine's Event Shop banner (PR #342) and remove/rotate
-     the NYE Special section below. -->
 <div class="holiday-top-banner">
-  <span class="htb-eyebrow">✦ The Midnight Edit — New Year&rsquo;s Eve</span>
-  <span class="htb-text">10 dresses for midnight: sequin, velvet &amp; silver fringe from $39.97</span>
-  <a class="htb-btn" href="guides/best-new-years-eve-dresses-amazon-2026">Read the Guide →</a>
+  <span class="htb-eyebrow">✦ The Valentine's Event Shop is Open</span>
+  <span class="htb-text">Gifts for her &amp; date-night dresses — Valentine's Day, Sunday February 14</span>
+  <a class="htb-btn" href="valentines-event-shop">Shop Now →</a>
 </div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5T2TZG6K"
@@ -1565,66 +1562,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 
-    <!-- NYE Special (2026-12-30, Boss order): premium seasonal section.
-         REMOVE or ROTATE after Jan 1, 2027 (section + .nye-* CSS in
-         css/lux.css + NYE top banner). Picks/prices catalogue-verified
-         in js/data.js; was-price guard: struck price only when
-         originalPrice > price and discount is 10-40%. -->
-    <section class="nye-sec" aria-label="New Year's Eve dress picks">
-      <div class="nye-panel">
-        <div class="lux-head" style="margin-bottom:0;">
-          <span class="lux-eyebrow">✦ The Midnight Edit</span>
-          <h2><span class="lux-script">New Year&rsquo;s Eve</span> Dresses</h2>
-          <p class="nye-sub">Midnight deserves better than last year&rsquo;s dress. Four honest picks from our 10-dress guide — sequin, silver fringe and wine velvet, with who should skip each one.</p>
-        </div>
-        <div class="lux-prods">
-        <article class="lux-prod">
-          <a class="ph" href="products/cololura-sequin-halter-tassel-mermaid-maxi-dress-black-gold"><img src="assets/thumbs/cololura-sequin-halter-tassel-mermaid-maxi-dress-black-gold.webp" alt="Cololura black and gold sequin halter mermaid maxi dress for New Year’s Eve" loading="lazy" decoding="async" width="600" height="690"></a>
-          <div class="lux-card-body">
-            <div class="lux-cat">Best Overall</div>
-            <h3><a href="products/cololura-sequin-halter-tassel-mermaid-maxi-dress-black-gold">Cololura Sequin Mermaid Maxi — Black &amp; Gold</a></h3>
-            <div class="lux-stars">&#9733;&#9733;&#9733;&#9733;<i class="star-half">&#9733;</i> <span>4.5 &middot; 829 ratings</span></div>
-            <div class="lux-price">$64.59 <s>$78.99</s></div>
-            <a class="v5-btn" style="white-space:nowrap;padding:12px 12px;font-size:11px;letter-spacing:.04em;" href="https://www.amazon.com/dp/B0FG8GQY5Y/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
-          </div>
-        </article>
-        <article class="lux-prod">
-          <a class="ph" href="products/madam-uniq-silver-sequin-fringe-tassel-mini-dress"><img src="assets/products/madam-uniq-silver-sequin-fringe-tassel-mini-dress.jpg" alt="Madam Uniq silver sequin fringe tassel mini dress for New Year’s Eve" loading="lazy" decoding="async" width="600" height="690"></a>
-          <div class="lux-card-body">
-            <div class="lux-cat">Silver Fringe</div>
-            <h3><a href="products/madam-uniq-silver-sequin-fringe-tassel-mini-dress">Madam Uniq Silver Sequin Fringe Mini</a></h3>
-            <div class="lux-stars">&#9733;&#9733;&#9733;&#9733;<i class="star-half">&#9733;</i> <span>4.6 &middot; 145 ratings</span></div>
-            <div class="lux-price">$55.99 <s>$69.99</s></div>
-            <a class="v5-btn" style="white-space:nowrap;padding:12px 12px;font-size:11px;letter-spacing:.04em;" href="https://www.amazon.com/dp/B0C6WTTC66/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
-          </div>
-        </article>
-        <article class="lux-prod">
-          <a class="ph" href="products/grace-karin-cap-sleeve-sequin-midi-dress-rose-gold"><img src="assets/thumbs/grace-karin-cap-sleeve-sequin-midi-dress-rose-gold.webp" alt="GRACE KARIN rose gold cap sleeve sequin midi dress for New Year’s Eve" loading="lazy" decoding="async" width="600" height="690"></a>
-          <div class="lux-card-body">
-            <div class="lux-cat">Classic Sparkle</div>
-            <h3><a href="products/grace-karin-cap-sleeve-sequin-midi-dress-rose-gold">GRACE KARIN Sequin Midi — Rose Gold</a></h3>
-            <div class="lux-stars">&#9733;&#9733;&#9733;&#9733;<i class="star-half">&#9733;</i> <span>4.0 &middot; 685 ratings</span></div>
-            <div class="lux-price">$59.99</div>
-            <a class="v5-btn" style="white-space:nowrap;padding:12px 12px;font-size:11px;letter-spacing:.04em;" href="https://www.amazon.com/dp/B0D31PV5FC/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
-          </div>
-        </article>
-        <article class="lux-prod">
-          <a class="ph" href="products/grace-karin-velvet-cowl-neck-dress-wine-red"><img src="assets/thumbs/grace-karin-velvet-cowl-neck-dress-wine-red.webp" alt="GRACE KARIN wine red velvet cowl neck dress for New Year’s Eve" loading="lazy" decoding="async" width="600" height="690"></a>
-          <div class="lux-card-body">
-            <div class="lux-cat">Velvet Under $40</div>
-            <h3><a href="products/grace-karin-velvet-cowl-neck-dress-wine-red">GRACE KARIN Velvet Cowl Neck — Wine Red</a></h3>
-            <div class="lux-stars">&#9733;&#9733;&#9733;&#9733;<i class="star-half">&#9733;</i> <span>4.3 &middot; 793 ratings</span></div>
-            <div class="lux-price">$39.97</div>
-            <a class="v5-btn" style="white-space:nowrap;padding:12px 12px;font-size:11px;letter-spacing:.04em;" href="https://www.amazon.com/dp/B0D7HXG3B9/?tag=lookiqmain-20&amp;linkCode=ogi&amp;th=1&amp;psc=1" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
-          </div>
-        </article>
-        </div>
-        <div class="nye-cta">
-          <a class="v5-btn" href="guides/best-new-years-eve-dresses-amazon-2026">Read the Full NYE Guide — 10 Dresses</a>
-        </div>
-        <p class="nye-note">As an Amazon Associate I earn from qualifying purchases. Prices shown are from Amazon and can change — the price at checkout is the one that counts.</p>
-      </div>
-    </section>
 
     <!-- Today's Top Picks: direct Amazon click path from the homepage -->
     <section class="lux-sec" aria-label="Today's top picks">
