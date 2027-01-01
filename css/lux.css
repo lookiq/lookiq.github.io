@@ -354,34 +354,3 @@ body.lux .site-header.scrolled .action-btn:hover { color: #9E2B4E; }
   .lux-occ { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* --- NYE Special (2026-12-30, Boss order) ---
-   Seasonal: REMOVE or ROTATE this section + the .nye-* rules and
-   restore the holiday top banner after Jan 1, 2027. Prices below
-   are catalogue-verified in js/data.js; was-price guard: show a
-   struck was-price only when originalPrice > price AND the
-   discount is 10-40% (implausible drops are hidden, never shown). */
-.nye-sec { max-width: 1240px; margin: 64px auto 0; padding: 0 24px; }
-.nye-panel {
-  position: relative; overflow: hidden; border-radius: 28px;
-  border: 1px solid rgba(212, 175, 105, .45);
-  background:
-    radial-gradient(720px 340px at 88% -10%, rgba(232, 120, 160, .34), transparent 62%),
-    radial-gradient(560px 300px at 4% 112%, rgba(212, 175, 105, .26), transparent 62%),
-    linear-gradient(150deg, #2B1026 0%, #4A193A 58%, #37091F 100%);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
-  padding: 54px 44px 46px;
-}
-.nye-panel .lux-eyebrow { color: #E9C98F; border-color: rgba(212, 175, 105, .55); }
-.nye-sub { max-width: 680px; margin: 16px auto 0; font-size: 14.5px; line-height: 1.7; color: rgba(250, 240, 230, .78); }
-.nye-panel .lux-prods { margin-top: 40px; }
-.nye-panel .lux-prod { background: rgba(255, 248, 243, .06); border: 1px solid rgba(212, 175, 105, .28); }
-.nye-cta { text-align: center; margin-top: 38px; }
-.nye-note { text-align: center; margin: 16px auto 0; font-size: 12.5px; line-height: 1.6; color: rgba(250, 240, 230, .55); }
-@media (max-width: 760px) {
-  .nye-sec { margin-top: 44px; padding: 0 14px; }
-  .nye-panel { padding: 38px 18px 34px; border-radius: 22px; }
-}
-@media (min-width: 1600px) {
-  .nye-sec { width: var(--shell-w); max-width: 1808px; padding-left: 0; padding-right: 0; }
-  .nye-panel .lux-prods { grid-template-columns: repeat(4, 1fr); }
-}
