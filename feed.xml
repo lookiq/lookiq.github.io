@@ -12,7 +12,7 @@
     <atom:link href="https://lookiqfashion.com/feed.xml" rel="self" type="application/rss+xml" />
     <link>https://lookiqfashion.com</link>
     <description>Curated Amazon fashion staples, verified US sizing reviews, quiet luxury capsule wardrobes, and viral designer dupes.</description>
-    <lastBuildDate>Fri, 01 Jan 2027 17:45:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:45:00 +0000</lastBuildDate>
     <language>en-US</language>
     <sy:updatePeriod>hourly</sy:updatePeriod>
     <sy:updateFrequency>1</sy:updateFrequency>
@@ -24,6 +24,18 @@
       <height>144</height>
     </image>
 
+
+    <item>
+      <title>How to Transition Winter Outfits to Spring: 7 Layering Formulas</title>
+      <link>https://lookiqfashion.com/blog/how-to-transition-winter-to-spring-outfits</link>
+      <guid isPermaLink="true">https://lookiqfashion.com/blog/how-to-transition-winter-to-spring-outfits</guid>
+      <description><![CDATA[<img src="https://lookiqfashion.com/assets/outfit-manhattan-trench.webp" alt="Woman in an oversized double-breasted trench coat styled for winter to spring transition outfits" /><p><strong>Three removable layers, a temperature chart and a $141.16 five-piece core.</strong></p><p>7 winter-to-spring outfit formulas for 40F mornings and 65F afternoons, prices checked January 2027.</p><p><a href="https://lookiqfashion.com/blog/how-to-transition-winter-to-spring-outfits">Read Winter to Spring Outfits on LOOKIQ &rarr;</a></p><p>#WinterToSpring #TransitionOutfits #TrenchCoat #AmazonFinds</p>]]></description>
+      <pubDate>Sat, 02 Jan 2027 08:45:00 +0000</pubDate>
+      <enclosure url="https://lookiqfashion.com/assets/outfit-manhattan-trench.webp" length="0" type="image/webp" />
+      <media:content url="https://lookiqfashion.com/assets/outfit-manhattan-trench.webp" medium="image">
+        <media:title>How to Transition Winter Outfits to Spring: 7 Layering Formulas</media:title>
+      </media:content>
+    </item>
 
     <item>
       <title>GRASWE Dusty Blue Loose-Fit Blazer — Plus-Size Open-Front Work Jacket</title>
