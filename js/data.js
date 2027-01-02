@@ -3722,6 +3722,50 @@ const PRODUCTS = [
       "$39.99 checked January 1, 2027 (a 10% coupon was shown on the tracked listing); 4.0 stars from 706 Amazon ratings"
 ],
     amazonLink: "https://www.amazon.com/dp/B0FHHQTCLK/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "levis-ribcage-straight-full-length-jeans",
+    asin: "B0D3SMQHCW",
+    title: "Levi's Ribcage Straight Full Length Jeans — Super High Rise Dark Wash Denim",
+    category: "women",
+    subCategory: "Denim",
+    badge: "Capsule Denim Pick",
+    price: 59.99,
+    originalPrice: 84.95,
+    rating: 4.2,
+    reviewsCount: 217,
+    image: "assets/products/levis-ribcage-straight-full-length-jeans.jpg",
+    tags: ["Straight Leg Jeans", "High Rise Denim", "Capsule Wardrobe", "Quiet Luxury"],
+    shortDesc: "Super high-rise straight-leg full-length jeans in a medium-dark wash, slim through hip and thigh — $59.99, rated 4.2 by 217 Amazon buyers when checked January 2, 2027.",
+    features: [
+      "Super high 12⅛-inch rise for a defined, tucked-in waistline",
+      "Straight full-length leg, slim through hip and thigh",
+      "Classic five-pocket stretch denim; inseams short, 32 and 34",
+      "$59.99 checked January 2, 2027 (price varies by size and color); 4.2 stars from 217 Amazon ratings"
+],
+    amazonLink: "https://www.amazon.com/dp/B0D3SMQHCW/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
+  },
+  {
+    id: "anrabess-light-khaki-barrel-wide-leg-cropped-trousers",
+    asin: "B0HG55QKQF",
+    title: "ANRABESS Light Khaki Barrel Wide-Leg Cropped Trousers — Elastic Waist Palazzo Pants",
+    category: "women",
+    subCategory: "Trousers",
+    badge: "Under $20 Pick",
+    price: 19.99,
+    originalPrice: 29.99,
+    rating: 4.6,
+    reviewsCount: 3251,
+    image: "assets/products/anrabess-light-khaki-barrel-wide-leg-cropped-trousers.jpg",
+    tags: ["Wide Leg Trousers", "Barrel Pants", "Elastic Waist", "Capsule Wardrobe", "Quiet Luxury"],
+    shortDesc: "Light khaki wide-leg barrel cropped trousers with smocked elastic waist and side pockets, sizes S to XXL — $19.99, rated 4.6 by 3,251 Amazon buyers when checked January 2, 2027.",
+    features: [
+      "Smocked elastic waistband — tailored look, pull-on comfort",
+      "Wide barrel leg cropped above the ankle with hem seam detail",
+      "Side cargo pockets; sizes S(4-6) through XXL(20-22)",
+      "$19.99 checked January 2, 2027; 4.6 stars from 3,251 Amazon ratings"
+],
+    amazonLink: "https://www.amazon.com/dp/B0HG55QKQF/?tag=lookiqmain-20&linkCode=ogi&th=1&psc=1"
   }
 
 ];
